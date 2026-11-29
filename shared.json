@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1795843441144,
+  "updated": 1795930181747,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -529,6 +529,12 @@
       "date": "2026-11-29",
       "start": "09:30",
       "end": "11:30",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-crk7g4f08aq19vp6uv2ihm8jpc",
+      "title": "Perhe · Nikotiini-info ilmoittautuminen DL",
+      "date": "2026-11-30",
       "kind": "cal"
     },
     {

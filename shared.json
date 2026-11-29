@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1795930181747,
+  "updated": 1795951439791,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -522,14 +522,6 @@
       "dateEnd": "2026-12-02",
       "kind": "cal",
       "place": "London Stansted (STN)"
-    },
-    {
-      "id": "cal-ge7khu7jcr1k4kannsp6p3oufc_20261129T073000Z",
-      "title": "Milla · valmennus",
-      "date": "2026-11-29",
-      "start": "09:30",
-      "end": "11:30",
-      "kind": "cal"
     },
     {
       "id": "cal-crk7g4f08aq19vp6uv2ihm8jpc",

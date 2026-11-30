@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796016024390,
+  "updated": 1796016876260,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -556,17 +556,6 @@
       "place": "Teams"
     },
     {
-      "id": "info-samuel-turnaus-2026-11-28",
-      "who": "samuel",
-      "title": "Welhot P9 turnaus Siilinjärvi",
-      "date": "2026-11-28",
-      "place": "Siilinjärvi",
-      "kind": "info",
-      "driver": "",
-      "status": "ilmoitettu",
-      "note": "Poissaolo ilmoitettu (käyttäjä 25.11.). Samuel Lontoossa 27.11.–2.12."
-    },
-    {
       "id": "info-wilma-perhe-nikotiini-info-2026-12-01",
       "who": "perhe",
       "title": "Nikotiini-info vanhemmille (Teams)",
@@ -585,14 +574,6 @@
       "kind": "info",
       "driver": "",
       "status": ""
-    },
-    {
-      "id": "info-wilma-mea-rub3-koe-2026-11-27",
-      "who": "mea",
-      "title": "RUB3-koe",
-      "date": "2026-11-27",
-      "kind": "info",
-      "note": "Wilma 6.10., vahvistettu 3.11. (SaHe). Lontoo-lähtö samana iltana"
     },
     {
       "id": "info-wilma-mea-bi3-koe-2026-12-01",
@@ -624,14 +605,6 @@
       "note": "Loisto 8 s. 100–139 + muistiinpanot + monisteet (AKa)"
     },
     {
-      "id": "info-wilma-ellen-oppimiskeskustelu-varaus-2026-11-28",
-      "who": "ellen",
-      "title": "DL: varaa oppimiskeskusteluaika",
-      "date": "2026-11-28",
-      "kind": "info",
-      "note": "Wilma-kutsu 3.11. Olli Laukkanen · vastaamatta · määräaika 28.11."
-    },
-    {
       "id": "info-wilma-ellen-nerf-kerho-2027-01-11",
       "who": "ellen",
       "title": "Kevään nerf-kerho ma 14–15 (alkaen 11.1.2027)",
@@ -660,15 +633,6 @@
       "dateEnd": "2026-12-02",
       "kind": "info",
       "note": "Wilma 10.11.: yksityiskohdat myöhemmin. (Osittain päällekkäin Lontoon reissun 27.11.–2.12. kanssa.)"
-    },
-    {
-      "id": "info-wilma-milla-lukkari-2026-11-23",
-      "who": "milla",
-      "title": "Lukkari vko 48: 9.00–13.15 joka arkipäivä",
-      "date": "2026-11-23",
-      "dateEnd": "2026-11-27",
-      "kind": "info",
-      "note": "Wilma 15.11.: vko 48 tunnit joka arkipäivä 9.00–13.15 (kolme 75 min jaksoa): ma OP05.F/TO03.F, ti ÄI02.F/ÄI03.F, ke MU01.F, to KU01.F, pe YH01.3."
     },
     {
       "id": "info-perhe-matka-2027-03-05",
@@ -758,17 +722,6 @@
       "note": "Wilma 24.11. Satu Pesonen-Kokko · ajat viikoille 49–51 · varaus päättyy 13.12. klo 14"
     },
     {
-      "id": "info-mea-milla-juna-2026-11-27",
-      "who": "perhe",
-      "title": "Mea ja Milla juna Kuopio → Helsinki-Vantaa",
-      "date": "2026-11-27",
-      "start": "16:12",
-      "end": "20:43",
-      "place": "Kuopio asema → Helsinki-Vantaa",
-      "kind": "info",
-      "note": "IC 72 Kuopio 16:12 → Tikkurila 20:27 (vaunu 6 alakerta, paikat 41 ikkuna ja 42 käytävä) + lähijuna I Tikkurila 20:36 → Lentoasema 20:43. Liput Jussin sähköpostissa, tilaus F6110292092755."
-    },
-    {
       "id": "info-wilma-mea-hi3-koe-2026-12-02",
       "who": "mea",
       "title": "HI3-koe (Kappaleet 8–11)",
@@ -776,26 +729,6 @@
       "start": "10:45",
       "kind": "info",
       "note": "kpl 8–11. Wilma 27.11.: klo 10:45. Lontoossa, sovi uusinta. Paluulento saapuu HEL 12.45."
-    },
-    {
-      "id": "info-wilma-perhe-liikuntalauantai-2026-11-28",
-      "who": "perhe",
-      "title": "Perheiden liikuntalauantai",
-      "date": "2026-11-28",
-      "start": "10:00",
-      "end": "11:30",
-      "place": "Puijonsarven koulu",
-      "kind": "info",
-      "note": "Wilma 26.11. HUOM: päällekkäin Lontoon reissun (27.11.–2.12.) kanssa."
-    },
-    {
-      "id": "info-lontoo-kenttakuljetus-2026-11-27",
-      "who": "perhe",
-      "title": "Lontoo: auto Keravalle, Esa vie kentälle n. 20.30",
-      "date": "2026-11-27",
-      "kind": "info",
-      "status": "sovittu",
-      "note": "Juna 16.12 vain Mealle ja Millalle. Jussi, Riikka, Ellen ja Samuel ajavat autolla Nooralle Keravalle, auto jää sinne. Esa vie lentokentälle pe n. klo 20.30 (FR2345 HEL 23:40)."
     },
     {
       "id": "info-wilma-milla-fy-pistari1-2026-12-07",
@@ -877,6 +810,26 @@
       "kind": "info",
       "place": "Espoo",
       "dateEnd": "2027-06-13"
+    },
+    {
+      "id": "sheet-mea-2026-11-30",
+      "who": "mea",
+      "title": "Lianna",
+      "date": "2026-11-30",
+      "start": "18:00",
+      "end": "19:00",
+      "place": "",
+      "kind": "treeni"
+    },
+    {
+      "id": "sheet-milla-2026-11-30",
+      "who": "milla",
+      "title": "Vivida",
+      "date": "2026-11-30",
+      "start": "17:30",
+      "end": "18:30",
+      "place": "Luola",
+      "kind": "treeni"
     }
   ],
   "schoolLunch": {

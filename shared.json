@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796016876260,
+  "updated": 1796016931628,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -493,6 +493,30 @@
       "status": "",
       "ride": "",
       "note": "ke 25.11. 18.00–20.30 BellaCenter: kyyti varmistamatta (28.10. oletus: Milla skootterilla itse)"
+    },
+    "info-lontoo-paluu-2026-12-02": {
+      "driver": "varmistamatta",
+      "status": "",
+      "ride": "",
+      "note": "HEL 12.45, jatko Kuopioon avoin. Riikka ei kuskiksi (lähtö Ouluun 15.30)."
+    },
+    "kyyti-samuel-welhot-2026-12-03": {
+      "driver": "varmistamatta",
+      "status": "",
+      "ride": "vie+hakee",
+      "note": "to 3.12. Welhot 17.00–18.30 Puijonsarven koulu: kyyti varmistamatta. Riikka Oulussa."
+    },
+    "info-ambrosia-2026-12-04": {
+      "driver": "varmistamatta",
+      "status": "",
+      "ride": "",
+      "note": "Vierumäki pe–la 4.–5.12. Sheetissä huoltaja Mika ja kulku juna+taksi, mutta huoltajaa ja kyytiä ei ole vahvistettu. Paluukyyti la avoin. Riikka Oulussa pe 4.12."
+    },
+    "info-ellen-ambrosia-2026-12-01": {
+      "driver": "ei osallistu (Lontoo), varmistamatta",
+      "status": "",
+      "ride": "",
+      "note": "Tiistain meidän-kyyti ei voi toteutua (perhe Lontoossa)."
     }
   },
   "cooks": {
@@ -791,7 +815,7 @@
       "kind": "info",
       "place": "Vierumäki",
       "dateEnd": "2026-12-05",
-      "note": "kulku Juna+taksi; huoltaja Mika; yö Vierumäki"
+      "note": "Sheet: kulku Juna+taksi; huoltaja Mika; yö Vierumäki. Huoltaja ja kyyti (vienti junalle / paluu la) varmistamatta — ei vahvistettu. Riikka Oulussa pe 4.12., älä ehdota Riikkaa."
     },
     {
       "id": "info-ambrosia-2027-03-19",
@@ -830,6 +854,45 @@
       "end": "18:30",
       "place": "Luola",
       "kind": "treeni"
+    },
+    {
+      "id": "info-ellen-ambrosia-2026-12-01",
+      "who": "ellen",
+      "title": "Ambrosia treeni",
+      "date": "2026-12-01",
+      "start": "17:00",
+      "end": "18:30",
+      "place": "Kuopiohalli",
+      "kind": "treeni",
+      "note": "Tiistai-oletus: vienti+haku meidän. Perhe Lontoossa — oletuskyyti ei voi toteutua."
+    },
+    {
+      "id": "info-lontoo-paluu-2026-12-02",
+      "who": "perhe",
+      "title": "Paluu Lontoosta (FR2344 STN 07.55 → HEL 12.45)",
+      "date": "2026-12-02",
+      "kind": "info",
+      "note": "Jatkomatka Kuopioon varmistamatta (kalenterissa ei junaa eikä jatkolentoa HEL 12.45 jälkeen). Riikka lähtee Ouluun klo 15.30 — älä ehdota Riikkaa kuskiksi 2.–4.12."
+    },
+    {
+      "id": "info-riikka-oulu-2026-12-02",
+      "who": "",
+      "title": "Riikka Oulussa",
+      "date": "2026-12-02",
+      "dateEnd": "2026-12-04",
+      "kind": "info",
+      "note": "Lähtö ke 2.12. klo 15.30. Älä ehdota Riikkaa kuskiksi 2.–4.12."
+    },
+    {
+      "id": "kyyti-samuel-welhot-2026-12-03",
+      "who": "samuel",
+      "title": "Welhot",
+      "date": "2026-12-03",
+      "start": "17:00",
+      "end": "18:30",
+      "place": "Puijonsarven koulu",
+      "kind": "treeni",
+      "note": "Kyyti varmistamatta. Riikka Oulussa 2.–4.12. (lähtö ke 15.30) — älä ehdota Riikkaa."
     }
   ],
   "schoolLunch": {
@@ -888,7 +951,8 @@
     "cal-qt2a8joqabeb1b8guvkmg46rs8": "Jussi 4.10: ei mennä",
     "info-wilma-perhe-vy-vuosikokous-2026-10-05": "Jussi 4.10: ei mennä",
     "samuel-sahly-ma": {
-      "2026-10-12": "Welhot peruttu (syysloma)"
+      "2026-10-12": "Welhot peruttu (syysloma)",
+      "2026-11-30": "ei osallistu (Lontoo), varmistamatta"
     },
     "info-vivida-kisakallio-2026-10-17": {
       "id": "info-vivida-kisakallio-2026-10-17",
@@ -897,7 +961,8 @@
       "reason": "PERUTTU (syksy)"
     },
     "samuel-sahly-ti": {
-      "2026-10-13": "WA Säbä 11.10: Samuel tiistain ainakin poissa treeneistä"
+      "2026-10-13": "WA Säbä 11.10: Samuel tiistain ainakin poissa treeneistä",
+      "2026-12-01": "ei osallistu (Lontoo), varmistamatta"
     },
     "sheet-milla-2026-10-16": {
       "id": "sheet-milla-2026-10-16",
@@ -918,7 +983,8 @@
     "cal-okkq2mmj27hs25gllmusl28do4": "ei näytetä (ei osallistuta)",
     "cal-op4ap26dior1cdrtlem8cjudmo": "ei näytetä (ei osallistuta)",
     "samuel-sahly": {
-      "2026-11-12": "tänään erillisenä: Welhot 17–18.30, Riikka vie, Jussi hakee"
+      "2026-11-12": "tänään erillisenä: Welhot 17–18.30, Riikka vie, Jussi hakee",
+      "2026-12-03": "kyyti merkitty erikseen, varmistamatta"
     },
     "cal-euec7dg7cvljjmesepl1d2or1c": "ei näytetä (ei osallistuta)",
     "cal-5onv0mil1gks8juc193ltm2o0c": "duplikaatti: info-wilma-ellen-ma7-koe-2026-11-23",
@@ -971,7 +1037,8 @@
       "2026-11-27": "Milla junalla Lontoon matkalle (juna 16:12)"
     },
     "ellen-ambrosia-pe": {
-      "2026-11-27": "Lontoo-lähtö (koko perhe FR2345 HEL 23:40)"
+      "2026-11-27": "Lontoo-lähtö (koko perhe FR2345 HEL 23:40)",
+      "2026-12-04": "leiri Vierumäki; kyyti varmistamatta"
     },
     "sheet-mea-2026-11-28": {
       "2026-11-28": "Mea Lontoossa 27.11.–2.12."
@@ -979,6 +1046,18 @@
     "cal-7p5c0lb58msndp0ef670q7b9d4": "duplikaatti: info-wilma-ellen-oppimiskeskustelu-varaus-2026-11-28",
     "cal-dg3gei0k45bqgm85v3iirafgm4": "duplikaatti: info-samuel-turnaus-2026-11-28 (poissa, Lontoo)",
     "cal-tqqof9b1k7ee9oi513nuacnhsc": "duplikaatti: info-wilma-perhe-liikuntalauantai-2026-11-28",
-    "info-wilma-perhe-liikuntalauantai-2026-11-28": "ei osallistu (Lontoo)"
+    "info-wilma-perhe-liikuntalauantai-2026-11-28": "ei osallistu (Lontoo)",
+    "sheet-mea-2026-11-30": {
+      "2026-11-30": "ei osallistu (Lontoo), varmistamatta"
+    },
+    "sheet-milla-2026-11-30": {
+      "2026-11-30": "ei osallistu (Lontoo), varmistamatta"
+    },
+    "cal-_710k8gi28cqjgb9n71330b9k89330b9o852jgb9j88p38chn6osk6ha36g_20261201T150000Z": {
+      "2026-12-01": "ei osallistu (Lontoo), varmistamatta"
+    },
+    "info-ellen-ambrosia-2026-12-01": {
+      "2026-12-01": "ei osallistu (Lontoo), varmistamatta"
+    }
   }
 }

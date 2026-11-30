@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1795951439791,
+  "updated": 1796016024390,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -528,6 +528,32 @@
       "title": "Perhe · Nikotiini-info ilmoittautuminen DL",
       "date": "2026-11-30",
       "kind": "cal"
+    },
+    {
+      "id": "cal-dbuoe5fce9gc91k772nipmm6cg",
+      "title": "Mea · BI3-koe + BI-vihkon palautus",
+      "date": "2026-12-01",
+      "start": "08:00",
+      "end": "09:00",
+      "kind": "cal",
+      "place": "Jynkänlahden koulu"
+    },
+    {
+      "id": "cal-_710k8gi28cqjgb9n71330b9k89330b9o852jgb9j88p38chn6osk6ha36g_20261201T150000Z",
+      "title": "Mea valmennus",
+      "date": "2026-12-01",
+      "start": "17:00",
+      "end": "17:45",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-urd95gbtcr8arqu4ocg3g0u21o",
+      "title": "Perhe · Nikotiini-info vanhemmille (Teams)",
+      "date": "2026-12-01",
+      "start": "18:00",
+      "end": "19:15",
+      "kind": "cal",
+      "place": "Teams"
     },
     {
       "id": "info-samuel-turnaus-2026-11-28",

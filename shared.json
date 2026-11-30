@@ -893,6 +893,39 @@
       "place": "Puijonsarven koulu",
       "kind": "treeni",
       "note": "Kyyti varmistamatta. Riikka Oulussa 2.–4.12. (lähtö ke 15.30) — älä ehdota Riikkaa."
+    },
+    {
+      "id": "info-wilma-milla-ge01-valikoe1-2026-12-07",
+      "who": "milla",
+      "title": "GE01.4 Välikoe 1 (Teams, tee 2.–7.12.)",
+      "date": "2026-12-07",
+      "kind": "info",
+      "note": "Wilma 30.11. Teamsissa omalla ajalla 2.–7.12., 15 min, max 5 p."
+    },
+    {
+      "id": "info-wilma-milla-ge01-tehtava2-2026-12-17",
+      "who": "milla",
+      "title": "GE01.4 arvioitava tehtävä (osio 2)",
+      "date": "2026-12-17",
+      "kind": "info",
+      "note": "Wilma 30.11. Käsitekartta tai essee. Ei kellonaikaa."
+    },
+    {
+      "id": "info-wilma-milla-fy01-raportti-2027-01-13",
+      "who": "milla",
+      "title": "FY01.7 kokeellisen työn raportin palautus",
+      "date": "2027-01-13",
+      "start": "13:10",
+      "kind": "info",
+      "note": "Wilma 30.11. Loppuaika ei tiedossa."
+    },
+    {
+      "id": "info-wilma-milla-ge01-tehtava3-2027-01-25",
+      "who": "milla",
+      "title": "GE01.4 arvioitava tehtävä (osio 3)",
+      "date": "2027-01-25",
+      "kind": "info",
+      "note": "Wilma 30.11. Ei kellonaikaa."
     }
   ],
   "schoolLunch": {

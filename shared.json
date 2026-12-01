@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796102412002,
+  "updated": 1796103337074,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -834,54 +834,6 @@
       "note": "koe 6–13, HyOs. Wilma 27.11."
     },
     {
-      "id": "info-ambrosia-2026-12-04",
-      "who": "ellen",
-      "title": "Ambrosia leiri · Vierumäki",
-      "date": "2026-12-04",
-      "kind": "info",
-      "place": "Vierumäki",
-      "dateEnd": "2026-12-05",
-      "note": "Sheet: kulku Juna+taksi; huoltaja Mika; yö Vierumäki. Huoltaja ja kyyti (vienti junalle / paluu la) varmistamatta — ei vahvistettu. Riikka Oulussa pe 4.12., älä ehdota Riikkaa."
-    },
-    {
-      "id": "info-ambrosia-2027-03-19",
-      "who": "ellen",
-      "title": "Ambrosia leiri · Vierumäki",
-      "date": "2027-03-19",
-      "kind": "info",
-      "place": "Vierumäki",
-      "dateEnd": "2027-03-21"
-    },
-    {
-      "id": "info-ambrosia-2027-06-11",
-      "who": "ellen",
-      "title": "Ambrosia voimistelupäivät · Espoo",
-      "date": "2027-06-11",
-      "kind": "info",
-      "place": "Espoo",
-      "dateEnd": "2027-06-13"
-    },
-    {
-      "id": "sheet-mea-2026-11-30",
-      "who": "mea",
-      "title": "Lianna",
-      "date": "2026-11-30",
-      "start": "18:00",
-      "end": "19:00",
-      "place": "",
-      "kind": "treeni"
-    },
-    {
-      "id": "sheet-milla-2026-11-30",
-      "who": "milla",
-      "title": "Vivida",
-      "date": "2026-11-30",
-      "start": "17:30",
-      "end": "18:30",
-      "place": "Luola",
-      "kind": "treeni"
-    },
-    {
       "id": "info-ellen-ambrosia-2026-12-01",
       "who": "ellen",
       "title": "Ambrosia treeni",
@@ -960,6 +912,54 @@
       "date": "2027-02-01",
       "kind": "info",
       "note": "Wilma 1.12. Ei kellonaikaa."
+    },
+    {
+      "id": "info-ambrosia-2026-12-04",
+      "who": "ellen",
+      "title": "Ambrosia leiri · Vierumäki",
+      "date": "2026-12-04",
+      "kind": "info",
+      "place": "Vierumäki",
+      "dateEnd": "2026-12-05",
+      "note": "kulku Juna+taksi; huoltaja Mika; yö Vierumäki"
+    },
+    {
+      "id": "info-ambrosia-2027-03-19",
+      "who": "ellen",
+      "title": "Ambrosia leiri · Vierumäki",
+      "date": "2027-03-19",
+      "kind": "info",
+      "place": "Vierumäki",
+      "dateEnd": "2027-03-21"
+    },
+    {
+      "id": "info-ambrosia-2027-06-11",
+      "who": "ellen",
+      "title": "Ambrosia voimistelupäivät · Espoo",
+      "date": "2027-06-11",
+      "kind": "info",
+      "place": "Espoo",
+      "dateEnd": "2027-06-13"
+    },
+    {
+      "id": "sheet-mea-2026-12-02",
+      "who": "mea",
+      "title": "Lianna",
+      "date": "2026-12-02",
+      "start": "18:00",
+      "end": "20:30",
+      "place": "",
+      "kind": "treeni"
+    },
+    {
+      "id": "sheet-milla-2026-12-02",
+      "who": "milla",
+      "title": "Vivida",
+      "date": "2026-12-02",
+      "start": "18:00",
+      "end": "20:30",
+      "place": "BellaCenter",
+      "kind": "treeni"
     }
   ],
   "schoolLunch": {

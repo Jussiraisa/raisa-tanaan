@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796016931628,
+  "updated": 1796101161518,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -688,10 +688,10 @@
     {
       "id": "info-wilma-milla-aanitiedosto-2027-01-14",
       "who": "milla",
-      "title": "Äänitiedoston palautus",
+      "title": "RUB12 äänitiedoston palautus",
       "date": "2027-01-14",
       "kind": "info",
-      "note": "Wilma 19.11. Ei kellonaikaa."
+      "note": "Wilma 1.12. Ei kellonaikaa."
     },
     {
       "id": "info-wilma-mea-ma3-koe-2026-12-17",
@@ -775,11 +775,11 @@
     {
       "id": "info-wilma-milla-fy-valitesti-2027-01-11",
       "who": "milla",
-      "title": "FY välitesti (fysiikka)",
+      "title": "FY välitesti (fysiikka, Abitti)",
       "date": "2027-01-11",
       "start": "09:40",
       "kind": "info",
-      "note": "Wilma 26.11. Loppuaika ei tiedossa."
+      "note": "Wilma 1.12. Abitti. Loppuaika ei tiedossa."
     },
     {
       "id": "info-wilma-milla-fy-pistari3-2027-01-20",
@@ -793,11 +793,12 @@
     {
       "id": "info-wilma-milla-fy-paattopaiva-2027-02-03",
       "who": "milla",
-      "title": "FY päättöpäivä (ryhmätehtävä 8.30 + testi 9.10)",
+      "title": "FY päättöpäivä (ryhmätehtävä 8.30 + testi Abitti 9.10)",
       "date": "2027-02-03",
       "start": "08:30",
+      "end": "10:40",
       "kind": "info",
-      "note": "Wilma 26.11."
+      "note": "Wilma 1.12. Klo 8.30–10.40, testi Abitti 9.10."
     },
     {
       "id": "info-wilma-ellen-ue-koe-2026-12-04",
@@ -926,6 +927,14 @@
       "date": "2027-01-25",
       "kind": "info",
       "note": "Wilma 30.11. Ei kellonaikaa."
+    },
+    {
+      "id": "info-wilma-milla-ge01-meemitehtava-2027-02-01",
+      "who": "milla",
+      "title": "GE01 meemitehtävä, karttanimistötesti ja megatrendit-ryhmätyö",
+      "date": "2027-02-01",
+      "kind": "info",
+      "note": "Wilma 1.12. Ei kellonaikaa."
     }
   ],
   "schoolLunch": {

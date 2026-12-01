@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796103537773,
+  "updated": 1796124331115,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -566,15 +566,6 @@
       "place": "London Stansted (STN)"
     },
     {
-      "id": "cal-dbuoe5fce9gc91k772nipmm6cg",
-      "title": "Mea · BI3-koe + BI-vihkon palautus",
-      "date": "2026-12-01",
-      "start": "08:00",
-      "end": "09:00",
-      "kind": "cal",
-      "place": "Jynkänlahden koulu"
-    },
-    {
       "id": "cal-_710k8gi28cqjgb9n71330b9k89330b9o852jgb9j88p38chn6osk6ha36g_20261201T150000Z",
       "title": "Mea valmennus",
       "date": "2026-12-01",
@@ -641,16 +632,6 @@
       "kind": "info",
       "driver": "",
       "status": ""
-    },
-    {
-      "id": "info-wilma-mea-bi3-koe-2026-12-01",
-      "who": "mea",
-      "title": "BI3-koe + BI-vihkon palautus",
-      "date": "2026-12-01",
-      "start": "08:00",
-      "end": "09:00",
-      "kind": "info",
-      "note": "kpl 7, 8, 10, 15–17 + ympäristöuhkia-taulukko + monisteet; vihkotyön palautus (A-KS). Lontoossa, sovi uusinta. Poissaolo hyväksytty 30.11.–2.12."
     },
     {
       "id": "info-wilma-mea-ke3-koe-2026-12-11",
@@ -970,7 +951,7 @@
       "kind": "info",
       "place": "Vierumäki",
       "dateEnd": "2026-12-05",
-      "note": "kulku Juna+taksi; huoltaja Mika; yö Vierumäki. Huoltaja ja kyyti varmistamatta — ei vahvistettu. Riikka Oulussa pe 4.12., älä ehdota Riikkaa."
+      "note": "kulku Juna+taksi; huoltaja Mika; yö Vierumäki"
     },
     {
       "id": "info-ambrosia-2027-03-19",
@@ -999,17 +980,6 @@
       "end": "20:30",
       "place": "",
       "kind": "treeni"
-    },
-    {
-      "id": "sheet-mea-2026-12-04",
-      "who": "mea",
-      "title": "Lianna",
-      "date": "2026-12-04",
-      "start": "18:00",
-      "end": "20:30",
-      "place": "BellaCenter",
-      "kind": "treeni",
-      "note": "Sheet vko 49: 18–20:30. Kyyti varmistamatta. Riikka Oulussa — älä ehdota Riikkaa. Voi osua päällekkäin Ellenin Vierumäki-lähdön kanssa (lähtöaika avoin)."
     },
     {
       "id": "sheet-milla-2026-12-02",

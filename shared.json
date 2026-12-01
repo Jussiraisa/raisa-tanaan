@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796103337074,
+  "updated": 1796103537773,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -504,19 +504,37 @@
       "driver": "varmistamatta",
       "status": "",
       "ride": "vie+hakee",
-      "note": "to 3.12. Welhot 17.00–18.30 Puijonsarven koulu: kyyti varmistamatta. Riikka Oulussa."
+      "note": "to 3.12. Welhot 17.00–18.30 Puijonsarven koulu: kyyti varmistamatta. Riikka Oulussa. Jussi paikkakunnalla (EIC WebEx 15–16). Mahdollinen päällekkäisyys: Millan teatteri 18.30."
     },
     "info-ambrosia-2026-12-04": {
       "driver": "varmistamatta",
       "status": "",
       "ride": "",
-      "note": "Vierumäki pe–la 4.–5.12. Sheetissä huoltaja Mika ja kulku juna+taksi, mutta huoltajaa ja kyytiä ei ole vahvistettu. Paluukyyti la avoin. Riikka Oulussa pe 4.12."
+      "note": "Vierumäki pe–la 4.–5.12. Sheetissä huoltaja Mika ja kulku juna+taksi, mutta huoltajaa ja kyytiä ei ole vahvistettu (vienti junalle / paluu la avoin). Riikka Oulussa pe 4.12. Ellenillä UE-koe pe (lukkarissa 12.15–13.00, kokeen tarkka aika ei tiedossa) — lähtöaika avoin."
     },
     "info-ellen-ambrosia-2026-12-01": {
       "driver": "ei osallistu (Lontoo), varmistamatta",
       "status": "",
       "ride": "",
       "note": "Tiistain meidän-kyyti ei voi toteutua (perhe Lontoossa)."
+    },
+    "sheet-mea-2026-12-04": {
+      "driver": "varmistamatta",
+      "status": "",
+      "ride": "vie+hakee",
+      "note": "pe 4.12. Lianna 18.00–20.30 BellaCenter: kyyti varmistamatta. Riikka Oulussa. Ellenin Vierumäki-lähtö saman päivän aikana, aika avoin."
+    },
+    "info-milla-saran-teatteri-2026-12-03": {
+      "driver": "varmistamatta",
+      "status": "",
+      "ride": "",
+      "note": "to 3.12. 18.30–19.30: kyyti varmistamatta. Päällekkäin Samuelin Welhot-haun kanssa."
+    },
+    "info-milla-pikkujoulut-2026-12-04": {
+      "driver": "varmistamatta",
+      "status": "",
+      "ride": "",
+      "note": "pe 4.12. 14.00–15.00 (epävarma): kyyti varmistamatta. Riikka Oulussa."
     }
   },
   "cooks": {
@@ -870,7 +888,38 @@
       "end": "18:30",
       "place": "Puijonsarven koulu",
       "kind": "treeni",
-      "note": "Kyyti varmistamatta. Riikka Oulussa 2.–4.12. (lähtö ke 15.30) — älä ehdota Riikkaa."
+      "note": "Kyyti varmistamatta. Riikka Oulussa 2.–4.12. (lähtö ke 15.30) — älä ehdota Riikkaa. Jussilla ei työreissua, mutta EIC-haastattelu WebExissä to 15.00–16.00. Millan Saran teatteri to 18.30–19.30 (ical, paikka avoin) osuu hakuaikaan."
+    },
+    {
+      "id": "info-jussi-eic-2026-12-03",
+      "who": "",
+      "title": "Jussi EIC Accelerator -haastattelu (WebEx)",
+      "date": "2026-12-03",
+      "start": "15:00",
+      "end": "16:00",
+      "kind": "info",
+      "place": "WebEx",
+      "note": "Outlook: EIC Accelerator -asiantuntijahaastattelu 15.00–16.00. Ei työreissua (etä). Voi kiristää Samuelin Welhot-vientiä (~16.30)."
+    },
+    {
+      "id": "info-milla-saran-teatteri-2026-12-03",
+      "who": "milla",
+      "title": "Saran teatteri",
+      "date": "2026-12-03",
+      "start": "18:30",
+      "end": "19:30",
+      "kind": "info",
+      "note": "Lähde: Millan kalenteri (fiilis). Paikka avoin. Kyyti varmistamatta. Riikka Oulussa — älä ehdota Riikkaa. Osuu Samuelin Welhot-hakuun 18.30."
+    },
+    {
+      "id": "info-milla-pikkujoulut-2026-12-04",
+      "who": "milla",
+      "title": "Pikkujoulut?",
+      "date": "2026-12-04",
+      "start": "14:00",
+      "end": "15:00",
+      "kind": "info",
+      "note": "Lähde: Millan kalenteri (fiilis), merkintä epävarma (?). Paikka avoin. Koulu päättyy 14.20. Kyyti varmistamatta. Riikka Oulussa — älä ehdota Riikkaa."
     },
     {
       "id": "info-wilma-milla-ge01-valikoe1-2026-12-07",
@@ -921,7 +970,7 @@
       "kind": "info",
       "place": "Vierumäki",
       "dateEnd": "2026-12-05",
-      "note": "kulku Juna+taksi; huoltaja Mika; yö Vierumäki"
+      "note": "kulku Juna+taksi; huoltaja Mika; yö Vierumäki. Huoltaja ja kyyti varmistamatta — ei vahvistettu. Riikka Oulussa pe 4.12., älä ehdota Riikkaa."
     },
     {
       "id": "info-ambrosia-2027-03-19",
@@ -950,6 +999,17 @@
       "end": "20:30",
       "place": "",
       "kind": "treeni"
+    },
+    {
+      "id": "sheet-mea-2026-12-04",
+      "who": "mea",
+      "title": "Lianna",
+      "date": "2026-12-04",
+      "start": "18:00",
+      "end": "20:30",
+      "place": "BellaCenter",
+      "kind": "treeni",
+      "note": "Sheet vko 49: 18–20:30. Kyyti varmistamatta. Riikka Oulussa — älä ehdota Riikkaa. Voi osua päällekkäin Ellenin Vierumäki-lähdön kanssa (lähtöaika avoin)."
     },
     {
       "id": "sheet-milla-2026-12-02",

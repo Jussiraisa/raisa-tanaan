@@ -241,6 +241,35 @@ def drop_expired_extras(extras, now: datetime):
     return [extra for extra in extras if not is_expired_extra(extra, now)]
 
 
+
+CUSTOM_NOTE_RE = re.compile(r"varmistamatta|ei vahvistettu|älä ehdota", re.I)
+
+
+def custom_note_suffix(note: str) -> str:
+    parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", (note or "").strip()) if p.strip()]
+    keep = []
+    for i, part in enumerate(parts):
+        if CUSTOM_NOTE_RE.search(part) or (
+            i > 0 and not re.match(r"^(kulku|huoltaja|yö|kuski)\b", part, re.I)
+        ):
+            keep.append(part)
+    return " ".join(keep)
+
+
+def preserve_custom_note(old_note, new_note):
+    """Keep board-only suffixes (e.g. varmistamatta / älä ehdota) when the sheet refreshes."""
+    old_note = (old_note or "").strip()
+    new_note = (new_note or "").strip()
+    custom = custom_note_suffix(old_note) if old_note else ""
+    if old_note and (not new_note or old_note == new_note or old_note.startswith(new_note)):
+        return old_note or None
+    if custom:
+        if custom in (new_note or ""):
+            return new_note or None
+        return (new_note.rstrip(". ") + ". " + custom) if new_note else custom
+    return new_note or None
+
+
 AMBROSIA = {
     "url": "https://docs.google.com/spreadsheets/d/16me62qlQyhhczEd_9H08DJw_5w4On9uUSIpa-21mEF0/export?format=csv",
     "fallback": "/workspace/sheet-16me62qlQyhhczEd_9H08DJw_5w4On9uUSIpa-21mEF0.csv",
@@ -352,6 +381,17 @@ def main():
     old_extras = shared.get("extras") or []
     amb = ambrosia_events()
     print(f"ambrosia events: {amb}")
+    if amb:
+        old_amb = {
+            str(e.get("id") or ""): e
+            for e in old_extras
+            if str(e.get("id") or "").startswith(AMB_PREFIX)
+        }
+        for ev in amb:
+            old = old_amb.get(ev["id"]) or {}
+            ev["note"] = preserve_custom_note(old.get("note"), ev.get("note"))
+            if not ev.get("note"):
+                ev.pop("note", None)
     kept = [
         e
         for e in old_extras

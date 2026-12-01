@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796101161518,
+  "updated": 1796102412002,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -548,12 +548,6 @@
       "place": "London Stansted (STN)"
     },
     {
-      "id": "cal-crk7g4f08aq19vp6uv2ihm8jpc",
-      "title": "Perhe · Nikotiini-info ilmoittautuminen DL",
-      "date": "2026-11-30",
-      "kind": "cal"
-    },
-    {
       "id": "cal-dbuoe5fce9gc91k772nipmm6cg",
       "title": "Mea · BI3-koe + BI-vihkon palautus",
       "date": "2026-12-01",
@@ -578,6 +572,37 @@
       "end": "19:15",
       "kind": "cal",
       "place": "Teams"
+    },
+    {
+      "id": "cal-9jvg31au6ftcqp0rem0tmrjg4k",
+      "title": "Milla · GE01.4 Välikoe 1 (Teams, DL 7.12.)",
+      "date": "2026-12-02",
+      "dateEnd": "2026-12-07",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-_e1in4q355lp6iqbbddgiqqrfelm7ab9i60p3cc9i60p40qjledpmi",
+      "title": "Riikan koulupäivät",
+      "date": "2026-12-02",
+      "dateEnd": "2026-12-04",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-uj3lqgarli94vbgbhid9l6p4n0",
+      "title": "Mea · HI3-koe",
+      "date": "2026-12-02",
+      "start": "10:45",
+      "end": "11:30",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-_6h1j2h268csj8b9g74r3eb9k6ook8b9p8csjgb9g65336c9p8gqk2d9i74",
+      "title": "Riikka Oulu",
+      "date": "2026-12-02",
+      "dateEnd": "2026-12-04",
+      "start": "21:00",
+      "end": "22:00",
+      "kind": "cal"
     },
     {
       "id": "info-wilma-perhe-nikotiini-info-2026-12-01",

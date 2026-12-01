@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796124331115,
+  "updated": 1796146577286,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -564,23 +564,6 @@
       "dateEnd": "2026-12-02",
       "kind": "cal",
       "place": "London Stansted (STN)"
-    },
-    {
-      "id": "cal-_710k8gi28cqjgb9n71330b9k89330b9o852jgb9j88p38chn6osk6ha36g_20261201T150000Z",
-      "title": "Mea valmennus",
-      "date": "2026-12-01",
-      "start": "17:00",
-      "end": "17:45",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-urd95gbtcr8arqu4ocg3g0u21o",
-      "title": "Perhe · Nikotiini-info vanhemmille (Teams)",
-      "date": "2026-12-01",
-      "start": "18:00",
-      "end": "19:15",
-      "kind": "cal",
-      "place": "Teams"
     },
     {
       "id": "cal-9jvg31au6ftcqp0rem0tmrjg4k",

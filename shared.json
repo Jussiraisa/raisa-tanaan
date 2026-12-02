@@ -498,7 +498,7 @@
       "driver": "varmistamatta",
       "status": "",
       "ride": "",
-      "note": "HEL 12.45, Kuopion saapuminen auki. Riikka ei kuskiksi (lähtö Ouluun 15.30)."
+      "note": "HEL 12.45, perhe ajaa itse kentältä (lähtö n. 14), Kuopiossa n. 18.30. Riikka ei kuskiksi (lähtö Ouluun 15.30)."
     },
     "kyyti-samuel-welhot-2026-12-03": {
       "driver": "varmistamatta",
@@ -531,22 +531,22 @@
       "note": "pe 4.12. 14.00–15.00 (epävarma): kyyti varmistamatta. Riikka Oulussa."
     },
     "kyyti-ellen-ambrosia-2026-12-02": {
-      "driver": "Sofian perhe (oletus), haku auki, varmistamatta",
+      "driver": "Vienti auki (Sofian perhe -oletus, ei ehditä kotoa), haku Jussi mahdollinen 20.30, varmistamatta",
       "status": "",
-      "ride": "vie",
-      "note": "Ke-oletus: vienti Sofian perhe. Haku auki. Osallistuminen varmistamatta (Kuopion saapuminen auki). Älä ehdota Riikkaa."
+      "ride": "vie+hakee",
+      "note": "Ke-oletus: vienti Sofian perhe. Perhe ajaa itse HEL-kentältä (lähtö n. 14), Kuopiossa n. 18.30 — ei ehdi klo 18 vienteihin. Haku 20.30 Jussi mahdollinen, varmistamatta. Riikka ei kuskiksi."
     },
     "sheet-mea-2026-12-02": {
-      "driver": "varmistamatta",
+      "driver": "Vienti auki, haku Jussi mahdollinen 20.30, varmistamatta",
       "status": "",
       "ride": "vie+hakee",
-      "note": "ke 2.12. Lianna 18.00–20.30 BellaCenter: osallistuminen ja kyyti varmistamatta. Kuopion saapuminen auki. Riikka ei kuskiksi."
+      "note": "ke 2.12. Lianna 18.00–20.30 BellaCenter: Perhe ajaa itse HEL-kentältä (lähtö n. 14), Kuopiossa n. 18.30 — ei ehdi klo 18 vienteihin. Haku 20.30 Jussi mahdollinen, varmistamatta. Riikka ei kuskiksi."
     },
     "sheet-milla-2026-12-02": {
-      "driver": "varmistamatta",
+      "driver": "Vienti auki, haku Jussi mahdollinen 20.30, varmistamatta",
       "status": "",
       "ride": "vie+hakee",
-      "note": "ke 2.12. Vivida 18.00–20.30 BellaCenter: osallistuminen ja kyyti varmistamatta. Kuopion saapuminen auki. Riikka ei kuskiksi."
+      "note": "ke 2.12. Vivida 18.00–20.30 BellaCenter: Perhe ajaa itse HEL-kentältä (lähtö n. 14), Kuopiossa n. 18.30 — ei ehdi klo 18 vienteihin. Haku 20.30 Jussi mahdollinen, varmistamatta. Riikka ei kuskiksi."
     }
   },
   "cooks": {
@@ -823,7 +823,7 @@
       "title": "Paluu Lontoosta (FR2344 STN 07.55 → HEL 12.45)",
       "date": "2026-12-02",
       "kind": "info",
-      "note": "FR2344 STN 07.55 → HEL 12.45 (Suomen aikaa). Kuopion saapuminen auki: kalenterissa, Gmailissa ja Outlook-kalenterissa ei junaa eikä jatkolentoa HEL 12.45 jälkeen. Riikka lähtee Ouluun klo 15.30 (Perhe-kalenteri: Riikan koulupäivät) — älä ehdota Riikkaa kuskiksi 2.–4.12."
+      "note": "FR2344 STN 07.55 → HEL 12.45 (Suomen aikaa). Auto Helsinki-Vantaalla: perhe ajaa itse Kuopioon, lähtö n. 14, saapuminen n. 18.30. Riikka lähtee Ouluun klo 15.30 — älä ehdota Riikkaa kuskiksi 2.–4.12."
     },
     {
       "id": "kyyti-ellen-ambrosia-2026-12-02",
@@ -834,7 +834,7 @@
       "end": "20:30",
       "place": "Kuopiohalli",
       "kind": "treeni",
-      "note": "Joukkueen kalenterissa treeni on (ei erillistä viikkosheetiä). Taululla 25.11. merkitty pois Lontoon paluun takia, mutta virallista peruutusta ei löytynyt. Osallistuminen varmistamatta, koska Kuopion saapuminen auki. Vienti Sofian perhe (ke-oletus), haku auki, varmistamatta. Riikka ei kuskiksi (lähtö Ouluun 15.30). Jussi vain jos ehtii Kuopioon."
+      "note": "Joukkueen kalenterissa treeni on (ei erillistä viikkosheetiä). Perhe ajaa itse HEL-kentältä (lähtö n. 14), Kuopiossa n. 18.30 — ei ehdi klo 18 vienteihin. Haku 20.30 Jussi mahdollinen, varmistamatta. Riikka ei kuskiksi."
     },
     {
       "id": "info-riikka-oulu-2026-12-02",
@@ -976,7 +976,7 @@
       "end": "20:30",
       "place": "BellaCenter",
       "kind": "treeni",
-      "note": "Lianna-sheet vko 49: ke 2.12. 18–20.30 (valkku Hilla) — ei peruttu. Osallistuminen ja kyyti varmistamatta (Kuopion saapuminen auki). Riikka ei kuskiksi."
+      "note": "Lianna-sheet vko 49: ke 2.12. 18–20.30 (valkku Hilla) — ei peruttu. Perhe ajaa itse HEL-kentältä (lähtö n. 14), Kuopiossa n. 18.30 — ei ehdi klo 18 vienteihin. Haku 20.30 Jussi mahdollinen, varmistamatta. Riikka ei kuskiksi."
     },
     {
       "id": "sheet-milla-2026-12-02",
@@ -987,7 +987,7 @@
       "end": "20:30",
       "place": "BellaCenter",
       "kind": "treeni",
-      "note": "Vivida-sheet vko 49: ke 2.12. 18–20.30 @BC (valkku Sara) — ei peruttu. Osallistuminen ja kyyti varmistamatta (Kuopion saapuminen auki). Riikka ei kuskiksi."
+      "note": "Vivida-sheet vko 49: ke 2.12. 18–20.30 @BC (valkku Sara) — ei peruttu. Perhe ajaa itse HEL-kentältä (lähtö n. 14), Kuopiossa n. 18.30 — ei ehdi klo 18 vienteihin. Haku 20.30 Jussi mahdollinen, varmistamatta. Riikka ei kuskiksi."
     }
   ],
   "schoolLunch": {

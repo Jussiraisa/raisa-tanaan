@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796189749962,
+  "updated": 1796206575160,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -592,14 +592,6 @@
       "kind": "cal"
     },
     {
-      "id": "cal-uj3lqgarli94vbgbhid9l6p4n0",
-      "title": "Mea · HI3-koe",
-      "date": "2026-12-02",
-      "start": "10:45",
-      "end": "11:30",
-      "kind": "cal"
-    },
-    {
       "id": "cal-_6h1j2h268csj8b9g74r3eb9k6ook8b9p8csjgb9g65336c9p8gqk2d9i74",
       "title": "Riikka Oulu",
       "date": "2026-12-02",
@@ -939,17 +931,6 @@
       "note": "kulku Juna+taksi; huoltaja Mika; yö Vierumäki. Huoltaja ja kyyti varmistamatta — ei vahvistettu. Riikka Oulussa pe 4.12., älä ehdota Riikkaa."
     },
     {
-      "id": "sheet-mea-2026-12-04",
-      "who": "mea",
-      "title": "Lianna",
-      "date": "2026-12-04",
-      "start": "18:00",
-      "end": "20:30",
-      "place": "BellaCenter",
-      "kind": "treeni",
-      "note": "Lianna-sheet vko 49: pe 4.12. 18–20.30 (valkku Elli). Kyyti varmistamatta. Riikka Oulussa. Ellenin Vierumäki-lähtö saman päivän aikana, aika avoin."
-    },
-    {
       "id": "info-ambrosia-2027-03-19",
       "who": "ellen",
       "title": "Ambrosia leiri · Vierumäki",
@@ -974,9 +955,8 @@
       "date": "2026-12-02",
       "start": "18:00",
       "end": "20:30",
-      "place": "BellaCenter",
-      "kind": "treeni",
-      "note": "Lianna-sheet vko 49: ke 2.12. 18–20.30 (valkku Hilla) — ei peruttu. Perhe ajaa itse HEL-kentältä (lähtö n. 14), Kuopiossa n. 18.30 — ei ehdi klo 18 vienteihin. Haku 20.30 Jussi mahdollinen, varmistamatta. Riikka ei kuskiksi."
+      "place": "",
+      "kind": "treeni"
     },
     {
       "id": "sheet-milla-2026-12-02",
@@ -986,8 +966,7 @@
       "start": "18:00",
       "end": "20:30",
       "place": "BellaCenter",
-      "kind": "treeni",
-      "note": "Vivida-sheet vko 49: ke 2.12. 18–20.30 @BC (valkku Sara) — ei peruttu. Perhe ajaa itse HEL-kentältä (lähtö n. 14), Kuopiossa n. 18.30 — ei ehdi klo 18 vienteihin. Haku 20.30 Jussi mahdollinen, varmistamatta. Riikka ei kuskiksi."
+      "kind": "treeni"
     }
   ],
   "schoolLunch": {

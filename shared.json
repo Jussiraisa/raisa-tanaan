@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796188684478,
+  "updated": 1796189749962,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -498,7 +498,7 @@
       "driver": "varmistamatta",
       "status": "",
       "ride": "",
-      "note": "HEL 12.45, jatko Kuopioon avoin. Riikka ei kuskiksi (lähtö Ouluun 15.30)."
+      "note": "HEL 12.45, Kuopion saapuminen auki. Riikka ei kuskiksi (lähtö Ouluun 15.30)."
     },
     "kyyti-samuel-welhot-2026-12-03": {
       "driver": "varmistamatta",
@@ -511,12 +511,6 @@
       "status": "",
       "ride": "",
       "note": "Vierumäki pe–la 4.–5.12. Sheetissä huoltaja Mika ja kulku juna+taksi, mutta huoltajaa ja kyytiä ei ole vahvistettu (vienti junalle / paluu la avoin). Riikka Oulussa pe 4.12. Ellenillä UE-koe pe (lukkarissa 12.15–13.00, kokeen tarkka aika ei tiedossa) — lähtöaika avoin."
-    },
-    "info-ellen-ambrosia-2026-12-01": {
-      "driver": "ei osallistu (Lontoo), varmistamatta",
-      "status": "",
-      "ride": "",
-      "note": "Tiistain meidän-kyyti ei voi toteutua (perhe Lontoossa)."
     },
     "sheet-mea-2026-12-04": {
       "driver": "varmistamatta",
@@ -535,6 +529,24 @@
       "status": "",
       "ride": "",
       "note": "pe 4.12. 14.00–15.00 (epävarma): kyyti varmistamatta. Riikka Oulussa."
+    },
+    "kyyti-ellen-ambrosia-2026-12-02": {
+      "driver": "Sofian perhe (oletus), haku auki, varmistamatta",
+      "status": "",
+      "ride": "vie",
+      "note": "Ke-oletus: vienti Sofian perhe. Haku auki. Osallistuminen varmistamatta (Kuopion saapuminen auki). Älä ehdota Riikkaa."
+    },
+    "sheet-mea-2026-12-02": {
+      "driver": "varmistamatta",
+      "status": "",
+      "ride": "vie+hakee",
+      "note": "ke 2.12. Lianna 18.00–20.30 BellaCenter: osallistuminen ja kyyti varmistamatta. Kuopion saapuminen auki. Riikka ei kuskiksi."
+    },
+    "sheet-milla-2026-12-02": {
+      "driver": "varmistamatta",
+      "status": "",
+      "ride": "vie+hakee",
+      "note": "ke 2.12. Vivida 18.00–20.30 BellaCenter: osallistuminen ja kyyti varmistamatta. Kuopion saapuminen auki. Riikka ei kuskiksi."
     }
   },
   "cooks": {
@@ -811,7 +823,18 @@
       "title": "Paluu Lontoosta (FR2344 STN 07.55 → HEL 12.45)",
       "date": "2026-12-02",
       "kind": "info",
-      "note": "Jatkomatka Kuopioon varmistamatta (kalenterissa ei junaa eikä jatkolentoa HEL 12.45 jälkeen). Riikka lähtee Ouluun klo 15.30 — älä ehdota Riikkaa kuskiksi 2.–4.12."
+      "note": "FR2344 STN 07.55 → HEL 12.45 (Suomen aikaa). Kuopion saapuminen auki: kalenterissa, Gmailissa ja Outlook-kalenterissa ei junaa eikä jatkolentoa HEL 12.45 jälkeen. Riikka lähtee Ouluun klo 15.30 (Perhe-kalenteri: Riikan koulupäivät) — älä ehdota Riikkaa kuskiksi 2.–4.12."
+    },
+    {
+      "id": "kyyti-ellen-ambrosia-2026-12-02",
+      "who": "ellen",
+      "title": "Ambrosia",
+      "date": "2026-12-02",
+      "start": "18:00",
+      "end": "20:30",
+      "place": "Kuopiohalli",
+      "kind": "treeni",
+      "note": "Joukkueen kalenterissa treeni on (ei erillistä viikkosheetiä). Taululla 25.11. merkitty pois Lontoon paluun takia, mutta virallista peruutusta ei löytynyt. Osallistuminen varmistamatta, koska Kuopion saapuminen auki. Vienti Sofian perhe (ke-oletus), haku auki, varmistamatta. Riikka ei kuskiksi (lähtö Ouluun 15.30). Jussi vain jos ehtii Kuopioon."
     },
     {
       "id": "info-riikka-oulu-2026-12-02",
@@ -820,7 +843,7 @@
       "date": "2026-12-02",
       "dateEnd": "2026-12-04",
       "kind": "info",
-      "note": "Lähtö ke 2.12. klo 15.30. Älä ehdota Riikkaa kuskiksi 2.–4.12."
+      "note": "Lähtö ke 2.12. klo 15.30 (Perhe-kalenteri, tapahtuma Riikan koulupäivät). Jussin kalenterissa 'Riikka Oulu' alkaa klo 21.00 ke ja päättyy pe 22.00. Älä ehdota Riikkaa kuskiksi 2.–4.12."
     },
     {
       "id": "kyyti-samuel-welhot-2026-12-03",
@@ -916,6 +939,17 @@
       "note": "kulku Juna+taksi; huoltaja Mika; yö Vierumäki. Huoltaja ja kyyti varmistamatta — ei vahvistettu. Riikka Oulussa pe 4.12., älä ehdota Riikkaa."
     },
     {
+      "id": "sheet-mea-2026-12-04",
+      "who": "mea",
+      "title": "Lianna",
+      "date": "2026-12-04",
+      "start": "18:00",
+      "end": "20:30",
+      "place": "BellaCenter",
+      "kind": "treeni",
+      "note": "Lianna-sheet vko 49: pe 4.12. 18–20.30 (valkku Elli). Kyyti varmistamatta. Riikka Oulussa. Ellenin Vierumäki-lähtö saman päivän aikana, aika avoin."
+    },
+    {
       "id": "info-ambrosia-2027-03-19",
       "who": "ellen",
       "title": "Ambrosia leiri · Vierumäki",
@@ -940,8 +974,9 @@
       "date": "2026-12-02",
       "start": "18:00",
       "end": "20:30",
-      "place": "",
-      "kind": "treeni"
+      "place": "BellaCenter",
+      "kind": "treeni",
+      "note": "Lianna-sheet vko 49: ke 2.12. 18–20.30 (valkku Hilla) — ei peruttu. Osallistuminen ja kyyti varmistamatta (Kuopion saapuminen auki). Riikka ei kuskiksi."
     },
     {
       "id": "sheet-milla-2026-12-02",
@@ -951,7 +986,8 @@
       "start": "18:00",
       "end": "20:30",
       "place": "BellaCenter",
-      "kind": "treeni"
+      "kind": "treeni",
+      "note": "Vivida-sheet vko 49: ke 2.12. 18–20.30 @BC (valkku Sara) — ei peruttu. Osallistuminen ja kyyti varmistamatta (Kuopion saapuminen auki). Riikka ei kuskiksi."
     }
   ],
   "schoolLunch": {
@@ -984,7 +1020,7 @@
       "2026-09-27": "NTV-kisat peruttu (Jussi: ei kisoja)",
       "2026-10-09": "Ellen ei mene Ambrosiaan (Jussi 8.10.)",
       "2026-10-16": "Ellen ei treeneissä tällä viikolla (fiilis 14.10)",
-      "2026-12-02": "lapset eivät mene treeneihin (Lähtö/paluu Lontoo)"
+      "2026-12-02": "kyyti merkitty erikseen, varmistamatta"
     },
     "info-kkp-2026-09-25": {
       "id": "info-kkp-2026-09-25",
@@ -1086,12 +1122,6 @@
     "cal-f7ef0m7r7some0ckhsvuqem3n0": {
       "2026-11-27": "duplikaatti (info-mea-milla-juna-2026-11-27)"
     },
-    "sheet-mea-2026-12-02": {
-      "2026-12-02": "lapset eivät mene treeneihin (Lähtö/paluu Lontoo)"
-    },
-    "sheet-milla-2026-12-02": {
-      "2026-12-02": "lapset eivät mene treeneihin (Lähtö/paluu Lontoo)"
-    },
     "sheet-milla-2026-11-27": {
       "2026-11-27": "Milla junalla Lontoon matkalle (juna 16:12)"
     },
@@ -1113,9 +1143,6 @@
       "2026-11-30": "ei osallistu (Lontoo), varmistamatta"
     },
     "cal-_710k8gi28cqjgb9n71330b9k89330b9o852jgb9j88p38chn6osk6ha36g_20261201T150000Z": {
-      "2026-12-01": "ei osallistu (Lontoo), varmistamatta"
-    },
-    "info-ellen-ambrosia-2026-12-01": {
       "2026-12-01": "ei osallistu (Lontoo), varmistamatta"
     }
   }

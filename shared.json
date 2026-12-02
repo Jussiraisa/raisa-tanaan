@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796146577286,
+  "updated": 1796188684478,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -597,16 +597,6 @@
       "kind": "cal"
     },
     {
-      "id": "info-wilma-perhe-nikotiini-info-2026-12-01",
-      "who": "perhe",
-      "title": "Nikotiini-info vanhemmille (Teams)",
-      "date": "2026-12-01",
-      "start": "18:00",
-      "end": "19:15",
-      "kind": "info",
-      "note": "Aurinkorinne, maksuton. Ilmoittaudu 30.11. mennessä."
-    },
-    {
       "id": "info-samuel-turnaus-2026-12-19",
       "who": "samuel",
       "title": "Welhot P9 turnaus Kuopio (Luola · kotiturnaus)",
@@ -814,17 +804,6 @@
       "date": "2026-12-04",
       "kind": "info",
       "note": "koe 6–13, HyOs. Wilma 27.11."
-    },
-    {
-      "id": "info-ellen-ambrosia-2026-12-01",
-      "who": "ellen",
-      "title": "Ambrosia treeni",
-      "date": "2026-12-01",
-      "start": "17:00",
-      "end": "18:30",
-      "place": "Kuopiohalli",
-      "kind": "treeni",
-      "note": "Tiistai-oletus: vienti+haku meidän. Perhe Lontoossa — oletuskyyti ei voi toteutua."
     },
     {
       "id": "info-lontoo-paluu-2026-12-02",

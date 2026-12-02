@@ -97,5 +97,6 @@
   "buyMonthKwh": 326.2,
   "buyAvgSnt": 11.7,
   "saunaEveningWarn": false,
+  "poissaTila": false,
   "saunaWanted": false
 }

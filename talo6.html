@@ -239,7 +239,8 @@
     document.getElementById("app").innerHTML =
       "<div class=\"head\"><div><div class=\"kicker\">Räisä · Talo</div>"
       + "<div class=\"date\">" + DAYS[now.wd] + " " + now.day + "." + now.month + ".</div>"
-      + "<div class=\"chip\">" + (d.home ? "Perhe kotona" : "Poissa") + (d.online ? " · koti verkossa" : "") + "</div></div>"
+      + "<div class=\"chip\">" + (d.home ? "Perhe kotona" : "Poissa") + (d.online ? " · koti verkossa" : "") + "</div>"
+      + (d.poissaTila ? "<div class=\"chip\">✈ Poissa-tila päällä</div>" : "") + "</div>"
       + "<div class=\"right\"><div class=\"clock\" id=\"clock\">" + pad(now.hour) + "." + pad(now.minute) + "</div>"
       + "<div class=\"wx\">" + esc(d.weatherIcon || "") + " <b>" + num(d.outC, 1) + "°</b> ulkona · " + esc(d.weather || "") + "</div></div></div>"
       + "<div class=\"hero " + heroClass + "\"><div class=\"lbl\">" + heroLbl + "</div>"

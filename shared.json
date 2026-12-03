@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796293438086,
+  "updated": 1796311505520,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -810,17 +810,6 @@
       "place": "Puijonsarven koulu",
       "kind": "treeni",
       "note": "Treeni pidetään (WA Welhot P9 1.12. Topias; ei kimppakyytitarjouksia). Ehdotus: Jussi vie n. 16.30 (EIC WebEx 15–16 jälkeen) ja hakee 18.30, varmistamatta. Riikka Oulussa 2.–4.12. — älä ehdota Riikkaa. Millan Saran teatteri to 18.30–19.30 (paikka avoin) osuu hakuaikaan."
-    },
-    {
-      "id": "info-jussi-eic-2026-12-03",
-      "who": "",
-      "title": "Jussi EIC Accelerator -haastattelu (WebEx)",
-      "date": "2026-12-03",
-      "start": "15:00",
-      "end": "16:00",
-      "kind": "info",
-      "place": "WebEx",
-      "note": "Outlook: EIC Accelerator -asiantuntijahaastattelu 15.00–16.00. Ei työreissua (etä). Voi kiristää Samuelin Welhot-vientiä (~16.30)."
     },
     {
       "id": "info-milla-saran-teatteri-2026-12-03",

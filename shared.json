@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796276206033,
+  "updated": 1796293438086,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -899,11 +899,10 @@
       "who": "ellen",
       "title": "Ambrosia leiri · Vierumäki",
       "date": "2026-12-04",
-      "dateEnd": "2026-12-05",
-      "start": "09:00",
       "kind": "info",
-      "place": "Kuopio-hallin piha → Vierumäki",
-      "note": "WA Ambrosia vanhemmat 1.12. Tanja: lähtö pe 4.12. klo 09.00 Kuopio-hallin pihalta autolla (olkaa hieman aiemmin), kuskeina Tiia ja Mika — ei juna+taksi. Ruoka ABC Kuortti 12, ohjelma 14. Yö Vierumäki. Paluu la 5.12.: lähtö Vierumäeltä 17.00, tauko ABC Heinola, kuskit ilmoittavat Kuopion saapumisajan Heinolasta. Ehdotus: Jussi vie n. 08.45 Kuopio-hallin pihaan, haku la Jussi (varmistamatta). Riikka Oulussa pe klo 22 asti — älä ehdota Riikkaa. Elleniltä jää pe UE-koe (Wilma: koe 6–13, HyOs). Kouluun ilmoitettava poissaolo ja kysyttävä kokeen uusinta."
+      "place": "Vierumäki",
+      "dateEnd": "2026-12-05",
+      "note": "kulku Juna+taksi; huoltaja Mika; yö Vierumäki. Tanja: lähtö pe 4.12. klo 09.00 Kuopio-hallin pihalta autolla (olkaa hieman aiemmin), kuskeina Tiia ja Mika — ei juna+taksi. Ruoka ABC Kuortti 12, ohjelma 14. Paluu la 5.12.: lähtö Vierumäeltä 17.00, tauko ABC Heinola, kuskit ilmoittavat Kuopion saapumisajan Heinolasta. Ehdotus: Jussi vie n. 08.45 Kuopio-hallin pihaan, haku la Jussi (varmistamatta). Riikka Oulussa pe klo 22 asti — älä ehdota Riikkaa. Elleniltä jää pe UE-koe (Wilma: koe 6–13, HyOs). Kouluun ilmoitettava poissaolo ja kysyttävä kokeen uusinta."
     },
     {
       "id": "info-ambrosia-2027-03-19",
@@ -930,9 +929,8 @@
       "date": "2026-12-04",
       "start": "18:00",
       "end": "20:30",
-      "place": "BellaCenter",
-      "kind": "treeni",
-      "note": "Lianna 18.00–20.30 BellaCenter. Perjantain kuski ringissä auki (WA Lianna kyytirinki: Reetta 29.11. 'Pe: ?'). Enni menee kaikille, pe ja la bussilla (Tiina 29.11.). Ehdotus: Jussi vie 17.30 ja hakee 20.30, ellei rinkiin tule tarjousta, varmistamatta. Riikka Oulussa — älä ehdota Riikkaa."
+      "place": "",
+      "kind": "treeni"
     }
   ],
   "schoolLunch": {

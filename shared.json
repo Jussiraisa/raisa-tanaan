@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796275534615,
+  "updated": 1796275642573,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -590,6 +590,12 @@
       "dateEnd": "2026-12-04",
       "start": "21:00",
       "end": "22:00",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-sgnj6go7gau9lh91i9a0oanaac",
+      "title": "Ellen · UE-koe",
+      "date": "2026-12-04",
       "kind": "cal"
     },
     {

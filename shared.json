@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796206575160,
+  "updated": 1796273189642,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -699,8 +699,10 @@
       "who": "mea",
       "title": "MA3-koe",
       "date": "2026-12-17",
+      "start": "11:15",
+      "end": "12:00",
       "kind": "info",
-      "note": "Wilma 23.11. Ei kellonaikaa."
+      "note": "Wilma 3.12. aamu: 11.15–12.00 (JenPu/KoEe). Aiemmin Wilma 23.11. ilman kellonaikaa."
     },
     {
       "id": "info-wilma-milla-ena01-valikoe-verbit-2026-12-15",
@@ -886,6 +888,17 @@
       "date": "2026-12-07",
       "kind": "info",
       "note": "Wilma 30.11. Teamsissa omalla ajalla 2.–7.12., 15 min, max 5 p."
+    },
+    {
+      "id": "info-wilma-milla-ge01-ilmastodialogi-2026-12-08",
+      "who": "milla",
+      "title": "GE01.4 ilmastodialogi-tilaisuus",
+      "date": "2026-12-08",
+      "start": "16:00",
+      "end": "18:30",
+      "place": "Lyseo",
+      "kind": "info",
+      "note": "Wilma 2.12. Tusa Maija. Voi korvata ma 7.12. oppitunnin."
     },
     {
       "id": "info-wilma-milla-ge01-tehtava2-2026-12-17",

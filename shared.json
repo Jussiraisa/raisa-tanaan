@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796379361272,
+  "updated": 1796392943886,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -867,6 +867,23 @@
       "date": "2027-02-01",
       "kind": "info",
       "note": "Wilma 1.12. Ei kellonaikaa."
+    },
+    {
+      "id": "info-wilma-mea-8lk-terveystarkastus-ilmo-2026-12-07",
+      "who": "mea",
+      "title": "DL: ilmoittaudu 8. lk terveystarkastukseen",
+      "date": "2026-12-04",
+      "dateEnd": "2026-12-07",
+      "kind": "info",
+      "note": "Wilma 4.12. ilta. Huoltajan tehtävä (Ilmoittaudu-painike Wilmassa), ilmoittautuminen päättyy ma 7.12. Ajat: ma 4.1.2027 klo 8.15–9.45 ja 9.45–11.15 Jynkänlahden koulu, Varsanpolku 2; ti 5.1.2027 klo 9.45–11.15, 12.00–13.30 ja 13.30–15.00 Jynkän ala-koulu, Maitotie 2, B-ovi."
+    },
+    {
+      "id": "info-wilma-samuel-myyjaisraha-2026-12-07",
+      "who": "samuel",
+      "title": "Tuo myyjäisraha 2,5 € kouluun",
+      "date": "2026-12-07",
+      "kind": "info",
+      "note": "Wilma 4.12. ilta. Opettaja Satu Pesonen-Kokko lainasi."
     },
     {
       "id": "kyyti-ellen-vierumaki-paluu-2026-12-05",

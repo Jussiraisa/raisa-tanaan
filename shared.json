@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796311505520,
+  "updated": 1796361868395,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -801,27 +801,6 @@
       "note": "Lähtö ke 2.12. klo 15.30 (Perhe-kalenteri, tapahtuma Riikan koulupäivät). Jussin kalenterissa 'Riikka Oulu' alkaa klo 21.00 ke ja päättyy pe 22.00. Älä ehdota Riikkaa kuskiksi 2.–4.12."
     },
     {
-      "id": "kyyti-samuel-welhot-2026-12-03",
-      "who": "samuel",
-      "title": "Welhot",
-      "date": "2026-12-03",
-      "start": "17:00",
-      "end": "18:30",
-      "place": "Puijonsarven koulu",
-      "kind": "treeni",
-      "note": "Treeni pidetään (WA Welhot P9 1.12. Topias; ei kimppakyytitarjouksia). Ehdotus: Jussi vie n. 16.30 (EIC WebEx 15–16 jälkeen) ja hakee 18.30, varmistamatta. Riikka Oulussa 2.–4.12. — älä ehdota Riikkaa. Millan Saran teatteri to 18.30–19.30 (paikka avoin) osuu hakuaikaan."
-    },
-    {
-      "id": "info-milla-saran-teatteri-2026-12-03",
-      "who": "milla",
-      "title": "Saran teatteri",
-      "date": "2026-12-03",
-      "start": "18:30",
-      "end": "19:30",
-      "kind": "info",
-      "note": "Lähde: Millan kalenteri (fiilis). Paikka avoin (ei tietoa WA:ssa). Osuu Samuelin Welhot-hakuun 18.30. Ehdotus: Jussi vie Millan heti Samuelin haun jälkeen, tai Milla kysyy kyytiä kaverilta, varmistamatta. Haku 19.30 avoin. Riikka Oulussa — älä ehdota Riikkaa."
-    },
-    {
       "id": "info-milla-pikkujoulut-2026-12-04",
       "who": "milla",
       "title": "Pikkujoulut?",
@@ -919,6 +898,26 @@
       "start": "18:00",
       "end": "20:30",
       "place": "",
+      "kind": "treeni"
+    },
+    {
+      "id": "sheet-mea-2026-12-05",
+      "who": "mea",
+      "title": "Lianna",
+      "date": "2026-12-05",
+      "start": "12:30",
+      "end": "15:00",
+      "place": "",
+      "kind": "treeni"
+    },
+    {
+      "id": "sheet-milla-2026-12-05",
+      "who": "milla",
+      "title": "Vivida",
+      "date": "2026-12-05",
+      "start": "12:30",
+      "end": "15:00",
+      "place": "BellaCenter",
       "kind": "treeni"
     }
   ],

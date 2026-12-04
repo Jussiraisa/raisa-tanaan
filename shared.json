@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796392943886,
+  "updated": 1796397492570,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -805,16 +805,6 @@
       "dateEnd": "2026-12-04",
       "kind": "info",
       "note": "Lähtö ke 2.12. klo 15.30 (Perhe-kalenteri, tapahtuma Riikan koulupäivät). Jussin kalenterissa 'Riikka Oulu' alkaa klo 21.00 ke ja päättyy pe 22.00. Älä ehdota Riikkaa kuskiksi 2.–4.12."
-    },
-    {
-      "id": "info-milla-pikkujoulut-2026-12-04",
-      "who": "milla",
-      "title": "Pikkujoulut?",
-      "date": "2026-12-04",
-      "start": "14:00",
-      "end": "15:00",
-      "kind": "info",
-      "note": "Lähde: Millan kalenteri (fiilis), merkintä epävarma (?). Paikka ja aika varmistamatta (ei tietoa Perhe- tai Jussin kalenterissa, voimistelukalenterissa, Gmailissa eikä Wilmassa). Koulu päättyy 14.20. Kyyti varmistamatta, ei kuskiehdotusta. Riikka Oulussa pe klo 22 asti — älä ehdota Riikkaa."
     },
     {
       "id": "info-wilma-milla-ge01-valikoe1-2026-12-07",

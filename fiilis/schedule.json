@@ -3120,15 +3120,6 @@
       "source": "gcal:juhlapyhat"
     },
     {
-      "who": "Milla",
-      "title": "Fysikka pistari",
-      "kind": "muu",
-      "source": "ical:milla",
-      "date": "2026-12-07",
-      "time": "09:00",
-      "end": "10:00"
-    },
-    {
       "date": "2026-12-07",
       "time": "09:40",
       "end": "10:25",

@@ -3013,6 +3013,15 @@
       "end": "19:30"
     },
     {
+      "who": "Milla",
+      "title": "Opettele 8 epäsäännöllistä verbiä",
+      "kind": "muu",
+      "source": "ical:milla",
+      "date": "2026-12-03",
+      "time": "21:00",
+      "end": "22:00"
+    },
+    {
       "date": "2026-12-03",
       "who": "Riikka",
       "title": "Oulu",
@@ -3109,6 +3118,15 @@
       "title": "Itsenäisyyspäivä",
       "kind": "juhla",
       "source": "gcal:juhlapyhat"
+    },
+    {
+      "who": "Milla",
+      "title": "Fysikka pistari",
+      "kind": "muu",
+      "source": "ical:milla",
+      "date": "2026-12-07",
+      "time": "09:00",
+      "end": "10:00"
     },
     {
       "date": "2026-12-07",

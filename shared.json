@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796361868395,
+  "updated": 1796362464757,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -507,16 +507,22 @@
       "note": "to 3.12. Welhot 17.00–18.30 Puijonsarven koulu: treeni pidetään (WA Welhot P9 1.12. Topias; ei kimppakyytitarjouksia). Ehdotus: Jussi vie n. 16.30 (EIC WebEx 15–16 jälkeen) ja hakee 18.30, varmistamatta. Riikka Oulussa — älä ehdota Riikkaa. Päällekkäisyys: Millan Saran teatteri 18.30 (paikka avoin)."
     },
     "info-ambrosia-2026-12-04": {
-      "driver": "Jussi vie ~08.45, haku la Jussi (ehdotus, varmistamatta)",
+      "driver": "Jussi vie n. 08.45 (varmistamatta)",
       "status": "",
-      "ride": "vie+hakee",
-      "note": "WA Ambrosia vanhemmat 1.12. Tanja: lähtö pe 4.12. klo 09.00 Kuopio-hallin pihalta autolla (olkaa hieman aiemmin), kuskeina Tiia ja Mika — ei juna+taksi. Ruoka ABC Kuortti 12, ohjelma 14. Paluu la 5.12.: lähtö Vierumäeltä 17.00, tauko ABC Heinola, kuskit ilmoittavat Kuopion saapumisajan Heinolasta. Ehdotus: Jussi vie n. 08.45 Kuopio-hallin pihaan, haku la Jussi (varmistamatta). Riikka Oulussa pe klo 22 asti — älä ehdota Riikkaa. Elleniltä jää pe UE-koe (Wilma: koe 6–13, HyOs) — ilmoitettava kouluun poissaolo ja kysyttävä uusinta."
+      "ride": "vie",
+      "note": "WA Ambrosia vanhemmat 1.12. Tanja: lähtö pe 4.12. klo 09.00 Kuopio-hallin pihalta autolla (olkaa hieman aiemmin), kuskeina Tiia ja Mika — ei juna+taksi. Ehdotus: Jussi vie n. 08.45 Kuopio-hallin pihaan, varmistamatta. Paluu merkitty erikseen la 5.12. (lähtö Vierumäeltä 17.00, noutopaikka varmistamatta). Riikka Oulussa pe klo 22 asti — älä ehdota Riikkaa."
+    },
+    "kyyti-ellen-vierumaki-paluu-2026-12-05": {
+      "driver": "Jussi (varmistamatta)",
+      "status": "",
+      "ride": "hakee",
+      "note": "Paluu Vierumäeltä la 17.00, noutopaikka varmistamatta. Kuskit (Tiia ja Mika) ilmoittavat Kuopion saapumisajan ABC Heinolasta. Ehdotus: Jussi hakee (varmistamatta). Älä ehdota Riikkaa."
     },
     "sheet-mea-2026-12-04": {
-      "driver": "Jussi vie 17.30 + hakee 20.30 (ehdotus, varmistamatta)",
+      "driver": "Jussi vie 17.30 + hakee 20.30 (varmistamatta)",
       "status": "",
       "ride": "vie+hakee",
-      "note": "pe 4.12. Lianna 18.00–20.30 BellaCenter: perjantain kuski ringissä auki (WA Lianna kyytirinki: Reetta 29.11. 'Pe: ?'). Enni menee kaikille, pe ja la bussilla (Tiina 29.11.). Ma/ke-kyydit Reetta (Julia) ja Tiina/Janne. Ehdotus: Jussi vie 17.30 ja hakee 20.30, ellei rinkiin tule tarjousta, varmistamatta. Riikka Oulussa — älä ehdota Riikkaa."
+      "note": "pe 4.12. Lianna 18.00–20.30 BellaCenter. Perjantain kuski ringissä auki (WA Lianna kyytirinki: Reetta 29.11. 'Pe: ?'). Enni menee kaikille, pe ja la bussilla (Tiina 29.11.). Ehdotus: Jussi vie 17.30 ja hakee 20.30, ellei rinkiin tule tarjousta, varmistamatta. Riikka Oulussa — älä ehdota Riikkaa."
     },
     "info-milla-saran-teatteri-2026-12-03": {
       "driver": "Jussi vie haun jälkeen / kaveri (ehdotus, varmistamatta)",
@@ -525,10 +531,10 @@
       "note": "to 3.12. 18.30–19.30: paikka avoin (ei tietoa WA:ssa eikä muualla). Osuu Samuelin Welhot-hakuun 18.30. Ehdotus: Jussi vie Millan heti Samuelin haun jälkeen, tai Milla kysyy kyytiä kaverilta, varmistamatta. Haku 19.30 avoin. Riikka Oulussa — älä ehdota Riikkaa."
     },
     "info-milla-pikkujoulut-2026-12-04": {
-      "driver": "varmistamatta",
+      "driver": "kyyti varmistamatta",
       "status": "",
       "ride": "",
-      "note": "pe 4.12. 14.00–15.00 (epävarma, fiilis). Paikka avoin (ei tietoa WA:ssa). Koulu päättyy 14.20. Kyyti varmistamatta. Riikka Oulussa — älä ehdota Riikkaa."
+      "note": "pe 4.12. 14.00–15.00 (epävarma, Millan kalenteri / fiilis). Paikka ja aika varmistamatta (ei tietoa Perhe- tai Jussin kalenterissa, voimistelukalenterissa, Gmailissa eikä Wilmassa). Koulu päättyy 14.20. Kyyti varmistamatta, ei kuskiehdotusta. Riikka Oulussa pe klo 22 asti — älä ehdota Riikkaa."
     },
     "kyyti-ellen-ambrosia-2026-12-02": {
       "driver": "Vienti auki (Sofian perhe -oletus, ei ehditä kotoa), haku Jussi mahdollinen 20.30, varmistamatta",
@@ -808,7 +814,7 @@
       "start": "14:00",
       "end": "15:00",
       "kind": "info",
-      "note": "Lähde: Millan kalenteri (fiilis), merkintä epävarma (?). Paikka avoin (ei tietoa WA:ssa). Koulu päättyy 14.20. Kyyti varmistamatta. Riikka Oulussa — älä ehdota Riikkaa."
+      "note": "Lähde: Millan kalenteri (fiilis), merkintä epävarma (?). Paikka ja aika varmistamatta (ei tietoa Perhe- tai Jussin kalenterissa, voimistelukalenterissa, Gmailissa eikä Wilmassa). Koulu päättyy 14.20. Kyyti varmistamatta, ei kuskiehdotusta. Riikka Oulussa pe klo 22 asti — älä ehdota Riikkaa."
     },
     {
       "id": "info-wilma-milla-ge01-valikoe1-2026-12-07",
@@ -867,10 +873,20 @@
       "who": "ellen",
       "title": "Ambrosia leiri · Vierumäki",
       "date": "2026-12-04",
-      "kind": "info",
-      "place": "Vierumäki",
       "dateEnd": "2026-12-05",
-      "note": "kulku Juna+taksi; huoltaja Mika; yö Vierumäki. Tanja: lähtö pe 4.12. klo 09.00 Kuopio-hallin pihalta autolla (olkaa hieman aiemmin), kuskeina Tiia ja Mika — ei juna+taksi. Ruoka ABC Kuortti 12, ohjelma 14. Paluu la 5.12.: lähtö Vierumäeltä 17.00, tauko ABC Heinola, kuskit ilmoittavat Kuopion saapumisajan Heinolasta. Ehdotus: Jussi vie n. 08.45 Kuopio-hallin pihaan, haku la Jussi (varmistamatta). Riikka Oulussa pe klo 22 asti — älä ehdota Riikkaa. Elleniltä jää pe UE-koe (Wilma: koe 6–13, HyOs). Kouluun ilmoitettava poissaolo ja kysyttävä kokeen uusinta."
+      "start": "09:00",
+      "kind": "info",
+      "place": "Kuopio-hallin piha → Vierumäki",
+      "note": "WA Ambrosia vanhemmat 1.12. Tanja: lähtö pe 4.12. klo 09.00 Kuopio-hallin pihalta autolla (olkaa hieman aiemmin), kuskeina Tiia ja Mika — ei juna+taksi. Ruoka ABC Kuortti 12, ohjelma 14. Yö Vierumäki. Ehdotus: Jussi vie n. 08.45 Kuopio-hallin pihaan, varmistamatta. Paluu la 5.12.: lähtö Vierumäeltä 17.00, noutopaikka varmistamatta (kuskit ilmoittavat Kuopion saapumisajan ABC Heinolasta); merkitty erikseen lauantaille. Riikka Oulussa pe klo 22 asti — älä ehdota Riikkaa. Elleniltä jää pe UE-koe (Wilma: koe 6–13, HyOs). Kouluun ilmoitettava poissaolo ja kysyttävä kokeen uusinta."
+    },
+    {
+      "id": "kyyti-ellen-vierumaki-paluu-2026-12-05",
+      "who": "ellen",
+      "title": "Paluu Vierumäeltä",
+      "date": "2026-12-05",
+      "start": "17:00",
+      "kind": "info",
+      "note": "Paluu Vierumäeltä la 17.00, noutopaikka varmistamatta. Kuskit (Tiia ja Mika) ilmoittavat Kuopion saapumisajan ABC Heinolasta. Ehdotus: Jussi hakee (varmistamatta)."
     },
     {
       "id": "info-ambrosia-2027-03-19",
@@ -897,8 +913,9 @@
       "date": "2026-12-04",
       "start": "18:00",
       "end": "20:30",
-      "place": "",
-      "kind": "treeni"
+      "place": "BellaCenter",
+      "kind": "treeni",
+      "note": "Lianna 18.00–20.30 BellaCenter. Perjantain kuski ringissä auki (WA Lianna kyytirinki: Reetta 29.11. 'Pe: ?'). Enni menee kaikille, pe ja la bussilla (Tiina 29.11.). Ehdotus: Jussi vie 17.30 ja hakee 20.30, ellei rinkiin tule tarjousta, varmistamatta. Riikka Oulussa — älä ehdota Riikkaa."
     },
     {
       "id": "sheet-mea-2026-12-05",

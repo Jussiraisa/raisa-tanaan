@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796397492570,
+  "updated": 1796448239522,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -580,28 +580,6 @@
       "title": "Milla · GE01.4 Välikoe 1 (Teams, DL 7.12.)",
       "date": "2026-12-02",
       "dateEnd": "2026-12-07",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-_e1in4q355lp6iqbbddgiqqrfelm7ab9i60p3cc9i60p40qjledpmi",
-      "title": "Riikan koulupäivät",
-      "date": "2026-12-02",
-      "dateEnd": "2026-12-04",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-_6h1j2h268csj8b9g74r3eb9k6ook8b9p8csjgb9g65336c9p8gqk2d9i74",
-      "title": "Riikka Oulu",
-      "date": "2026-12-02",
-      "dateEnd": "2026-12-04",
-      "start": "21:00",
-      "end": "22:00",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-sgnj6go7gau9lh91i9a0oanaac",
-      "title": "Ellen · UE-koe",
-      "date": "2026-12-04",
       "kind": "cal"
     },
     {

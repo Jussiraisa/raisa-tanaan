@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796621083788,
+  "updated": 1796638698123,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -580,22 +580,6 @@
       "title": "Milla · GE01.4 Välikoe 1 (Teams, DL 7.12.)",
       "date": "2026-12-02",
       "dateEnd": "2026-12-07",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-_6t138c1h60p3ib9g60rk2b9k68qjiba1750k8b9l6t238gpp8oo3ch9o8c",
-      "title": "Lääkäri",
-      "date": "2026-12-07",
-      "start": "08:00",
-      "end": "09:00",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-qikg0pg15oodr76nal0it6enrc",
-      "title": "Milla · FY Pistari 1",
-      "date": "2026-12-07",
-      "start": "09:40",
-      "end": "10:25",
       "kind": "cal"
     },
     {

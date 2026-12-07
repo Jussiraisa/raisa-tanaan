@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796534924707,
+  "updated": 1796620974234,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -784,23 +784,6 @@
       "note": "Wilma 1.12. Klo 8.30–10.40, testi Abitti 9.10."
     },
     {
-      "id": "info-wilma-ellen-ue-koe-2026-12-04",
-      "who": "ellen",
-      "title": "UE-koe",
-      "date": "2026-12-04",
-      "kind": "info",
-      "note": "koe 6–13, HyOs. Wilma 27.11. Ellen on pe 4.12. Ambrosian Vierumäen leirillä (lähtö 09.00 Kuopio-hallin pihalta) — koe jää väliin. Poissaolo ilmoitettava kouluun, uusinta avoin."
-    },
-    {
-      "id": "info-riikka-oulu-2026-12-02",
-      "who": "",
-      "title": "Riikka Oulussa",
-      "date": "2026-12-02",
-      "dateEnd": "2026-12-04",
-      "kind": "info",
-      "note": "Lähtö ke 2.12. klo 15.30 (Perhe-kalenteri, tapahtuma Riikan koulupäivät). Jussin kalenterissa 'Riikka Oulu' alkaa klo 21.00 ke ja päättyy pe 22.00. Älä ehdota Riikkaa kuskiksi 2.–4.12."
-    },
-    {
       "id": "info-wilma-milla-ge01-valikoe1-2026-12-07",
       "who": "milla",
       "title": "GE01.4 Välikoe 1 (Teams, tee 2.–7.12.)",
@@ -870,25 +853,6 @@
       "note": "Wilma 4.12. ilta. Opettaja Satu Pesonen-Kokko lainasi."
     },
     {
-      "id": "kyyti-ellen-vierumaki-paluu-2026-12-05",
-      "who": "ellen",
-      "title": "Paluu Vierumäeltä",
-      "date": "2026-12-05",
-      "start": "17:00",
-      "kind": "info",
-      "note": "Paluu Vierumäeltä la 17.00, noutopaikka varmistamatta. Kuskit (Tiia ja Mika) ilmoittavat Kuopion saapumisajan ABC Heinolasta. Ehdotus: Jussi hakee (varmistamatta)."
-    },
-    {
-      "id": "info-ambrosia-2026-12-04",
-      "who": "ellen",
-      "title": "Ambrosia leiri · Vierumäki",
-      "date": "2026-12-04",
-      "kind": "info",
-      "place": "Vierumäki",
-      "dateEnd": "2026-12-05",
-      "note": "kulku Juna+taksi; huoltaja Mika; yö Vierumäki. Tanja: lähtö pe 4.12. klo 09.00 Kuopio-hallin pihalta autolla (olkaa hieman aiemmin), kuskeina Tiia ja Mika — ei juna+taksi. Ruoka ABC Kuortti 12, ohjelma 14. Ehdotus: Jussi vie n. 08.45 Kuopio-hallin pihaan, varmistamatta. Paluu la 5.12.: lähtö Vierumäeltä 17.00, noutopaikka varmistamatta (kuskit ilmoittavat Kuopion saapumisajan ABC Heinolasta); merkitty erikseen lauantaille. Riikka Oulussa pe klo 22 asti — älä ehdota Riikkaa. Elleniltä jää pe UE-koe (Wilma: koe 6–13, HyOs). Kouluun ilmoitettava poissaolo ja kysyttävä kokeen uusinta."
-    },
-    {
       "id": "info-ambrosia-2027-03-19",
       "who": "ellen",
       "title": "Ambrosia leiri · Vierumäki",
@@ -907,33 +871,23 @@
       "dateEnd": "2027-06-13"
     },
     {
-      "id": "sheet-mea-2026-12-04",
+      "id": "sheet-mea-2026-12-07",
       "who": "mea",
       "title": "Lianna",
-      "date": "2026-12-04",
-      "start": "18:00",
-      "end": "20:30",
+      "date": "2026-12-07",
+      "start": "16:00",
+      "end": "17:30",
       "place": "",
       "kind": "treeni"
     },
     {
-      "id": "sheet-mea-2026-12-05",
-      "who": "mea",
-      "title": "Lianna",
-      "date": "2026-12-05",
-      "start": "12:30",
-      "end": "15:00",
-      "place": "",
-      "kind": "treeni"
-    },
-    {
-      "id": "sheet-milla-2026-12-05",
+      "id": "sheet-milla-2026-12-07",
       "who": "milla",
       "title": "Vivida",
-      "date": "2026-12-05",
-      "start": "12:30",
-      "end": "15:00",
-      "place": "BellaCenter",
+      "date": "2026-12-07",
+      "start": "16:30",
+      "end": "17:30",
+      "place": "Luola",
       "kind": "treeni"
     }
   ],

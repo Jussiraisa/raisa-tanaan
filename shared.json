@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796638698123,
+  "updated": 1796652259135,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -586,10 +586,18 @@
       "id": "cal-giu6mcj43g3euqit633vt9mu3o",
       "title": "Mea · AI3 kirjallisuuskoe (genret)",
       "date": "2026-12-08",
-      "start": "10:50",
-      "end": "11:35",
+      "start": "10:45",
+      "end": "11:45",
       "kind": "cal",
-      "place": "Jynkänlahden koulu"
+      "place": "Erityisopettaja Gröhnin luokka"
+    },
+    {
+      "id": "cal-04un2jgbrb25vl87v10hku241o",
+      "title": "Mea · AI3 kertaus (pienryhmä)",
+      "date": "2026-12-08",
+      "start": "10:00",
+      "end": "10:40",
+      "kind": "cal"
     },
     {
       "id": "cal-_6d0k2h9i74s3ib9p64r3eb9k6gqj6ba184rjab9l70s3cd228kqkcc1g70",
@@ -640,10 +648,11 @@
       "who": "mea",
       "title": "AI3 kirjallisuuskoe (genret)",
       "date": "2026-12-08",
-      "start": "10:50",
-      "end": "11:35",
+      "start": "10:45",
+      "end": "11:45",
       "kind": "info",
-      "note": "Loisto 8 s. 100–139 + muistiinpanot + monisteet (AKa)"
+      "note": "Wilma 7.12. ilta: klo 10.45–11.45 (lisäaika) erityisopettaja Gröhnin luokassa; kertaus pienryhmässä klo 10–10.40. Alue: Loisto 8 s. 100–139 + muistiinpanot + monisteet (AKa).",
+      "place": "Erityisopettaja Gröhnin luokka"
     },
     {
       "id": "info-wilma-ellen-nerf-kerho-2027-01-11",
@@ -863,12 +872,105 @@
       "note": "Wilma 4.12. ilta. Huoltajan tehtävä (Ilmoittaudu-painike Wilmassa), ilmoittautuminen päättyy ma 7.12. Ajat: ma 4.1.2027 klo 8.15–9.45 ja 9.45–11.15 Jynkänlahden koulu, Varsanpolku 2; ti 5.1.2027 klo 9.45–11.15, 12.00–13.30 ja 13.30–15.00 Jynkän ala-koulu, Maitotie 2, B-ovi."
     },
     {
-      "id": "info-wilma-samuel-myyjaisraha-2026-12-07",
-      "who": "samuel",
-      "title": "Tuo myyjäisraha 2,5 € kouluun",
-      "date": "2026-12-07",
+      "id": "info-wilma-milla-jakso2-palautepaiva-2026-12-09",
+      "who": "milla",
+      "title": "Jakson 2 palautepäivä (koulu jatkuu klo 11)",
+      "date": "2026-12-09",
+      "start": "08:10",
+      "end": "11:00",
       "kind": "info",
-      "note": "Wilma 4.12. ilta. Opettaja Satu Pesonen-Kokko lainasi."
+      "note": "Wilma 7.12. ilta. Alkaa klo 8.10; koulu jatkuu klo 11 lukkarin mukaan."
+    },
+    {
+      "id": "info-wilma-milla-liiku-ilmo-2026-12-08",
+      "who": "milla",
+      "title": "LIIKU-päivän (pe 15.1.) ilmoittautuminen avautuu Wilmassa",
+      "date": "2026-12-08",
+      "start": "15:00",
+      "kind": "info",
+      "note": "Wilma 7.12. ilta. Ilmoittautuminen avautuu ti 8.12. klo 15."
+    },
+    {
+      "id": "info-wilma-milla-pitka-uusinta-ilmo-2026-12-11",
+      "who": "milla",
+      "title": "DL: ilmoittaudu pitkän uusintaan (Forms, Klassikan sivut)",
+      "date": "2026-12-09",
+      "dateEnd": "2026-12-11",
+      "kind": "info",
+      "note": "Wilma 7.12. ilta. Ilmoittautuminen ke 9.12. klo 8 – pe 11.12. klo 14.30 Forms-lomakkeella Klassikan sivuilla."
+    },
+    {
+      "id": "info-wilma-milla-maa02-valitesti-2026-12-11",
+      "who": "milla",
+      "title": "MAA02.5 välitesti",
+      "date": "2026-12-11",
+      "start": "11:30",
+      "kind": "info",
+      "note": "Wilma 7.12. ilta. Loppuaika ei tiedossa."
+    },
+    {
+      "id": "info-wilma-milla-pikkujoulut-2026-12-17",
+      "who": "milla",
+      "title": "Pikkujoulut",
+      "date": "2026-12-17",
+      "kind": "info",
+      "note": "Wilma 7.12. ilta. Ei kellonaikaa."
+    },
+    {
+      "id": "info-wilma-milla-joulujuhla-2026-12-21",
+      "who": "milla",
+      "title": "Joulujuhla",
+      "date": "2026-12-21",
+      "kind": "info",
+      "note": "Wilma 7.12. ilta. Ei kellonaikaa."
+    },
+    {
+      "id": "info-wilma-milla-viimeinen-koulupaiva-2026-12-22",
+      "who": "milla",
+      "title": "Viimeinen koulupäivä",
+      "date": "2026-12-22",
+      "kind": "info",
+      "note": "Wilma 7.12. ilta."
+    },
+    {
+      "id": "info-wilma-ellen-ena7-sanakoe-2026-12-16",
+      "who": "ellen",
+      "title": "ENA7 sanakoe (kpl 5 kuvasanasto)",
+      "date": "2026-12-16",
+      "kind": "info",
+      "note": "Wilma 7.12. ilta. TB s. 38, WB s. 62 rastitetut sanat. Ei kellonaikaa."
+    },
+    {
+      "id": "info-wilma-samuel-liikunta-ulkona-2026-12-08",
+      "who": "samuel",
+      "title": "Liikunta ulkona — säänmukainen vaatetus",
+      "date": "2026-12-08",
+      "kind": "info",
+      "note": "Wilma 7.12. ilta. Liikunta ulkona jouluun asti. Samuelin liikunta ti 11.15–12.00 ja ke 8.45–9.30."
+    },
+    {
+      "id": "info-wilma-samuel-liikunta-ulkona-2026-12-09",
+      "who": "samuel",
+      "title": "Liikunta ulkona — säänmukainen vaatetus",
+      "date": "2026-12-09",
+      "kind": "info",
+      "note": "Wilma 7.12. ilta. Liikunta ulkona jouluun asti. Samuelin liikunta ti 11.15–12.00 ja ke 8.45–9.30."
+    },
+    {
+      "id": "info-wilma-samuel-liikunta-ulkona-2026-12-15",
+      "who": "samuel",
+      "title": "Liikunta ulkona — säänmukainen vaatetus",
+      "date": "2026-12-15",
+      "kind": "info",
+      "note": "Wilma 7.12. ilta. Liikunta ulkona jouluun asti. Samuelin liikunta ti 11.15–12.00 ja ke 8.45–9.30."
+    },
+    {
+      "id": "info-wilma-samuel-liikunta-ulkona-2026-12-16",
+      "who": "samuel",
+      "title": "Liikunta ulkona — säänmukainen vaatetus",
+      "date": "2026-12-16",
+      "kind": "info",
+      "note": "Wilma 7.12. ilta. Liikunta ulkona jouluun asti. Samuelin liikunta ti 11.15–12.00 ja ke 8.45–9.30."
     },
     {
       "id": "info-ambrosia-2027-03-19",

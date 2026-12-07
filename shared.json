@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796620974234,
+  "updated": 1796621083788,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -596,6 +596,40 @@
       "date": "2026-12-07",
       "start": "09:40",
       "end": "10:25",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-giu6mcj43g3euqit633vt9mu3o",
+      "title": "Mea · AI3 kirjallisuuskoe (genret)",
+      "date": "2026-12-08",
+      "start": "10:50",
+      "end": "11:35",
+      "kind": "cal",
+      "place": "Jynkänlahden koulu"
+    },
+    {
+      "id": "cal-_6d0k2h9i74s3ib9p64r3eb9k6gqj6ba184rjab9l70s3cd228kqkcc1g70",
+      "title": "Mea terapia",
+      "date": "2026-12-08",
+      "start": "13:00",
+      "end": "14:00",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-3o00ce6o0s8ljdnhebgh5nb4ko",
+      "title": "Milla · GE01.4 ilmastodialogi-tilaisuus",
+      "date": "2026-12-08",
+      "start": "16:00",
+      "end": "18:30",
+      "kind": "cal",
+      "place": "Lyseo"
+    },
+    {
+      "id": "cal-_710k8gi28cqjgb9n71330b9k89330b9o852jgb9j88p38chn6osk6ha36g_20261208T150000Z",
+      "title": "Mea valmennus",
+      "date": "2026-12-08",
+      "start": "17:00",
+      "end": "17:45",
       "kind": "cal"
     },
     {

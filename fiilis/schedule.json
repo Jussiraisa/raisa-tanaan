@@ -3523,10 +3523,37 @@
     },
     {
       "who": "Milla",
+      "title": "Bilsa koe",
+      "kind": "muu",
+      "source": "ical:milla",
+      "date": "2027-01-27",
+      "time": "14:00",
+      "end": "15:00"
+    },
+    {
+      "who": "Milla",
       "title": "Enkku koe päättöpäivä",
       "kind": "muu",
       "source": "ical:milla",
       "date": "2027-01-28",
+      "time": "14:00",
+      "end": "15:00"
+    },
+    {
+      "who": "Milla",
+      "title": "Ruotsi koe",
+      "kind": "muu",
+      "source": "ical:milla",
+      "date": "2027-01-29",
+      "time": "14:00",
+      "end": "15:00"
+    },
+    {
+      "who": "Milla",
+      "title": "Mantsa",
+      "kind": "muu",
+      "source": "ical:milla",
+      "date": "2027-02-01",
       "time": "14:00",
       "end": "15:00"
     },

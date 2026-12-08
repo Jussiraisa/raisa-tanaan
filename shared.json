@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796743218462,
+  "updated": 1796750660778,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -575,23 +575,6 @@
   },
   "note": "Tee: maksa Welhot 20544 100 € · Milla TTNV-bussi 8.30 Kuopio-Halli (kotona n. 22) · ilmoita Samuel joukkuekuvaukseen ti 3.11 (koodi JRAPCSE4FD) · Riikka lähtee ma 15.00 → alkuviikon kyydit Jussilla.",
   "extras": [
-    {
-      "id": "cal-3o00ce6o0s8ljdnhebgh5nb4ko",
-      "title": "Milla · GE01.4 ilmastodialogi-tilaisuus",
-      "date": "2026-12-08",
-      "start": "16:00",
-      "end": "18:30",
-      "kind": "cal",
-      "place": "Lyseo"
-    },
-    {
-      "id": "cal-_710k8gi28cqjgb9n71330b9k89330b9o852jgb9j88p38chn6osk6ha36g_20261208T150000Z",
-      "title": "Mea valmennus",
-      "date": "2026-12-08",
-      "start": "17:00",
-      "end": "17:45",
-      "kind": "cal"
-    },
     {
       "id": "cal-vvgrjetik340gaidjfnnmd257o",
       "title": "Milla · jakson 2 palautepäivä",

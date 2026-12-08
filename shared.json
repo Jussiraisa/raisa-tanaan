@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796708029641,
+  "updated": 1796725133712,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -576,23 +576,6 @@
   "note": "Tee: maksa Welhot 20544 100 € · Milla TTNV-bussi 8.30 Kuopio-Halli (kotona n. 22) · ilmoita Samuel joukkuekuvaukseen ti 3.11 (koodi JRAPCSE4FD) · Riikka lähtee ma 15.00 → alkuviikon kyydit Jussilla.",
   "extras": [
     {
-      "id": "cal-04un2jgbrb25vl87v10hku241o",
-      "title": "Mea · AI3 kertaus (pienryhmä)",
-      "date": "2026-12-08",
-      "start": "10:00",
-      "end": "10:40",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-giu6mcj43g3euqit633vt9mu3o",
-      "title": "Mea · AI3 kirjallisuuskoe (genret)",
-      "date": "2026-12-08",
-      "start": "10:45",
-      "end": "11:45",
-      "kind": "cal",
-      "place": "Erityisopettaja Gröhnin luokka"
-    },
-    {
       "id": "cal-_6d0k2h9i74s3ib9p64r3eb9k6gqj6ba184rjab9l70s3cd228kqkcc1g70",
       "title": "Mea terapia",
       "date": "2026-12-08",
@@ -651,17 +634,6 @@
       "start": "14:15",
       "kind": "info",
       "note": "Wilma 6.10."
-    },
-    {
-      "id": "info-wilma-mea-ai-kirjallisuuskoe-2026-12-08",
-      "who": "mea",
-      "title": "AI3 kirjallisuuskoe (genret)",
-      "date": "2026-12-08",
-      "start": "10:45",
-      "end": "11:45",
-      "kind": "info",
-      "note": "Wilma 7.12. ilta: klo 10.45–11.45 (lisäaika) erityisopettaja Gröhnin luokassa; kertaus pienryhmässä klo 10–10.40. Alue: Loisto 8 s. 100–139 + muistiinpanot + monisteet (AKa).",
-      "place": "Erityisopettaja Gröhnin luokka"
     },
     {
       "id": "info-wilma-ellen-nerf-kerho-2027-01-11",
@@ -956,44 +928,6 @@
       "note": "Wilma 7.12. ilta. Liikunta ulkona jouluun asti. Samuelin liikunta ti 11.15–12.00 ja ke 8.45–9.30."
     },
     {
-      "id": "info-ambrosia-2027-03-19",
-      "who": "ellen",
-      "title": "Ambrosia leiri · Vierumäki",
-      "date": "2027-03-19",
-      "kind": "info",
-      "place": "Vierumäki",
-      "dateEnd": "2027-03-21"
-    },
-    {
-      "id": "info-ambrosia-2027-06-11",
-      "who": "ellen",
-      "title": "Ambrosia voimistelupäivät · Espoo",
-      "date": "2027-06-11",
-      "kind": "info",
-      "place": "Espoo",
-      "dateEnd": "2027-06-13"
-    },
-    {
-      "id": "sheet-mea-2026-12-09",
-      "who": "mea",
-      "title": "Lianna",
-      "date": "2026-12-09",
-      "start": "18:00",
-      "end": "20:30",
-      "place": "",
-      "kind": "treeni"
-    },
-    {
-      "id": "sheet-milla-2026-12-09",
-      "who": "milla",
-      "title": "Vivida",
-      "date": "2026-12-09",
-      "start": "18:00",
-      "end": "20:30",
-      "place": "BellaCenter",
-      "kind": "treeni"
-    },
-    {
       "id": "info-kyyti-mea-terapia-2026-12-08",
       "who": "mea",
       "title": "Kyyti Mea terapia 13.00 — kuski ratkaistava",
@@ -1054,6 +988,44 @@
       "place": "Lyseo",
       "kind": "info",
       "note": "Wilma 2.12.: GE01.4 ilmastodialogi-tilaisuus ti 8.12. klo 16–18.30 Lyseolla. Millan iCloud/Fiilis: Milie valmennus + läheistreenit 16.00–17.00. Päällekkäin — kumpi, ratkaistava. Millan kyyti: ei kuskiehdotusta."
+    },
+    {
+      "id": "info-ambrosia-2027-03-19",
+      "who": "ellen",
+      "title": "Ambrosia leiri · Vierumäki",
+      "date": "2027-03-19",
+      "kind": "info",
+      "place": "Vierumäki",
+      "dateEnd": "2027-03-21"
+    },
+    {
+      "id": "info-ambrosia-2027-06-11",
+      "who": "ellen",
+      "title": "Ambrosia voimistelupäivät · Espoo",
+      "date": "2027-06-11",
+      "kind": "info",
+      "place": "Espoo",
+      "dateEnd": "2027-06-13"
+    },
+    {
+      "id": "sheet-mea-2026-12-09",
+      "who": "mea",
+      "title": "Lianna",
+      "date": "2026-12-09",
+      "start": "18:00",
+      "end": "20:30",
+      "place": "",
+      "kind": "treeni"
+    },
+    {
+      "id": "sheet-milla-2026-12-09",
+      "who": "milla",
+      "title": "Vivida",
+      "date": "2026-12-09",
+      "start": "18:00",
+      "end": "20:30",
+      "place": "BellaCenter",
+      "kind": "treeni"
     }
   ],
   "schoolLunch": {

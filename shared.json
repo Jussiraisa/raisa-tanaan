@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796725133712,
+  "updated": 1796738447325,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -746,6 +746,15 @@
       "note": "Wilma 24.11. Satu Pesonen-Kokko · ajat viikoille 49–51 · varaus päättyy 13.12. klo 14"
     },
     {
+      "id": "info-wilma-samuel-painotettu-opetus-2027-01-07",
+      "who": "samuel",
+      "title": "DL: painotetun opetuksen haku Wilmassa (3. luokalle siirtyvän valinnat)",
+      "date": "2026-12-08",
+      "dateEnd": "2027-01-07",
+      "kind": "info",
+      "note": "Wilma 8.12. iltapäivä. Haku tehdään sähköisesti Wilmassa huoltajan tunnuksilla viimeistään to 7.1.2027."
+    },
+    {
       "id": "info-wilma-milla-fy-pistari2-2026-12-21",
       "who": "milla",
       "title": "FY Pistari 2 (fysiikka)",
@@ -799,7 +808,7 @@
       "title": "GE01.4 arvioitava tehtävä (osio 2)",
       "date": "2026-12-17",
       "kind": "info",
-      "note": "Wilma 30.11. Käsitekartta tai essee. Ei kellonaikaa."
+      "note": "Wilma 30.11. Käsitekartta tai essee. Ei kellonaikaa. Wilma 8.12. iltapäivä: käsin kirjoitetut A4-muistiinpanot sallittu."
     },
     {
       "id": "info-wilma-milla-fy01-raportti-2027-01-13",
@@ -882,10 +891,10 @@
     {
       "id": "info-wilma-milla-viimeinen-koulupaiva-2026-12-22",
       "who": "milla",
-      "title": "Viimeinen koulupäivä",
+      "title": "Viimeinen koulupäivä — vastaa kyselyyn",
       "date": "2026-12-22",
       "kind": "info",
-      "note": "Wilma 7.12. ilta."
+      "note": "Wilma 7.12. ilta. Wilma 8.12. iltapäivä: vastaa kyselyyn lounaista ja osallistumisesta tunnustuksettomaan ohjelmaan. Vaihtoehdot: joulukirkko klo 9.00, ortodoksinen rukoushetki klo 9.00 tai korttelimuseo klo 9.15."
     },
     {
       "id": "info-wilma-ellen-ena7-sanakoe-2026-12-16",

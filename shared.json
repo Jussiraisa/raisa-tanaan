@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796738447325,
+  "updated": 1796743218462,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -576,14 +576,6 @@
   "note": "Tee: maksa Welhot 20544 100 € · Milla TTNV-bussi 8.30 Kuopio-Halli (kotona n. 22) · ilmoita Samuel joukkuekuvaukseen ti 3.11 (koodi JRAPCSE4FD) · Riikka lähtee ma 15.00 → alkuviikon kyydit Jussilla.",
   "extras": [
     {
-      "id": "cal-_6d0k2h9i74s3ib9p64r3eb9k6gqj6ba184rjab9l70s3cd228kqkcc1g70",
-      "title": "Mea terapia",
-      "date": "2026-12-08",
-      "start": "13:00",
-      "end": "14:00",
-      "kind": "cal"
-    },
-    {
       "id": "cal-3o00ce6o0s8ljdnhebgh5nb4ko",
       "title": "Milla · GE01.4 ilmastodialogi-tilaisuus",
       "date": "2026-12-08",
@@ -935,16 +927,6 @@
       "date": "2026-12-16",
       "kind": "info",
       "note": "Wilma 7.12. ilta. Liikunta ulkona jouluun asti. Samuelin liikunta ti 11.15–12.00 ja ke 8.45–9.30."
-    },
-    {
-      "id": "info-kyyti-mea-terapia-2026-12-08",
-      "who": "mea",
-      "title": "Kyyti Mea terapia 13.00 — kuski ratkaistava",
-      "date": "2026-12-08",
-      "start": "13:00",
-      "end": "14:00",
-      "kind": "info",
-      "note": "Mean koulu päättyy 13.00, terapia 13–14 (paikka ei kalenterissa). Jussilla Outlookissa Greenstep/Heidi 12.00–13.00 Savroc, Varikkokatu 2 (alustava, vastaamatta) — Jussi ei ehdi 13.00 hakuun, jos tapaaminen pidetään. Ehdotus: Riikka hakee Mean koululta 13.00 ja vie terapiaan (Riikka vei terapiaan 16.11.), jos hän on vapaa; Riikan kalenteri ei ole luettavissa. Kuski ratkaistava."
     },
     {
       "id": "info-kyyti-ti-illan-jarjestys-2026-12-08",

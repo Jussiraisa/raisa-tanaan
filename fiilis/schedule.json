@@ -1,6 +1,6 @@
 {
   "timezone": "Europe/Helsinki",
-  "updated": "2026-12-01T06:58:00+02:00",
+  "updated": "2026-12-08T05:55:00+02:00",
   "schoolStarts": [
     {
       "who": "Ellen",
@@ -3237,6 +3237,16 @@
       "note": "11.–13.12."
     },
     {
+      "date": "2026-12-11",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna · kisaan valmistava treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet joulukuu: pe 11.12. Kisaan valmistava treeni 18–20.30. Paikka ei merkitty."
+    },
+    {
       "date": "2026-12-12",
       "who": "Mea",
       "title": "Lianna Mestikset",
@@ -3280,26 +3290,6 @@
       "date": "2026-12-14",
       "time": "16:00",
       "end": "20:00"
-    },
-    {
-      "date": "2026-12-14",
-      "time": "17:30",
-      "end": "18:30",
-      "who": "Milla",
-      "title": "Vivida oheinen",
-      "place": "Luola",
-      "kind": "treeni",
-      "source": "gcal:voimistelu"
-    },
-    {
-      "date": "2026-12-14",
-      "time": "18:30",
-      "end": "19:30",
-      "who": "Mea",
-      "title": "Liannan voimat",
-      "place": "Luola",
-      "kind": "treeni",
-      "source": "gcal:voimistelu"
     },
     {
       "who": "Milla",

@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796707468375,
+  "updated": 1796708029641,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -877,10 +877,10 @@
       "id": "info-wilma-milla-pitka-uusinta-ilmo-2026-12-11",
       "who": "milla",
       "title": "DL: ilmoittaudu pitkän uusintaan (Forms, Klassikan sivut)",
-      "date": "2026-12-09",
+      "date": "2026-12-08",
       "dateEnd": "2026-12-11",
       "kind": "info",
-      "note": "Wilma 7.12. ilta. Ilmoittautuminen ke 9.12. klo 8 – pe 11.12. klo 14.30 Forms-lomakkeella Klassikan sivuilla."
+      "note": "Wilma 7.12. ilta. Ilmoittautuminen ke 9.12. klo 8 – pe 11.12. klo 14.30 Forms-lomakkeella Klassikan sivuilla. Näkyy taululla jo ti 8.12."
     },
     {
       "id": "info-wilma-milla-maa02-valitesti-2026-12-11",
@@ -992,6 +992,68 @@
       "end": "20:30",
       "place": "BellaCenter",
       "kind": "treeni"
+    },
+    {
+      "id": "info-kyyti-mea-terapia-2026-12-08",
+      "who": "mea",
+      "title": "Kyyti Mea terapia 13.00 — kuski ratkaistava",
+      "date": "2026-12-08",
+      "start": "13:00",
+      "end": "14:00",
+      "kind": "info",
+      "note": "Mean koulu päättyy 13.00, terapia 13–14 (paikka ei kalenterissa). Jussilla Outlookissa Greenstep/Heidi 12.00–13.00 Savroc, Varikkokatu 2 (alustava, vastaamatta) — Jussi ei ehdi 13.00 hakuun, jos tapaaminen pidetään. Ehdotus: Riikka hakee Mean koululta 13.00 ja vie terapiaan (Riikka vei terapiaan 16.11.), jos hän on vapaa; Riikan kalenteri ei ole luettavissa. Kuski ratkaistava."
+    },
+    {
+      "id": "info-kyyti-ti-illan-jarjestys-2026-12-08",
+      "who": "perhe",
+      "title": "Kyytiehdotus ti 8.12. ilta (varmistamatta)",
+      "date": "2026-12-08",
+      "start": "16:15",
+      "kind": "info",
+      "note": "WA-kyytiringit tarkistettu aamulla 6.50: ei poikkeuksia. Jussilla ei palavereja klo 16–19 (Outlook/Google). Ehdotus, yksi kuski (Jussi): 16.15 kotoa (Rakovalkeankatu) Samuel + Ellen kyydissä → 16.30 Samuel Lippumäki → ~16.45 Ellen Kuopiohalli (ajomatka Lippumäki–Kuopiohalli ~10 min) → Mean valmennuksen vienti 17.00, jos paikka on Kuopiohalli tai matkan varrella. Haut: 17.45 Mea valmennus → 18.00 Samuel Lippumäki → 18.30 Ellen Kuopiohalli. Ehto: Ellen lähtee kotoa Jussin kyydissä 16.15. Jos Mea tarvitsee oman kuskin klo 17 (paikka tuntematon), toinen kuski (Riikka, jos vapaa) tai kyytirinki — ratkaistava."
+    },
+    {
+      "id": "info-kyyti-samuel-welhot-2026-12-08",
+      "who": "samuel",
+      "title": "Kyyti Samuel Welhot 16.30–18.00 Lippumäki: Jussi vie + hakee 18.00 (ti-oletus, varmistamatta)",
+      "date": "2026-12-08",
+      "start": "16:30",
+      "end": "18:00",
+      "place": "Lippumäki, Petosentie 8",
+      "kind": "info",
+      "note": "Ti-oletus: Jussi. Ei WA/Fiilis-poikkeusta (kyytiringit tarkistettu 6.50). Ehdotus: Jussi vie 16.30 (lähtö kotoa ~16.15 Ellenin kanssa) ja hakee 18.00 (Mean valmennuksen haun 17.45 jälkeen), varmistamatta."
+    },
+    {
+      "id": "info-kyyti-ellen-ambrosia-2026-12-08",
+      "who": "ellen",
+      "title": "Kyyti Ellen Ambrosia 17.00–18.30 Kuopiohalli: Jussi vie ~16.45 + hakee 18.30 (ti-oletus meidän, varmistamatta)",
+      "date": "2026-12-08",
+      "start": "17:00",
+      "end": "18:30",
+      "place": "Kuopiohalli",
+      "kind": "info",
+      "note": "Voimistelukalenteri: \"Ambrosia (Ellen) treeni meidän kyydit\" 17–18.30 Kuopiohalli. Ti-oletus: vienti + haku meidän. Ehdotus: Ellen lähtee kotoa 16.15 Jussin kyydissä Samuelin kanssa, Jussi jättää Samuelin Lippumäkeen 16.30 ja vie Ellenin Kuopiohalliin ~16.45; haku 18.30. Varmistamatta."
+    },
+    {
+      "id": "info-kyyti-mea-valmennus-2026-12-08",
+      "who": "mea",
+      "title": "Kyyti Mea valmennus 17.00–17.45: kuski ratkaistava (paikka ei tiedossa)",
+      "date": "2026-12-08",
+      "start": "17:00",
+      "end": "17:45",
+      "kind": "info",
+      "note": "Paikka ei löytynyt taulusta, Jussin kalenterista eikä Lianna-sheetistä. Ehdotus: jos paikka on Kuopiohalli (Ellenin Ambrosia) tai matkan varrella, Jussi vie Mean Ellenin jälkeen ~17.00; muuten kuski ratkaistava (Riikka, jos vapaa). Haku 17.45: Jussi, ennen Samuelin hakua 18.00 Lippumäestä, jos paikka on matkan varrella. Varmistamatta."
+    },
+    {
+      "id": "info-milla-ilmastodialogi-milie-ristiriita-2026-12-08",
+      "who": "milla",
+      "title": "Ratkaistava: Milla 16.00 ilmastodialogi Lyseo vs. Milie-valmennus 16–17",
+      "date": "2026-12-08",
+      "start": "16:00",
+      "end": "18:30",
+      "place": "Lyseo",
+      "kind": "info",
+      "note": "Wilma 2.12.: GE01.4 ilmastodialogi-tilaisuus ti 8.12. klo 16–18.30 Lyseolla. Millan iCloud/Fiilis: Milie valmennus + läheistreenit 16.00–17.00. Päällekkäin — kumpi, ratkaistava. Millan kyyti: ei kuskiehdotusta."
     }
   ],
   "schoolLunch": {

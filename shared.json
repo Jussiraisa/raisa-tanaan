@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796707271243,
+  "updated": 1796707468375,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -774,15 +774,6 @@
       "note": "Wilma 24.11. Satu Pesonen-Kokko · ajat viikoille 49–51 · varaus päättyy 13.12. klo 14"
     },
     {
-      "id": "info-wilma-milla-fy-pistari1-2026-12-07",
-      "who": "milla",
-      "title": "FY Pistari 1 (fysiikka)",
-      "date": "2026-12-07",
-      "start": "09:40",
-      "kind": "info",
-      "note": "Wilma 26.11. Loppuaika ei tiedossa."
-    },
-    {
       "id": "info-wilma-milla-fy-pistari2-2026-12-21",
       "who": "milla",
       "title": "FY Pistari 2 (fysiikka)",
@@ -818,14 +809,6 @@
       "end": "10:40",
       "kind": "info",
       "note": "Wilma 1.12. Klo 8.30–10.40, testi Abitti 9.10."
-    },
-    {
-      "id": "info-wilma-milla-ge01-valikoe1-2026-12-07",
-      "who": "milla",
-      "title": "GE01.4 Välikoe 1 (Teams, tee 2.–7.12.)",
-      "date": "2026-12-07",
-      "kind": "info",
-      "note": "Wilma 30.11. Teamsissa omalla ajalla 2.–7.12., 15 min, max 5 p."
     },
     {
       "id": "info-wilma-milla-ge01-ilmastodialogi-2026-12-08",
@@ -870,15 +853,6 @@
       "date": "2027-02-01",
       "kind": "info",
       "note": "Wilma 1.12. Ei kellonaikaa."
-    },
-    {
-      "id": "info-wilma-mea-8lk-terveystarkastus-ilmo-2026-12-07",
-      "who": "mea",
-      "title": "DL: ilmoittaudu 8. lk terveystarkastukseen",
-      "date": "2026-12-04",
-      "dateEnd": "2026-12-07",
-      "kind": "info",
-      "note": "Wilma 4.12. ilta. Huoltajan tehtävä (Ilmoittaudu-painike Wilmassa), ilmoittautuminen päättyy ma 7.12. Ajat: ma 4.1.2027 klo 8.15–9.45 ja 9.45–11.15 Jynkänlahden koulu, Varsanpolku 2; ti 5.1.2027 klo 9.45–11.15, 12.00–13.30 ja 13.30–15.00 Jynkän ala-koulu, Maitotie 2, B-ovi."
     },
     {
       "id": "info-wilma-milla-jakso2-palautepaiva-2026-12-09",
@@ -1000,23 +974,23 @@
       "dateEnd": "2027-06-13"
     },
     {
-      "id": "sheet-mea-2026-12-07",
+      "id": "sheet-mea-2026-12-09",
       "who": "mea",
       "title": "Lianna",
-      "date": "2026-12-07",
-      "start": "16:00",
-      "end": "17:30",
+      "date": "2026-12-09",
+      "start": "18:00",
+      "end": "20:30",
       "place": "",
       "kind": "treeni"
     },
     {
-      "id": "sheet-milla-2026-12-07",
+      "id": "sheet-milla-2026-12-09",
       "who": "milla",
       "title": "Vivida",
-      "date": "2026-12-07",
-      "start": "16:30",
-      "end": "17:30",
-      "place": "Luola",
+      "date": "2026-12-09",
+      "start": "18:00",
+      "end": "20:30",
+      "place": "BellaCenter",
       "kind": "treeni"
     }
   ],

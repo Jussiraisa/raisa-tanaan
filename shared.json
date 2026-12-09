@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796793614095,
+  "updated": 1796794769432,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -571,6 +571,12 @@
       "status": "other",
       "ride": "vie",
       "note": "WA Lianna kyytirinki 6.12.: Ke:Amanda (Elina: keskiviikko molemmat). Riikka 6.12.: Ke Mea tulee omalla kyydillä kotiin."
+    },
+    "info-kyyti-samuel-welhot-2026-12-10": {
+      "driver": "Riikka vie n. 16.30 · Jussi hakee 18.30 (ehdotus, varmistamatta)",
+      "status": "",
+      "ride": "vie+hakee",
+      "note": "To-oletus: kyyti meidän (Fiilis 28.9.). Jussin Google-kalenterissa to 10.12. ei työmatkaa. Outlookissa Jussilla Teams-kokous to 10.12. klo 17.00–17.30 (Savroc funding round status update) → Jussi ei ehdi 17.00 vientiin. Riikkaa ei ole merkitty poissaolevaksi 10.12. (Oulu vain 2.–4.12.). Ehdotus: Riikka vie n. 16.30 ja Jussi hakee 18.30, varmistamatta. Muilla lapsilla ei torstai-illan treenejä."
     }
   },
   "cooks": {
@@ -675,6 +681,17 @@
       "end": "11:00",
       "kind": "info",
       "note": "Wilma 18.11. (iltapäivä). Aika 10.00–11.00 oletettu."
+    },
+    {
+      "id": "info-kyyti-samuel-welhot-2026-12-10",
+      "who": "samuel",
+      "title": "Kyytiehdotus Samuel Welhot 17.00–18.30 Puijonsarven koulu: Riikka vie n. 16.30, Jussi hakee 18.30 (ehdotus, varmistamatta)",
+      "date": "2026-12-10",
+      "start": "17:00",
+      "end": "18:30",
+      "place": "Puijonsarven koulu",
+      "kind": "info",
+      "note": "To-oletus: kyyti meidän (Fiilis 28.9.). Jussin Google-kalenterissa to 10.12. ei työmatkaa. Outlookissa Jussilla Teams-kokous to 10.12. klo 17.00–17.30 (Savroc funding round status update) → Jussi ei ehdi 17.00 vientiin. Riikkaa ei ole merkitty poissaolevaksi 10.12. (Oulu vain 2.–4.12.). Ehdotus: Riikka vie n. 16.30 ja Jussi hakee 18.30, varmistamatta. Muilla lapsilla ei torstai-illan treenejä."
     },
     {
       "id": "info-wilma-milla-rub12-2026-12-17",

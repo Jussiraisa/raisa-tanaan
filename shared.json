@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796794769432,
+  "updated": 1796811811797,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -600,22 +600,6 @@
   "note": "Tee: maksa Welhot 20544 100 € · Milla TTNV-bussi 8.30 Kuopio-Halli (kotona n. 22) · ilmoita Samuel joukkuekuvaukseen ti 3.11 (koodi JRAPCSE4FD) · Riikka lähtee ma 15.00 → alkuviikon kyydit Jussilla.",
   "extras": [
     {
-      "id": "cal-vvgrjetik340gaidjfnnmd257o",
-      "title": "Milla · jakson 2 palautepäivä",
-      "date": "2026-12-09",
-      "start": "08:10",
-      "end": "11:00",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-_60q4ag9l8l130b9m8p344b9k8gpj2b9o6t0k4ba16sqjid1n70q4cda16c",
-      "title": "Mea lappu",
-      "date": "2026-12-09",
-      "start": "09:00",
-      "end": "10:00",
-      "kind": "cal"
-    },
-    {
       "id": "cal-rb08uf0alrn5sfss3v8i5j3e08",
       "title": "Mea · UE3-koe (Kappaleet 3–5)",
       "date": "2026-12-10",
@@ -841,16 +825,6 @@
       "date": "2027-02-01",
       "kind": "info",
       "note": "Wilma 1.12. Ei kellonaikaa."
-    },
-    {
-      "id": "info-wilma-milla-jakso2-palautepaiva-2026-12-09",
-      "who": "milla",
-      "title": "Jakson 2 palautepäivä (koulu jatkuu klo 11)",
-      "date": "2026-12-09",
-      "start": "08:10",
-      "end": "11:00",
-      "kind": "info",
-      "note": "Wilma 7.12. ilta. Alkaa klo 8.10; koulu jatkuu klo 11 lukkarin mukaan."
     },
     {
       "id": "info-wilma-milla-pitka-uusinta-ilmo-2026-12-11",

@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796792370770,
+  "updated": 1796793608011,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -607,6 +607,14 @@
       "date": "2026-12-09",
       "start": "09:00",
       "end": "10:00",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-rb08uf0alrn5sfss3v8i5j3e08",
+      "title": "Mea · UE3-koe (Kappaleet 3–5)",
+      "date": "2026-12-10",
+      "start": "10:00",
+      "end": "11:00",
       "kind": "cal"
     },
     {

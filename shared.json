@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796811811797,
+  "updated": 1796829800826,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -923,6 +923,22 @@
       "note": "WA Lianna kyytirinki 6.12.: Elina 'Mulla keskiviikko molemmat'; Reetta muokattu kooste 'Ke:Amanda'. Riikka 6.12. klo 11.36: 'Ke Mea tulee omalla kyydillä kotiin.' Kotimatka: Mea omalla kyydillä."
     },
     {
+      "id": "info-wilma-mea-tunne-turvataito-2026-12-21",
+      "who": "mea",
+      "title": "Tunne- ja turvataitotunti klo 10.00 (koulupäivä lukujärjestyksen mukaan, päättyy viimeistään 14.00)",
+      "date": "2026-12-21",
+      "kind": "info",
+      "note": "Wilma 9.12. iltapäivä: Jynkänlahden koulun joulutiedote 2026 (rehtori)."
+    },
+    {
+      "id": "info-wilma-mea-lukukauden-paatospaiva-2026-12-22",
+      "who": "mea",
+      "title": "Lukukauden päätöspäivä: joulukirkko 8.15, joulujuhla 10.00, koulu päättyy 14.00",
+      "date": "2026-12-22",
+      "kind": "info",
+      "note": "Wilma 9.12. iltapäivä: Jynkänlahden koulun joulutiedote 2026. Aloitus lukkarin mukaisesti; joulukirkko klo 8.15 Kallaveden kirkossa (jos koulu alkaa myöhemmin, tullaan lukujärjestyksen mukaan). Joulujuhla klo 10.00, ruokailu juhlan jälkeen. Välitodistusten jako 13.45 kotiluokassa. Kaikilla koulupäivä päättyy klo 14.00."
+    },
+    {
       "id": "info-ambrosia-2027-03-19",
       "who": "ellen",
       "title": "Ambrosia leiri · Vierumäki",
@@ -959,22 +975,6 @@
       "end": "20:30",
       "place": "BellaCenter",
       "kind": "treeni"
-    },
-    {
-      "id": "info-wilma-mea-tunne-turvataito-2026-12-21",
-      "who": "mea",
-      "title": "Tunne- ja turvataitotunti klo 10.00 (koulupäivä lukujärjestyksen mukaan, päättyy viimeistään 14.00)",
-      "date": "2026-12-21",
-      "kind": "info",
-      "note": "Wilma 9.12. iltapäivä: Jynkänlahden koulun joulutiedote 2026 (rehtori)."
-    },
-    {
-      "id": "info-wilma-mea-lukukauden-paatospaiva-2026-12-22",
-      "who": "mea",
-      "title": "Lukukauden päätöspäivä: joulukirkko 8.15, joulujuhla 10.00, koulu päättyy 14.00",
-      "date": "2026-12-22",
-      "kind": "info",
-      "note": "Wilma 9.12. iltapäivä: Jynkänlahden koulun joulutiedote 2026. Aloitus lukkarin mukaisesti; joulukirkko klo 8.15 Kallaveden kirkossa (jos koulu alkaa myöhemmin, tullaan lukujärjestyksen mukaan). Joulujuhla klo 10.00, ruokailu juhlan jälkeen. Välitodistusten jako 13.45 kotiluokassa. Kaikilla koulupäivä päättyy klo 14.00."
     }
   ],
   "schoolLunch": {

@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796829800826,
+  "updated": 1796879902491,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -877,14 +877,6 @@
       "note": "Wilma 7.12. ilta. TB s. 38, WB s. 62 rastitetut sanat. Ei kellonaikaa."
     },
     {
-      "id": "info-wilma-samuel-liikunta-ulkona-2026-12-09",
-      "who": "samuel",
-      "title": "Liikunta ulkona — säänmukainen vaatetus",
-      "date": "2026-12-09",
-      "kind": "info",
-      "note": "Wilma 7.12. ilta. Liikunta ulkona jouluun asti. Samuelin liikunta ti 11.15–12.00 ja ke 8.45–9.30."
-    },
-    {
       "id": "info-wilma-samuel-liikunta-ulkona-2026-12-15",
       "who": "samuel",
       "title": "Liikunta ulkona — säänmukainen vaatetus",
@@ -899,28 +891,6 @@
       "date": "2026-12-16",
       "kind": "info",
       "note": "Wilma 7.12. ilta. Liikunta ulkona jouluun asti. Samuelin liikunta ti 11.15–12.00 ja ke 8.45–9.30."
-    },
-    {
-      "id": "info-kyyti-ellen-ambrosia-2026-12-09",
-      "who": "ellen",
-      "title": "Kyyti Ellen Ambrosia 18.00–20.30 Kuopiohalli: vienti Idan perhe, haku 20.30 meidän",
-      "date": "2026-12-09",
-      "start": "18:00",
-      "end": "20:30",
-      "place": "Kuopiohalli",
-      "kind": "info",
-      "note": "WA Ambrosia kyydit, ryhmän kuvaus: Ke 18–20.30 Kuopio-halli, Ida vienti, Ellen haku. Riikka 2.12.: keskiviikon haku vaihdettiin meille. Ei uutta poikkeusta ke 9.12."
-    },
-    {
-      "id": "info-kyyti-mea-lianna-2026-12-09",
-      "who": "mea",
-      "title": "Kyyti Mea Lianna 18.00–20.30 BellaCenter: vienti Amanda/Elina; kotiin omalla kyydillä (Riikka 6.12.)",
-      "date": "2026-12-09",
-      "start": "18:00",
-      "end": "20:30",
-      "place": "BellaCenter",
-      "kind": "info",
-      "note": "WA Lianna kyytirinki 6.12.: Elina 'Mulla keskiviikko molemmat'; Reetta muokattu kooste 'Ke:Amanda'. Riikka 6.12. klo 11.36: 'Ke Mea tulee omalla kyydillä kotiin.' Kotimatka: Mea omalla kyydillä."
     },
     {
       "id": "info-wilma-mea-tunne-turvataito-2026-12-21",
@@ -957,20 +927,20 @@
       "dateEnd": "2027-06-13"
     },
     {
-      "id": "sheet-mea-2026-12-09",
+      "id": "sheet-mea-2026-12-11",
       "who": "mea",
       "title": "Lianna",
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "start": "18:00",
       "end": "20:30",
       "place": "",
       "kind": "treeni"
     },
     {
-      "id": "sheet-milla-2026-12-09",
+      "id": "sheet-milla-2026-12-11",
       "who": "milla",
       "title": "Vivida",
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "start": "18:00",
       "end": "20:30",
       "place": "BellaCenter",

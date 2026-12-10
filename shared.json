@@ -962,6 +962,17 @@
       "end": "20:30",
       "place": "BellaCenter",
       "kind": "treeni"
+    },
+    {
+      "id": "info-kyyti-ellen-ambrosia-2026-12-11",
+      "who": "ellen",
+      "title": "Kyytiehdotus Ellen Ambrosia 16.00 Luola: Jussi vie n. 15.40 (ehdotus, varmistamatta)",
+      "date": "2026-12-11",
+      "start": "16:00",
+      "end": "18:30",
+      "place": "Luola",
+      "kind": "info",
+      "note": "Pe-oletus: vienti aina meidän (Jussi 25.9./30.9.). Jussin Google- ja Outlook-kalenteri pe 11.12. tyhjä; Riikkaa ei merkitty poissaolevaksi. Haku ei osa oletusta, varmistamatta."
     }
   ],
   "schoolLunch": {

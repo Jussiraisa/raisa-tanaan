@@ -1,6 +1,6 @@
 {
   "timezone": "Europe/Helsinki",
-  "updated": "2026-12-09T05:55:00+02:00",
+  "updated": "2026-12-10T05:55:00+02:00",
   "schoolStarts": [
     {
       "who": "Ellen",
@@ -3330,6 +3330,14 @@
       "source": "gcal:voimistelu"
     },
     {
+      "date": "2026-12-16",
+      "who": "Ellen",
+      "title": "ENA7 sanakoe (kpl 5 kuvasanasto)",
+      "kind": "muu",
+      "source": "gcal:perhe",
+      "note": "sanakoe · TB s. 38, WB s. 62 · aikaa ei merkitty"
+    },
+    {
       "who": "Milla",
       "title": "Delprov 3",
       "kind": "muu",
@@ -3337,6 +3345,16 @@
       "date": "2026-12-17",
       "time": "14:00",
       "end": "15:00"
+    },
+    {
+      "date": "2026-12-17",
+      "time": "11:15",
+      "end": "12:00",
+      "who": "Mea",
+      "title": "MA3-koe",
+      "kind": "muu",
+      "source": "gcal:perhe",
+      "note": "koe 11.15–12.00 (Wilma 3.12.)"
     },
     {
       "date": "2026-12-18",

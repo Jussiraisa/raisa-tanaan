@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796898118549,
+  "updated": 1796916177599,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -919,6 +919,15 @@
       "note": "Pe-oletus: vienti aina meidän (Jussi 25.9./30.9.). Jussin Google- ja Outlook-kalenteri pe 11.12. tyhjä; Riikkaa ei merkitty poissaolevaksi. Haku ei osa oletusta, varmistamatta."
     },
     {
+      "id": "info-wilma-mea-jouluelokuva-2026-12-14",
+      "who": "mea",
+      "title": "Tunnit alkavat klo 8.15 (jouluelokuva; leffaherkkuja saa tuoda)",
+      "date": "2026-12-14",
+      "start": "08:15",
+      "kind": "info",
+      "note": "Wilma 10.12. klo 11.07 Perttu Kosonen: aloitamme tunnit maanantaina 14.12. kello 8.15 ja katsomme jouluelokuvaa, voit tuoda mukanasi leffaherkkuja. Kertaluontoinen poikkeus, ei pysyvä lukkarimuutos."
+    },
+    {
       "id": "info-ambrosia-2027-03-19",
       "who": "ellen",
       "title": "Ambrosia leiri · Vierumäki",
@@ -955,15 +964,6 @@
       "end": "20:30",
       "place": "BellaCenter",
       "kind": "treeni"
-    },
-    {
-      "id": "info-wilma-mea-jouluelokuva-2026-12-14",
-      "who": "mea",
-      "title": "Tunnit alkavat klo 8.15 (jouluelokuva; leffaherkkuja saa tuoda)",
-      "date": "2026-12-14",
-      "start": "08:15",
-      "kind": "info",
-      "note": "Wilma 10.12. klo 11.07 Perttu Kosonen: aloitamme tunnit maanantaina 14.12. kello 8.15 ja katsomme jouluelokuvaa, voit tuoda mukanasi leffaherkkuja. Kertaluontoinen poikkeus, ei pysyvä lukkarimuutos."
     }
   ],
   "schoolLunch": {

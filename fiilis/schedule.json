@@ -3338,15 +3338,6 @@
       "note": "sanakoe · TB s. 38, WB s. 62 · aikaa ei merkitty"
     },
     {
-      "who": "Milla",
-      "title": "Delprov 3",
-      "kind": "muu",
-      "source": "ical:milla",
-      "date": "2026-12-17",
-      "time": "14:00",
-      "end": "15:00"
-    },
-    {
       "date": "2026-12-17",
       "time": "11:15",
       "end": "12:00",
@@ -3355,6 +3346,15 @@
       "kind": "muu",
       "source": "gcal:perhe",
       "note": "koe 11.15–12.00 (Wilma 3.12.)"
+    },
+    {
+      "who": "Milla",
+      "title": "Delprov 3",
+      "kind": "muu",
+      "source": "ical:milla",
+      "date": "2026-12-17",
+      "time": "14:00",
+      "end": "15:00"
     },
     {
       "date": "2026-12-18",
@@ -3619,6 +3619,15 @@
       "endDate": "2027-03-12",
       "source": "kuopio.fi",
       "note": "talviloma 8.–12.3. (vko 10)"
+    },
+    {
+      "who": "Milla",
+      "title": "Ronjan tuuraus valmennus",
+      "kind": "treeni",
+      "source": "ical:milla",
+      "date": "2027-03-11",
+      "time": "08:00",
+      "end": "09:00"
     },
     {
       "date": "2027-03-26",

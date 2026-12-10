@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796879902491,
+  "updated": 1796880541280,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -606,6 +606,23 @@
       "start": "10:00",
       "end": "11:00",
       "kind": "cal"
+    },
+    {
+      "id": "cal-h3are2td42jghqo527of9a5lm0",
+      "title": "Milla · MAA02.5 välitesti",
+      "date": "2026-12-11",
+      "start": "11:30",
+      "end": "12:15",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-5pmmp8ggfhf7afinq98q72tc0c",
+      "title": "Mea · KE3-koe",
+      "date": "2026-12-11",
+      "start": "14:15",
+      "end": "15:00",
+      "kind": "cal",
+      "place": "Jynkänlahden koulu"
     },
     {
       "id": "info-samuel-turnaus-2026-12-19",

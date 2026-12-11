@@ -964,6 +964,15 @@
       "end": "20:30",
       "place": "BellaCenter",
       "kind": "treeni"
+    },
+    {
+      "id": "info-wilma-milla-ena01-aantamistehtava-2026-12-17",
+      "who": "milla",
+      "title": "ENA01 ääntämistehtävä (video, Teams) DL klo 21.00",
+      "date": "2026-12-17",
+      "start": "21:00",
+      "kind": "info",
+      "note": "Wilma 10.12. klo 16.10 Anna Koskutvuori: ääntämistehtävä, jonka opiskelija videoi kotona, löytyy Teamsin Tehtävät-osiosta; tehtävä sulkeutuu to 17.12. klo 21.00. Opettaja virkavapaalla viikon 51 ja pyytää huoltajia varmistamaan, että opiskelijat muistavat tehtävät."
     }
   ],
   "schoolLunch": {

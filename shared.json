@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796964637713,
+  "updated": 1796966700999,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -666,17 +666,6 @@
       "note": "Lennot: pe 5.3. HEL 23:40 → Stansted la 6.3. 00:50; ma 8.3. Gatwick 13:20 → Alicante 16:45; ma 15.3. Alicante 10:30 → HEL 15:50. Majoitus ja vuokra-auto Benidormissa ei vielä varattu. Lapset poissa koulusta pe 5.3.–ma 15.3."
     },
     {
-      "id": "info-kyyti-samuel-welhot-2026-12-10",
-      "who": "samuel",
-      "title": "Kyytiehdotus Samuel Welhot 17.00–18.30 Puijonsarven koulu: Riikka vie n. 16.30, Jussi hakee 18.30 (ehdotus, varmistamatta)",
-      "date": "2026-12-10",
-      "start": "17:00",
-      "end": "18:30",
-      "place": "Puijonsarven koulu",
-      "kind": "info",
-      "note": "To-oletus: kyyti meidän (Fiilis 28.9.). Jussin Google-kalenterissa to 10.12. ei työmatkaa. Outlookissa Jussilla Teams-kokous to 10.12. klo 17.00–17.30 (Savroc funding round status update) → Jussi ei ehdi 17.00 vientiin. Riikkaa ei ole merkitty poissaolevaksi 10.12. (Oulu vain 2.–4.12.). Ehdotus: Riikka vie n. 16.30 ja Jussi hakee 18.30, varmistamatta. Muilla lapsilla ei torstai-illan treenejä."
-    },
-    {
       "id": "info-wilma-milla-rub12-2026-12-17",
       "who": "milla",
       "title": "RUB12 Delprov 3 (ruotsin koe)",
@@ -928,6 +917,15 @@
       "note": "Wilma 10.12. klo 11.07 Perttu Kosonen: aloitamme tunnit maanantaina 14.12. kello 8.15 ja katsomme jouluelokuvaa, voit tuoda mukanasi leffaherkkuja. Kertaluontoinen poikkeus, ei pysyvä lukkarimuutos."
     },
     {
+      "id": "info-wilma-milla-ena01-aantamistehtava-2026-12-17",
+      "who": "milla",
+      "title": "ENA01 ääntämistehtävä (video, Teams) DL klo 21.00",
+      "date": "2026-12-17",
+      "start": "21:00",
+      "kind": "info",
+      "note": "Wilma 10.12. klo 16.10 Anna Koskutvuori: ääntämistehtävä, jonka opiskelija videoi kotona, löytyy Teamsin Tehtävät-osiosta; tehtävä sulkeutuu to 17.12. klo 21.00. Opettaja virkavapaalla viikon 51 ja pyytää huoltajia varmistamaan, että opiskelijat muistavat tehtävät."
+    },
+    {
       "id": "info-ambrosia-2027-03-19",
       "who": "ellen",
       "title": "Ambrosia leiri · Vierumäki",
@@ -964,15 +962,6 @@
       "end": "20:30",
       "place": "BellaCenter",
       "kind": "treeni"
-    },
-    {
-      "id": "info-wilma-milla-ena01-aantamistehtava-2026-12-17",
-      "who": "milla",
-      "title": "ENA01 ääntämistehtävä (video, Teams) DL klo 21.00",
-      "date": "2026-12-17",
-      "start": "21:00",
-      "kind": "info",
-      "note": "Wilma 10.12. klo 16.10 Anna Koskutvuori: ääntämistehtävä, jonka opiskelija videoi kotona, löytyy Teamsin Tehtävät-osiosta; tehtävä sulkeutuu to 17.12. klo 21.00. Opettaja virkavapaalla viikon 51 ja pyytää huoltajia varmistamaan, että opiskelijat muistavat tehtävät."
     }
   ],
   "schoolLunch": {

@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796984632541,
+  "updated": 1797002469753,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -599,15 +599,6 @@
   },
   "note": "Tee: maksa Welhot 20544 100 € · Milla TTNV-bussi 8.30 Kuopio-Halli (kotona n. 22) · ilmoita Samuel joukkuekuvaukseen ti 3.11 (koodi JRAPCSE4FD) · Riikka lähtee ma 15.00 → alkuviikon kyydit Jussilla.",
   "extras": [
-    {
-      "id": "cal-5pmmp8ggfhf7afinq98q72tc0c",
-      "title": "Mea · KE3-koe",
-      "date": "2026-12-11",
-      "start": "14:15",
-      "end": "15:00",
-      "kind": "cal",
-      "place": "Jynkänlahden koulu"
-    },
     {
       "id": "info-samuel-turnaus-2026-12-19",
       "who": "samuel",

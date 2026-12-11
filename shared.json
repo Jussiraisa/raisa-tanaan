@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796966700999,
+  "updated": 1796984632541,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -599,14 +599,6 @@
   },
   "note": "Tee: maksa Welhot 20544 100 € · Milla TTNV-bussi 8.30 Kuopio-Halli (kotona n. 22) · ilmoita Samuel joukkuekuvaukseen ti 3.11 (koodi JRAPCSE4FD) · Riikka lähtee ma 15.00 → alkuviikon kyydit Jussilla.",
   "extras": [
-    {
-      "id": "cal-h3are2td42jghqo527of9a5lm0",
-      "title": "Milla · MAA02.5 välitesti",
-      "date": "2026-12-11",
-      "start": "11:30",
-      "end": "12:15",
-      "kind": "cal"
-    },
     {
       "id": "cal-5pmmp8ggfhf7afinq98q72tc0c",
       "title": "Mea · KE3-koe",

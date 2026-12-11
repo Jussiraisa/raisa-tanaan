@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1796916177599,
+  "updated": 1796964637713,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -976,9 +976,9 @@
     }
   ],
   "schoolLunch": {
-    "date": "2026-12-10",
-    "dish": "Tortilloja + meksikolaista kastiketta",
-    "veg": ""
+    "date": "2026-12-11",
+    "dish": "Tonnikalalasagnettea",
+    "veg": "pinaattista linssi-pastavuokaa"
   },
   "vacation": {
     "from": "2026-10-12",

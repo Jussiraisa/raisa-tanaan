@@ -3328,15 +3328,6 @@
       "end": "20:00"
     },
     {
-      "who": "Milla",
-      "title": "En epäsäännölliset verbit",
-      "kind": "muu",
-      "source": "ical:milla",
-      "date": "2026-12-15",
-      "time": "14:00",
-      "end": "15:00"
-    },
-    {
       "date": "2026-12-15",
       "time": "11:30",
       "who": "Milla",
@@ -3392,6 +3383,13 @@
       "note": "koe 11.15–12.00 (Wilma 3.12.)"
     },
     {
+      "date": "2026-12-17",
+      "who": "Milla",
+      "title": "Pikkujoulut",
+      "kind": "juhla",
+      "source": "gcal:perhe"
+    },
+    {
       "who": "Milla",
       "title": "Delprov 3",
       "kind": "muu",
@@ -3399,13 +3397,6 @@
       "date": "2026-12-17",
       "time": "14:00",
       "end": "15:00"
-    },
-    {
-      "date": "2026-12-17",
-      "who": "Milla",
-      "title": "Pikkujoulut",
-      "kind": "juhla",
-      "source": "gcal:perhe"
     },
     {
       "date": "2026-12-18",

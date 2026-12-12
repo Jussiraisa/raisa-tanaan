@@ -1782,7 +1782,8 @@
           '<span class="lt-top"><span class="lt-ic" aria-hidden="true">' + meta.ic + '</span><span class="lt-name">' + esc(meta.fi) + '</span></span>' +
           '<span class="lt-state">' + esc(state) + '</span></button>' +
           (dimmer && isOn ? '<div class="lt-dim"><button type="button" data-dim="-1" data-dim-name="' + esc(nm) + '" aria-label="' + esc(meta.fi) + ' himmeämmäksi">−</button>' +
-            '<span class="lt-pct' + (DIM_PENDING[nm] != null ? " pending" : "") + '">' + (br != null ? br + " %" : "—") + '</span>' +
+            '<span class="lt-sl"><input type="range" class="lt-range" min="1" max="100" step="1" value="' + (br != null ? br : 50) + '" data-dimr="' + esc(nm) + '" aria-label="' + esc(meta.fi) + ' kirkkaus" style="--v:' + (br != null ? br : 50) + '%">' +
+            '<span class="lt-pct' + (DIM_PENDING[nm] != null ? " pending" : "") + '">' + (br != null ? br + " %" : "—") + (DIM_PENDING[nm] != null ? " · lähetetään" : "") + '</span></span>' +
             '<button type="button" data-dim="1" data-dim-name="' + esc(nm) + '" aria-label="' + esc(meta.fi) + ' kirkkaammaksi">+</button></div>' :
             (uncal && isOn ? '<div class="lt-nodim">Himmennys vaatii kalibroinnin Shelly-sovelluksessa</div>' : '')) +
           '</div>';
@@ -1790,7 +1791,7 @@
       if (tiles) html += '<div class="lgroup"><div class="lgroup-t">' + g.ic + " " + esc(g.fi) + '</div><div class="lgrid">' + tiles + '</div></div>';
     });
     if (!html) html = "<div class=\"empty\">Ei valoja listalla.</div>";
-    document.getElementById("lightGrid").innerHTML = html;
+    if (!_dimDrag) document.getElementById("lightGrid").innerHTML = html; // ei rikota liukusäädintä kesken vedon
 
     var age = ageLabel(d.updated);
     var stale = d.updated && (Date.now() - Number(d.updated) > 45000);
@@ -3023,6 +3024,55 @@
     });
   }
   document.getElementById("allOffBtn").addEventListener("click", allLightsOff);
+
+  // ---------- Kirkkaus liukusäätimellä (listassa; pohjakuvassa painallus pohjassa → liukusäädin) ----------
+  // Palvelin: POST /shelly/set {id, channel, on:true, brightness 1..100, kind:"light"} – vain himmentimet (ALLOW kind "light").
+  var _dimDrag = false, _dimDragT = null;
+  function dimSet(name, val, delay) {
+    var dev = findDev(name);
+    if (!dev || dev.kind !== "light" || dev.id === "841fe8817aac") return;
+    val = Math.max(1, Math.min(100, Math.round(val)));
+    DIM_PENDING[name] = val;
+    clearTimeout(_dimT[name]);
+    _dimT[name] = setTimeout(function () {
+      var v = DIM_PENDING[name];
+      var q = _shellyQ.catch(function () {}).then(function () { return shellyPace(); }).then(function () {
+        return api("/shelly/set", { id: dev.id, channel: Number(dev.channel) || 0, on: true, brightness: v, kind: "light" });
+      });
+      _shellyQ = q;
+      q.then(function () {
+        if (DATA) { DATA.lightBright = DATA.lightBright || {}; DATA.lightBright[name] = v; }
+        toast("✓ " + (LIGHT_META[name] || { fi: name }).fi + " " + v + " %", "ok");
+      }).catch(function (e) {
+        var m = e && e.message || "virhe";
+        toast("Kirkkaus ei vaihtunut: " + (m === "429" ? "odota hetki" : /brightness|uncalibrated|400/i.test(m) ? "himmennin vaatii kalibroinnin" : m), "err", 4000);
+      }).finally(function () {
+        if (DIM_PENDING[name] === v) delete DIM_PENDING[name];
+        paint(); setTimeout(pull, 1400);
+      });
+    }, delay == null ? 300 : delay);
+  }
+  (function () {
+    var grid = document.getElementById("lightGrid");
+    function label(inp) {
+      var v = Number(inp.value), pct = inp.parentNode.querySelector(".lt-pct");
+      inp.style.setProperty("--v", v + "%");
+      if (pct) { pct.textContent = v + " %"; pct.classList.add("pending"); }
+    }
+    grid.addEventListener("input", function (ev) {
+      var t = ev.target; if (!t || !t.getAttribute || !t.getAttribute("data-dimr")) return;
+      _dimDrag = true; clearTimeout(_dimDragT); label(t);
+    });
+    grid.addEventListener("change", function (ev) {
+      var t = ev.target; if (!t || !t.getAttribute || !t.getAttribute("data-dimr")) return;
+      label(t);
+      clearTimeout(_dimDragT); _dimDragT = setTimeout(function () { _dimDrag = false; }, 400);
+      dimSet(t.getAttribute("data-dimr"), Number(t.value), 250);
+    });
+    ["pointerup", "touchend", "pointercancel"].forEach(function (evn) {
+      grid.addEventListener(evn, function () { clearTimeout(_dimDragT); _dimDragT = setTimeout(function () { _dimDrag = false; }, 900); }, { passive: true });
+    });
+  })();
   refreshHint();
   if (hasSession()) unlock(); else showLogin("");
 })();

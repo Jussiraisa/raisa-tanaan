@@ -782,8 +782,10 @@
     <div class="col">
       <div class="sh" id="valot"><span>Valot</span></div>
       <section class="card" aria-label="Valaistustilanteet" id="sceneCard">
-        <div class="lbl">Valot yhdellä napilla</div>
-        <div class="scene-row">
+        <div data-valotilanteet></div>
+        <details class="sect vt-old" id="oldScenes">
+          <summary><span>Vanhat kohtaukset</span><small>Aamu, Päivä, Ilta, Yövalo, Tulen, Lähden</small></summary>
+        <div class="scene-row" style="margin-top:10px">
           <button class="btn scn" type="button" data-action="scene" data-target="Aamu"><span class="ic">☀️</span>Aamu</button>
           <button class="btn scn" type="button" data-action="scene" data-target="Päivä"><span class="ic">🌤️</span>Päivä</button>
           <button class="btn scn" type="button" data-action="scene" data-target="Ilta"><span class="ic">🌙</span>Ilta</button>
@@ -792,6 +794,7 @@
           <button class="btn scn" type="button" data-action="scene" data-target="Saapuminen"><span class="ic">🚗</span>Tulen</button>
           <button class="btn scn" type="button" data-action="scene" data-target="Lähtö"><span class="ic">🔒</span>Lähden</button>
         </div>
+        </details>
         <div class="alloff-row">
           <button class="btn alloff" type="button" id="allOffBtn"><span class="ic" aria-hidden="true">⏻</span>Sammuta kaikki valot</button>
           <span class="alloff-hint" id="allOffHint" hidden>🌙 WC:n yövalo jää päälle (10 %)</span>
@@ -3077,5 +3080,6 @@
   if (hasSession()) unlock(); else showLogin("");
 })();
 </script>
+<script src="mokki-tilanteet.js" defer></script>
 </body>
 </html>

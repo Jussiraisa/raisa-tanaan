@@ -658,6 +658,7 @@
     .ch-legend .pl { display: inline-flex; align-items: center; gap: 4px; }
     @media (max-width: 360px) { .lgrid { grid-template-columns: 1fr; } .scene-row { grid-template-columns: 1fr 1fr; } }
   </style>
+  <link rel="stylesheet" href="mokki-ui.css">
 </head>
 <body class="locked">
   <div id="loginScreen" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
@@ -675,234 +676,313 @@
     </form>
   </div>
   <header class="top">
-    <div>
-      <div class="brand">Räisä · Mökki</div>
-      <h1 class="title">Live</h1>
-      <div class="live-badge off" id="liveBadge"><span class="dot" aria-hidden="true"></span><span id="liveText">Yhdistetään…</span></div>
+    <div class="top-l">
+      <div class="brand">Räisä · Valkeisentie 150</div>
+      <h1 class="title">Mökki<em>live</em></h1>
     </div>
-    <div style="display:flex;gap:8px">
+    <div class="top-r">
+      <div class="live-badge off" id="liveBadge"><span class="dot" aria-hidden="true"></span><span id="liveText">Yhdistetään…</span></div>
       <button class="icon-btn" type="button" id="refreshNow" aria-label="Päivitä" title="Päivitä">↻</button>
       <button class="icon-btn" type="button" id="settingsToggle" aria-label="Asetukset" aria-expanded="false" aria-controls="settingsPanel">⚙</button>
     </div>
   </header>
-  <a class="pohja-link" id="pohjaLink" href="mokki-pohjakuva.html" aria-label="Avaa pohjakuvanäkymä">
-    <span class="pl-ic" aria-hidden="true">🏡</span>
-    <span class="pl-txt"><b>Pohjakuva</b><small>Valot mökin pohjapiirustuksessa · napauta sytyttääksesi · nipistä zoomataksesi</small></span>
-    <span class="pl-go" aria-hidden="true">›</span>
-  </a>
-  <style>
-    .pohja-link { display: flex; align-items: center; gap: 14px; margin: 0 0 var(--gap); padding: 16px 18px; border-radius: var(--r);
-      text-decoration: none; color: var(--text); border: 1px solid rgba(227,195,106,.32);
-      background: linear-gradient(135deg, rgba(255,180,94,.20), rgba(227,195,106,.08) 55%, rgba(78,205,196,.08));
-      box-shadow: 0 12px 30px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.06); }
-    .pohja-link:active { transform: scale(.985); }
-    .pohja-link .pl-ic { font-size: 30px; line-height: 1; filter: drop-shadow(0 0 10px rgba(255,180,90,.45)); }
-    .pohja-link .pl-txt { flex: 1; min-width: 0; }
-    .pohja-link .pl-txt b { display: block; font-family: var(--serif); font-weight: 650; font-size: 21px; line-height: 1.1; }
-    .pohja-link .pl-txt small { display: block; margin-top: 4px; font-size: 12.5px; color: var(--muted); line-height: 1.35; }
-    .pohja-link .pl-go { font-size: 28px; color: var(--warm); line-height: 1; }
-  </style>
+  <div class="settings-panel" id="settingsPanel" hidden>
+    <div class="lbl">Istunto</div>
+    <div class="sess-row">
+      <span class="hint" id="sessInfo">—</span>
+      <button class="link-btn" type="button" id="logoutBtn">Kirjaudu ulos</button>
+    </div>
+    <p class="hint" style="margin:12px 0 0">Shelly, ILP ja Vallox kulkevat mökin välityspalvelimen kautta — laiteavaimia ei tallenneta selaimeen. Tila päivittyy ~15 s välein.</p>
+  </div>
 
   <div id="banners" aria-live="polite"></div>
-  <section class="presence" aria-label="Kotona / Poissa" id="presence">
-    <button class="pres-btn home" type="button" data-action="presence" data-target="home" id="presHome" aria-pressed="false">
-      <span class="p-top"><span class="p-dot" aria-hidden="true"></span>Tila</span>
-      <span class="p-big"><span class="p-ic" aria-hidden="true">🏠</span>Kotona</span>
-      <span class="p-sub">Lämmöt normaaliksi (21 °C)</span>
-    </button>
-    <button class="pres-btn away" type="button" data-action="presence" data-target="away" id="presAway" aria-pressed="false">
-      <span class="p-top"><span class="p-dot" aria-hidden="true"></span>Tila</span>
-      <span class="p-big"><span class="p-ic" aria-hidden="true">🚪</span>Poissa</span>
-      <span class="p-sub">Valot pois, lämmöt säästölle</span>
-    </button>
-  </section>
-  <div class="pres-hint" id="presHint">Poissa = valot pois, lattia ja patterit pienemmälle*, sisällä saa laskea 12 °C:een (lämpöpumppu päälle alle 11,5 °C, laitteen asetus 16 °C eli minimi), ilmanvaihto pienelle. Autolataus ja saattolämmitys pysyvät ennallaan. *oletus: rele päällä = lämmön pudotus.</div>
 
-  <button class="motion-line" type="button" id="motionLine" aria-expanded="false" aria-controls="motionList">
-    <span class="m-ic" aria-hidden="true">🚶</span><span id="motionTxt">Liike (tie): —</span><span class="m-more">Näytä ▾</span>
-  </button>
-  <ul class="motion-list" id="motionList" hidden></ul>
-  <button class="motion-line" type="button" id="lightLogLine" aria-expanded="false" aria-controls="lightLogList">
-    <span class="m-ic" aria-hidden="true">💡</span><span id="lightLogTxt">Ulkovalojen tapahtumat</span><span class="m-more">Näytä ▾</span>
-  </button>
-  <ul class="motion-list" id="lightLogList" hidden></ul>
-  <div class="motion-line" id="co2AutoLine" style="cursor:default"><span class="m-ic" aria-hidden="true">🫁</span><span id="co2AutoTxt">CO₂ → Kotona: —</span></div>
-  <button class="fire-btn" type="button" id="fireBtn" aria-pressed="false">
-    <span class="f-ic" aria-hidden="true">🔥</span>
-    <span><span class="f-big" id="fireBig">Takka</span><span class="f-sub" id="fireSub">Paina, kun sytytät takan</span></span>
-  </button>
-
-  <section class="card" aria-label="Valaistustilanteet" id="sceneCard">
-    <div class="lbl">Valot yhdellä napilla</div>
-    <div class="scene-row">
-      <button class="btn scn" type="button" data-action="scene" data-target="Aamu"><span class="ic">☀️</span>Aamu</button>
-      <button class="btn scn" type="button" data-action="scene" data-target="Päivä"><span class="ic">🌤️</span>Päivä</button>
-      <button class="btn scn" type="button" data-action="scene" data-target="Ilta"><span class="ic">🌙</span>Ilta</button>
-      <button class="btn scn" type="button" data-action="scene" data-target="Sauna-ilta"><span class="ic">🧖</span>Sauna</button>
-      <button class="btn scn" type="button" data-action="scene" data-target="Yövalo"><span class="ic">🌛</span>Yövalo</button>
-      <button class="btn scn" type="button" data-action="scene" data-target="Saapuminen"><span class="ic">🚗</span>Tulen</button>
-      <button class="btn scn" type="button" data-action="scene" data-target="Lähtö"><span class="ic">🔒</span>Lähden</button>
-    </div>
-    <div class="scene-status" id="sceneStatus">Napauta kerran. Muut valot sammuvat (Ilta ei koske saunan valoihin). Yövalo sammuu itsestään 5 minuutin päästä. Lähden: kaikki valot pois, ulkovalo palaa vielä 3 minuuttia.</div>
-  </section>
-
-  <section class="metrics" aria-label="Lämpötilat">
-    <article class="metric" data-chart="indoor" role="button" tabindex="0">
-      <div class="lbl">Sisällä</div>
-      <div class="val" id="indoorVal">—°</div>
-      <div class="sub" id="indoorSub">Sängyn takana</div>
-    </article>
-    <article class="metric" data-chart="outdoor" role="button" tabindex="0">
-      <div class="lbl">Ulkona</div>
-      <div class="val" id="outdoorVal">—°</div>
-      <div class="sub" id="outdoorSub">—</div>
-    </article>
-  </section>
-  <div class="chart-panel" data-chart-panel="indoor" hidden></div>
-  <div class="chart-panel" data-chart-panel="outdoor" hidden></div>
-
-  <section class="flags" aria-label="Lämmityksen pudotus" id="setbackFlags">
-    <div class="flag save" id="flagFloor">
-      <div class="name">Lattialämmitys pudotus</div>
-      <div class="state" id="floorSetbackState">—</div>
-      <div class="state-sub" id="floorSetbackSub">rele —</div>
-    </div>
-    <div class="flag save" id="flagRadiator">
-      <div class="name">Patterit pudotus</div>
-      <div class="state" id="radiatorSetbackState">—</div>
-      <div class="state-sub" id="radiatorSetbackSub">rele —</div>
-    </div>
-  </section>
-
-  <section class="card" aria-label="ILP" id="ilpCard">
-    <div class="card-head">
-      <div class="lbl">Lämpöpumppu</div>
-      <span class="chip" id="ilpChip">—</span>
-    </div>
-    <div class="ilp-note" data-clim-note hidden>
-      <div>🔌</div>
-      <div data-clim-note-text></div>
-    </div>
-    <div class="clim-body" data-clim-body hidden>
-      <div class="ilp-banner" id="ilpBanner" role="status" aria-live="polite">
-        <span class="b-dot" aria-hidden="true"></span>
-        <div>
-          <div class="b-big" id="ilpBannerBig">ILP —</div>
-          <div class="b-sub" id="ilpBannerSub">Haetaan tilaa…</div>
-        </div>
+  <!-- Kotona / Poissa: sivun tärkein valinta -->
+  <section class="mode-card" aria-labelledby="modeTitle">
+    <div class="mode-head">
+      <div>
+        <div class="eyebrow" id="modeTitle">Mökin tila</div>
+        <div class="mode-now" id="presNow" aria-live="polite"><span class="skel">Haetaan…</span></div>
       </div>
-      <div class="clim">
-        <div class="clim-box" data-chart="ilp" role="button" tabindex="0">
-          <div class="cl-lbl">Sisällä (Shelly)</div>
-          <div class="cl-val" id="ilpIndoor">—°</div>
-        </div>
-        <div class="clim-box ilp-dimmable">
-          <div class="stepper">
-            <button class="step-btn" type="button" data-ilp="down" aria-label="Laske asetusta">−</button>
-            <div class="mid">
-              <div class="cl-lbl">Asetus</div>
-              <div class="cl-val" id="ilpSet">—°</div>
-            </div>
-            <button class="step-btn" type="button" data-ilp="up" aria-label="Nosta asetusta">+</button>
-          </div>
-        </div>
-      </div>
-      <div class="row">
-        <button class="btn big-power" type="button" data-ilp="power" id="ilpPower">—</button>
-      </div>
-      <button class="ilp-ev" type="button" id="ilpEv" aria-expanded="false" hidden>
-        <span id="ilpEvOn">—</span><span id="ilpEvOff">—</span><span class="ilp-ev-more">Näytä historia ▾</span>
+      <details class="mode-info">
+        <summary>Mitä tilat tekevät?</summary>
+        <div class="pres-hint" id="presHint">Poissa = valot pois, lattia ja patterit pienemmälle*, sisällä saa laskea 12 °C:een (lämpöpumppu päälle alle 11,5 °C, laitteen asetus 16 °C eli minimi), ilmanvaihto pienelle. Autolataus ja saattolämmitys pysyvät ennallaan. *oletus: rele päällä = lämmön pudotus.</div>
+      </details>
+    </div>
+    <div class="presence" aria-label="Kotona / Poissa" id="presence" role="group">
+      <button class="pres-btn home" type="button" data-action="presence" data-target="home" id="presHome" aria-pressed="false">
+        <span class="p-top"><span class="p-dot" aria-hidden="true"></span>Tila</span>
+        <span class="p-big"><span class="p-ic" aria-hidden="true">🏠</span>Kotona</span>
+        <span class="p-sub">Lämmöt normaaliksi (21 °C)</span>
       </button>
-      <div class="ilp-ev-list" id="ilpEvList" hidden></div>
-      <div class="row ilp-dimmable">
-        <button class="btn mode" type="button" data-ilp-mode="heat">🔥 Lämmitys</button>
-        <button class="btn mode" type="button" data-ilp-mode="cool">❄️ Jäähdytys</button>
-        <button class="btn mode" type="button" data-ilp-mode="auto">Auto</button>
-      </div>
-      <div class="hint cool-note" id="coolNote" hidden>❄️ Jäähdytys estetty lämmityskaudella</div>
-      <div class="chart-panel" data-chart-panel="ilp" hidden></div>
-      <div class="hint clim-hint" id="ilpHint">—</div>
+      <button class="pres-btn away" type="button" data-action="presence" data-target="away" id="presAway" aria-pressed="false">
+        <span class="p-top"><span class="p-dot" aria-hidden="true"></span>Tila</span>
+        <span class="p-big"><span class="p-ic" aria-hidden="true">🚪</span>Poissa</span>
+        <span class="p-sub">Valot pois, lämmöt säästölle</span>
+      </button>
     </div>
   </section>
 
-  <section class="card" aria-label="Valot">
-    <div class="lbl">Valot yksitellen</div>
-    <div id="lightGrid"><div class="empty">Odottaa Shelly-liveä…</div></div>
+  <!-- Hero: kamera + tilannekuva -->
+  <section class="top-hero" id="topHero" aria-label="Tilannekuva">
+    <section id="camera" class="cam" aria-label="Kamera">
+      <div class="cam-art" aria-hidden="true"><span class="cam-lens"></span></div>
+      <div class="cam-body">
+        <div class="eyebrow">Kamera · Mökki Räisä</div>
+        <a class="cam-btn" id="camOpen" href="https://apps.apple.com/fi/app/dmss/id1493268178" rel="noopener">
+          <span class="cam-btn-ic" aria-hidden="true">▶</span><span>Avaa kamera <small>DMSS</small></span>
+        </a>
+        <div class="cam-cap" id="camCap">Live-kuva DMSS-sovelluksessa · Mökki Räisä</div>
+        <div class="cam-stores" id="camStores">
+          <a href="https://apps.apple.com/fi/app/dmss/id1493268178" rel="noopener" target="_blank">App Store</a>
+          <a href="https://play.google.com/store/apps/details?id=com.mm.android.DMSS" rel="noopener" target="_blank">Google Play</a>
+        </div>
+      </div>
+    </section>
+    <div class="hx">
+      <div class="hx-head">
+        <span class="eyebrow">Nyt mökillä</span>
+        <span class="age-chip" id="hAge">—</span>
+      </div>
+      <div class="metrics" aria-label="Lämpötilat">
+        <article class="metric" data-chart="indoor" role="button" tabindex="0" aria-label="Sisälämpötila, avaa käyrä">
+          <div class="lbl">Sisällä</div>
+          <div class="val skel" id="indoorVal">—°</div>
+          <div class="sub" id="indoorSub">Sängyn takana</div>
+        </article>
+        <article class="metric" data-chart="outdoor" role="button" tabindex="0" aria-label="Ulkolämpötila, avaa käyrä">
+          <div class="lbl">Ulkona</div>
+          <div class="val skel" id="outdoorVal">—°</div>
+          <div class="sub" id="outdoorSub">—</div>
+        </article>
+      </div>
+      <div class="chart-panel" data-chart-panel="indoor" hidden></div>
+      <div class="chart-panel" data-chart-panel="outdoor" hidden></div>
+      <div class="hx-stats">
+        <a class="hs" id="hsLights" href="#pohjakuva"><span class="hs-l">Valot</span><b class="skel" id="hLights">—</b><small id="hLightsSub">&nbsp;</small></a>
+        <a class="hs" id="hsPower" href="#sahko"><span class="hs-l">Teho nyt</span><b class="skel" id="hPower">—</b><small id="hPowerSub">&nbsp;</small></a>
+        <a class="hs" id="hsToday" href="#sahko"><span class="hs-l">Tänään</span><b class="skel" id="hToday">—</b><small id="hTodaySub">&nbsp;</small></a>
+        <a class="hs" id="hsSauna" href="#saunaCard"><span class="hs-l">Sauna</span><b class="skel" id="hSauna">—</b><small id="hSaunaSub">arvio tehosta</small></a>
+      </div>
+    </div>
   </section>
 
-  <div class="sec-title" id="sahko">⚡ Sähkö</div>
-  <section class="hero" id="hero" aria-label="Teho" data-chart="power" role="button" tabindex="0">
-    <div class="hero-hint">〽 Käyrä</div>
-    <div class="hero-lbl" id="heroLbl">Sähköä nyt</div>
-    <div class="hero-kw" id="heroKw">—<span>kW</span></div>
-    <div class="hero-meta" id="heroMeta"></div>
+  <!-- Pohjakuva: mökin interaktiivinen keskiö (sama istunto, oma sivu toimii myös erikseen) -->
+  <section class="plan-sec" id="pohjakuva" aria-label="Pohjakuva">
+    <div class="sh"><span>Pohjakuva ja valot</span>
+      <a class="sh-link" id="pohjaLink" href="mokki-pohjakuva.html" aria-label="Avaa pohjakuva koko näytölle">Koko näyttö ›</a>
+    </div>
+    <div class="plan-frame" id="planFrameWrap">
+      <div class="plan-ph" id="planPh"><span class="cam-ic" aria-hidden="true">⌂</span><b>Ladataan pohjakuvaa…</b></div>
+      <iframe id="planFrame" title="Mökin pohjakuva: valot ja lämpötilat" data-src="mokki-pohjakuva.html"></iframe>
+    </div>
   </section>
-  <div class="chart-panel" data-chart-panel="power" hidden></div>
 
-  <div class="spot-bar" aria-label="Pörssisähkö">
-    <span class="chip" id="spotNowChip" data-chart="spot" role="button" tabindex="0">Pörssi —</span>
-    <span class="hint-inline" id="costHint">Pörssi + Savon Voima siirto+vero 8,12 snt/kWh · ei perusmaksua</span>
+  <div class="cols">
+    <div class="col">
+      <div class="sh" id="valot"><span>Valot</span></div>
+      <section class="card" aria-label="Valaistustilanteet" id="sceneCard">
+        <div class="lbl">Valot yhdellä napilla</div>
+        <div class="scene-row">
+          <button class="btn scn" type="button" data-action="scene" data-target="Aamu"><span class="ic">☀️</span>Aamu</button>
+          <button class="btn scn" type="button" data-action="scene" data-target="Päivä"><span class="ic">🌤️</span>Päivä</button>
+          <button class="btn scn" type="button" data-action="scene" data-target="Ilta"><span class="ic">🌙</span>Ilta</button>
+          <button class="btn scn" type="button" data-action="scene" data-target="Sauna-ilta"><span class="ic">🧖</span>Sauna</button>
+          <button class="btn scn" type="button" data-action="scene" data-target="Yövalo"><span class="ic">🌛</span>Yövalo</button>
+          <button class="btn scn" type="button" data-action="scene" data-target="Saapuminen"><span class="ic">🚗</span>Tulen</button>
+          <button class="btn scn" type="button" data-action="scene" data-target="Lähtö"><span class="ic">🔒</span>Lähden</button>
+        </div>
+        <div class="alloff-row">
+          <button class="btn alloff" type="button" id="allOffBtn"><span class="ic" aria-hidden="true">⏻</span>Sammuta kaikki valot</button>
+          <span class="alloff-hint" id="allOffHint" hidden>🌙 WC:n yövalo jää päälle (10 %)</span>
+        </div>
+        <div class="scene-status" id="sceneStatus">Napauta kerran. Muut valot sammuvat (Ilta ei koske saunan valoihin). Yövalo sammuu itsestään 5 minuutin päästä. Lähden: kaikki valot pois, ulkovalo palaa vielä 3 minuuttia.</div>
+        <details class="sect" id="lightListBox">
+          <summary><span>Kaikki valot listana</span><small>varalla, jos pohjakuva ei lataudu</small></summary>
+          <div id="lightGrid"><div class="empty">Odottaa Shelly-liveä…</div></div>
+        </details>
+      </section>
+
+      <div class="sh" id="lammitys"><span>Lämmitys</span></div>
+      <button class="fire-btn" type="button" id="fireBtn" aria-pressed="false">
+        <span class="f-ic" aria-hidden="true">🔥</span>
+        <span><span class="f-big" id="fireBig">Takka</span><span class="f-sub" id="fireSub">Paina, kun sytytät takan</span></span>
+      </button>
+      <section class="flags" aria-label="Lämmityksen pudotus" id="setbackFlags">
+        <div class="flag save" id="flagFloor">
+          <div class="name">Lattialämmitys pudotus</div>
+          <div class="state" id="floorSetbackState">—</div>
+          <div class="state-sub" id="floorSetbackSub">rele —</div>
+        </div>
+        <div class="flag save" id="flagRadiator">
+          <div class="name">Patterit pudotus</div>
+          <div class="state" id="radiatorSetbackState">—</div>
+          <div class="state-sub" id="radiatorSetbackSub">rele —</div>
+        </div>
+      </section>
+      <section class="card" aria-label="ILP" id="ilpCard">
+        <div class="card-head">
+          <div class="lbl">Lämpöpumppu</div>
+          <span class="chip" id="ilpChip">—</span>
+        </div>
+        <div class="ilp-note" data-clim-note hidden>
+          <div>🔌</div>
+          <div data-clim-note-text></div>
+        </div>
+        <div class="clim-body" data-clim-body hidden>
+          <div class="ilp-banner" id="ilpBanner" role="status" aria-live="polite">
+            <span class="b-dot" aria-hidden="true"></span>
+            <div>
+              <div class="b-big" id="ilpBannerBig">ILP —</div>
+              <div class="b-sub" id="ilpBannerSub">Haetaan tilaa…</div>
+            </div>
+          </div>
+          <div class="clim">
+            <div class="clim-box" data-chart="ilp" role="button" tabindex="0">
+              <div class="cl-lbl">Sisällä (Shelly)</div>
+              <div class="cl-val" id="ilpIndoor">—°</div>
+            </div>
+            <div class="clim-box ilp-dimmable">
+              <div class="stepper">
+                <button class="step-btn" type="button" data-ilp="down" aria-label="Laske asetusta">−</button>
+                <div class="mid">
+                  <div class="cl-lbl">Asetus</div>
+                  <div class="cl-val" id="ilpSet">—°</div>
+                </div>
+                <button class="step-btn" type="button" data-ilp="up" aria-label="Nosta asetusta">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn big-power" type="button" data-ilp="power" id="ilpPower">—</button>
+          </div>
+          <button class="ilp-ev" type="button" id="ilpEv" aria-expanded="false" hidden>
+            <span id="ilpEvOn">—</span><span id="ilpEvOff">—</span><span class="ilp-ev-more">Näytä historia ▾</span>
+          </button>
+          <div class="ilp-ev-list" id="ilpEvList" hidden></div>
+          <div class="row ilp-dimmable">
+            <button class="btn mode" type="button" data-ilp-mode="heat">🔥 Lämmitys</button>
+            <button class="btn mode" type="button" data-ilp-mode="cool">❄️ Jäähdytys</button>
+            <button class="btn mode" type="button" data-ilp-mode="auto">Auto</button>
+          </div>
+          <div class="hint cool-note" id="coolNote" hidden>❄️ Jäähdytys estetty lämmityskaudella</div>
+          <div class="chart-panel" data-chart-panel="ilp" hidden></div>
+          <div class="hint clim-hint" id="ilpHint">—</div>
+        </div>
+      </section>
+    </div>
+
+    <div class="col">
+      <div class="sh" id="ilmanvaihto"><span>Ilmanvaihto</span></div>
+      <section class="card" aria-label="Ilmanvaihto" id="valloxCard">
+        <div class="card-head">
+          <div class="lbl">Vallox · CO₂-ohjattu</div>
+          <span class="chip" id="vxChip">—</span>
+        </div>
+        <div class="ilp-note" data-clim-note hidden>
+          <div>🔌</div>
+          <div data-clim-note-text></div>
+        </div>
+        <div class="clim-body" data-clim-body hidden>
+          <div class="vx-big">
+            <div class="mini" data-chart="co2" role="button" tabindex="0"><div class="m-lbl">CO₂</div><div class="m-val" id="vxCo2">—</div></div>
+            <div class="mini" data-chart="rh" role="button" tabindex="0"><div class="m-lbl">Kosteus</div><div class="m-val" id="vxRh">—</div></div>
+          </div>
+          <div class="chart-panel" data-chart-panel="co2" hidden></div>
+          <div class="chart-panel" data-chart-panel="rh" hidden></div>
+          <div class="chips" id="vxChips"></div>
+          <div class="row">
+            <button class="btn prof" type="button" data-vx="home">Kotona</button>
+            <button class="btn prof" type="button" data-vx="away">Poissa</button>
+            <button class="btn prof" type="button" data-vx="boost">Tehostus</button>
+            <button class="btn prof" type="button" data-vx="fireplace">Takka</button>
+          </div>
+          <div class="hint clim-hint" id="vxHint">—</div>
+          <details class="sect">
+            <summary><span>Ilmavirtojen lämpötilat</span><small>tulo, poisto, ulko, jäte</small></summary>
+            <div class="mini-grid" data-chart="vallox" role="button" tabindex="0" style="border-radius:14px">
+              <div class="mini"><div class="m-lbl">Tulo</div><div class="m-val" id="vxSupply">—°</div></div>
+              <div class="mini"><div class="m-lbl">Poisto</div><div class="m-val" id="vxExtract">—°</div></div>
+              <div class="mini"><div class="m-lbl">Ulko</div><div class="m-val" id="vxOutdoor">—°</div></div>
+              <div class="mini"><div class="m-lbl">Jäte</div><div class="m-val" id="vxExhaust">—°</div></div>
+            </div>
+            <div class="chart-panel" data-chart-panel="vallox" hidden></div>
+          </details>
+        </div>
+      </section>
+
+      <div class="sh" id="sahko"><span>Sähkö</span><a class="sh-link" href="mokki.html">Energiakatsaus ›</a></div>
+      <section class="hero" id="hero" aria-label="Teho" data-chart="power" role="button" tabindex="0">
+        <div class="hero-hint">〽 Käyrä</div>
+        <div class="hero-lbl" id="heroLbl">Sähköä nyt</div>
+        <div class="hero-kw" id="heroKw">—<span>kW</span></div>
+        <div class="hero-meta" id="heroMeta"></div>
+      </section>
+      <div class="chart-panel" data-chart-panel="power" hidden></div>
+      <section class="costs" aria-label="Sähkökustannus">
+        <article class="cost" data-chart="ebars7" role="button" tabindex="0" aria-expanded="false">
+          <div class="lbl">Tänään</div>
+          <div class="eur" id="costDay">—<span>€</span></div>
+          <div class="sub" id="kwhDay">— kWh</div>
+        </article>
+        <article class="cost" data-chart="ebars7" role="button" tabindex="0" aria-expanded="false">
+          <div class="lbl">Viikko</div>
+          <div class="eur" id="costWeek">—<span>€</span></div>
+          <div class="sub" id="kwhWeek">— kWh</div>
+        </article>
+        <article class="cost" data-chart="ebarsM" role="button" tabindex="0" aria-expanded="false">
+          <div class="lbl">Kuukausi</div>
+          <div class="eur" id="costMonth">—<span>€</span></div>
+          <div class="sub" id="kwhMonth">— kWh</div>
+        </article>
+      </section>
+      <div class="chart-panel" data-chart-panel="ebars7" hidden></div>
+      <div class="chart-panel" data-chart-panel="ebarsM" hidden></div>
+      <div class="spot-bar" aria-label="Pörssisähkö">
+        <span class="chip" id="spotNowChip" data-chart="spot" role="button" tabindex="0">Pörssi —</span>
+        <span class="hint-inline" id="costHint">Pörssi + Savon Voima siirto+vero 8,12 snt/kWh · ei perusmaksua</span>
+      </div>
+      <div class="chart-panel" data-chart-panel="spot" hidden></div>
+
+      <div class="duo">
+        <section class="card mini-card" id="saunaCard" aria-label="Sauna">
+          <div class="flag hot" id="flagSauna">
+            <div class="name">🧖 Sauna · kiuas 6 kW</div>
+            <div class="state" id="saunaState">—</div>
+            <div class="state-sub" id="saunaSub">arvio tehosta</div>
+          </div>
+          <p class="note-s">Kiuasta ei voi ohjata etänä. Tila päätellään tehosta: noin 6 kW tasainen kuorma, kun sähköauton lataus ja valot on vähennetty.</p>
+        </section>
+        <section class="card mini-card" id="evCard" aria-label="Auton lataus">
+          <div class="flag" id="flagEv">
+            <div class="name">🔌 Auton lataus</div>
+            <div class="state" id="evState">—</div>
+            <div class="state-sub" id="evSub">vain tila</div>
+          </div>
+          <p class="note-s">Latausta ei ohjata tältä sivulta. Rele on pääsulakkeiden kuormanvartija.</p>
+        </section>
+      </div>
+    </div>
   </div>
-  <div class="chart-panel" data-chart-panel="spot" hidden></div>
-
-  <section class="costs" aria-label="Sähkökustannus">
-    <article class="cost" data-chart="ebars7" role="button" tabindex="0" aria-expanded="false">
-      <div class="lbl">Tänään</div>
-      <div class="eur" id="costDay">—<span>€</span></div>
-      <div class="sub" id="kwhDay">— kWh</div>
-    </article>
-    <article class="cost" data-chart="ebars7" role="button" tabindex="0" aria-expanded="false">
-      <div class="lbl">Viikko</div>
-      <div class="eur" id="costWeek">—<span>€</span></div>
-      <div class="sub" id="kwhWeek">— kWh</div>
-    </article>
-    <article class="cost" data-chart="ebarsM" role="button" tabindex="0" aria-expanded="false">
-      <div class="lbl">Kuukausi</div>
-      <div class="eur" id="costMonth">—<span>€</span></div>
-      <div class="sub" id="kwhMonth">— kWh</div>
-    </article>
-  </section>
-  <div class="chart-panel" data-chart-panel="ebars7" hidden></div>
-  <div class="chart-panel" data-chart-panel="ebarsM" hidden></div>
 
   <button class="more-toggle" type="button" id="moreToggle" aria-expanded="false" aria-controls="moreBox">
-    <span>Näytä lisää</span><span class="more-sub">ilmanvaihdon tarkat tiedot</span><span class="more-arrow" aria-hidden="true">▾</span>
+    <span>Näytä lisää</span><span class="more-sub">tapahtumat, automaatio, säästöasetukset ja turvallisuus</span><span class="more-arrow" aria-hidden="true">▾</span>
   </button>
   <div id="moreBox" hidden>
-  <section class="card" aria-label="Ilmanvaihto" id="valloxCard">
-    <div class="card-head">
-      <div class="lbl">Ilmanvaihto · Vallox</div>
-      <span class="chip" id="vxChip">—</span>
-    </div>
-    <div class="ilp-note" data-clim-note hidden>
-      <div>🔌</div>
-      <div data-clim-note-text></div>
-    </div>
-    <div class="clim-body" data-clim-body hidden>
-      <div class="vx-big">
-        <div class="mini" data-chart="co2" role="button" tabindex="0"><div class="m-lbl">CO₂</div><div class="m-val" id="vxCo2">—</div></div>
-        <div class="mini" data-chart="rh" role="button" tabindex="0"><div class="m-lbl">Kosteus</div><div class="m-val" id="vxRh">—</div></div>
-      </div>
-      <div class="chart-panel" data-chart-panel="co2" hidden></div>
-      <div class="chart-panel" data-chart-panel="rh" hidden></div>
-      <div class="mini-grid" data-chart="vallox" role="button" tabindex="0" style="border-radius:14px">
-        <div class="mini"><div class="m-lbl">Tulo</div><div class="m-val" id="vxSupply">—°</div></div>
-        <div class="mini"><div class="m-lbl">Poisto</div><div class="m-val" id="vxExtract">—°</div></div>
-        <div class="mini"><div class="m-lbl">Ulko</div><div class="m-val" id="vxOutdoor">—°</div></div>
-        <div class="mini"><div class="m-lbl">Jäte</div><div class="m-val" id="vxExhaust">—°</div></div>
-      </div>
-      <div class="chart-panel" data-chart-panel="vallox" hidden></div>
-      <div class="chips" id="vxChips"></div>
-      <div class="row">
-        <button class="btn prof" type="button" data-vx="home">Kotona</button>
-        <button class="btn prof" type="button" data-vx="away">Poissa</button>
-        <button class="btn prof" type="button" data-vx="boost">Tehostus</button>
-        <button class="btn prof" type="button" data-vx="fireplace">Takka</button>
-      </div>
-      <div class="hint clim-hint" id="vxHint">—</div>
-    </div>
+  <div class="cols">
+    <div class="col">
+  <section class="card" aria-label="Tapahtumat" id="eventsCard">
+    <div class="lbl">Tapahtumat</div>
+    <button class="motion-line" type="button" id="motionLine" aria-expanded="false" aria-controls="motionList">
+      <span class="m-ic" aria-hidden="true">🚶</span><span id="motionTxt">Liike (tie): —</span><span class="m-more">Näytä ▾</span>
+    </button>
+    <ul class="motion-list" id="motionList" hidden></ul>
+    <button class="motion-line" type="button" id="lightLogLine" aria-expanded="false" aria-controls="lightLogList">
+      <span class="m-ic" aria-hidden="true">💡</span><span id="lightLogTxt">Ulkovalojen tapahtumat</span><span class="m-more">Näytä ▾</span>
+    </button>
+    <ul class="motion-list" id="lightLogList" hidden></ul>
+    <div class="motion-line" id="co2AutoLine" style="cursor:default"><span class="m-ic" aria-hidden="true">🫁</span><span id="co2AutoTxt">CO₂ → Kotona: —</span></div>
   </section>
-  </div>
 
   <section class="card" aria-label="Automaatio" id="autoCard">
     <div class="lbl">Automaatio</div>
@@ -921,7 +1001,8 @@
       <ul class="plan-list" id="drylogList"><li>—</li></ul>
     </details>
   </section>
-
+    </div>
+    <div class="col">
   <section class="card" aria-label="Säästöasetukset" id="saveCard">
     <div class="lbl">Säästöasetukset</div>
     <div class="hint" style="margin-bottom:6px">Paina − tai +. Muutos tallentuu itsestään.</div>
@@ -961,21 +1042,8 @@
       <ul class="al-list" id="alertList"><li>—</li></ul>
     </details>
   </section>
-
-  <section class="flags" aria-label="Sauna">
-    <div class="flag hot" id="flagSauna">
-      <div class="name">🧖 Saunan valo</div>
-      <div class="state" id="saunaState">—</div>
     </div>
-  </section>
-
-  <div class="settings-panel" id="settingsPanel" hidden>
-    <div class="lbl">Istunto</div>
-    <div class="sess-row">
-      <span class="hint" id="sessInfo">—</span>
-      <button class="link-btn" type="button" id="logoutBtn">Kirjaudu ulos</button>
-    </div>
-    <p class="hint" style="margin:12px 0 0">Shelly, ILP ja Vallox kulkevat mökin välityspalvelimen kautta — laiteavaimia ei tallenneta selaimeen. Tila päivittyy ~15 s välein.</p>
+  </div>
   </div>
 
   <footer class="foot">
@@ -1118,6 +1186,7 @@
       : "Ei kirjautunut";
   }
   function setLive(ok, text) {
+    setTimeout(heroPaint, 0);
     _liveOk = !!ok;
     var b = document.getElementById("liveBadge");
     b.className = "live-badge" + (ok ? "" : " off");
@@ -1272,9 +1341,10 @@
       b.classList.toggle("busy", _presBusy);
       b.querySelector(".p-top").lastChild.textContent = _presBusy === m ? "Käynnissä…" : on ? "Valittu" + (PRESENCE.at ? " " + fmtHm(PRESENCE.at) : "") : "Tila";
     });
+    paintPresNow();
   }
   function loadPresence() {
-    api("/presence").then(function (r) { PRESENCE = r || { mode: null }; paintPresence(); }).catch(function () {});
+    api("/presence").then(function (r) { PRESENCE = r || { mode: null }; _presLoaded = true; paintPresence(); }).catch(function () {});
   }
   function presenceSummary(mode, r) {
     var L = [];
@@ -1360,6 +1430,7 @@
     set("costDay", "kwhDay", COST.day);
     set("costWeek", "kwhWeek", COST.week);
     set("costMonth", "kwhMonth", COST.month);
+    heroPaint();
     var chip = document.getElementById("spotNowChip");
     if (COST.spotNow != null) {
       var pc = priceClass(COST.spotNow, Date.now());
@@ -1486,12 +1557,17 @@
     // EV-rele on vain pääsulakkeiden kuormanvartija → "lataa" vain kun rele sallii JA A-vaiheella on iso kuorma
     var evCharge = !!(evSw && evSw.output && em.a_act_power != null && Number(em.a_act_power) >= 2000);
     var saunaDev = findDev("2) sauna");
-    var sauna = false;
+    var saunaLight = false;
     if (saunaDev) {
       var sst = map[saunaDev.id] || {};
       var sb = component(sst, "light", saunaDev.channel) || component(sst, "switch", saunaDev.channel);
-      sauna = !!(sb && sb.output);
+      saunaLight = !!(sb && sb.output);
     }
+    // Kiuas: arvio tehosta (EV-lataus ja valot vähennetty). EV-releestä vain luku.
+    var lightsW = 0; lightsOn.forEach(function (n) { if (lightWatts[n] > 0) lightsW += lightWatts[n]; });
+    var evRelay = evSw && evSw.output != null ? !!evSw.output : null;
+    var saI = saunaInfer(powerW, em.a_act_power != null ? Number(em.a_act_power) : null, evRelay === true, lightsW);
+    var sauna = !!saI.on;
     var sbRoot = map[SENSOR.setback] || {};
     var floorSw = component(sbRoot, "switch", SENSOR.floorCh);
     var radSw = component(sbRoot, "switch", SENSOR.radiatorCh);
@@ -1511,6 +1587,10 @@
       lightWatts: lightWatts,
       evCharge: evCharge,
       sauna: sauna,
+      saunaEst: saI.est,
+      saunaSince: saI.since,
+      saunaLight: saunaLight,
+      evRelay: evRelay,
       floorSetback: floorSetback,
       radiatorSetback: radiatorSetback,
       updated: Date.now(),
@@ -1531,6 +1611,99 @@
     el.textContent = d.indoorC == null ? "Shelly · sängyn takana · ei lukemaa" : "Shelly · sängyn takana · " + indoorAgeTxt(d.indoorAt);
   }
 
+
+  // ---------- v2: saunan arvio tehosta, tilannekuva (hero), pohjakuva-upotus ----------
+  // Kiuas (6 kW) ei ole ohjattavissa eikä mitattavissa erikseen → arvio: talon teho − auton lataus − valot − peruskuorma.
+  // Sama logiikka kuin mokki-pohjakuva.html (SA_LO/SA_HI, 2 min pysyvyys, 6 min pito termostaatin katkoille).
+  var SA_LO = 5300, SA_HI = 6900, SA_HOLD = 6 * 60000, SA_SUSTAIN = 120000;
+  var SA = { hist: [], on: false, since: null, bandSince: null, bandN: 0, lastHigh: 0, est: null, ev: 0 };
+  var _presLoaded = false;
+  function saunaInfer(powerW, emA, evRelayOn, lightsW) {
+    var now = Date.now();
+    if (powerW == null || isNaN(powerW)) { SA.est = null; return SA; }
+    var ev = (evRelayOn && emA != null && Number(emA) >= 2000) ? Math.max(0, Number(emA) - 300) : 0;
+    var rem = powerW - ev - (lightsW || 0);
+    SA.hist.push({ t: now, r: rem });
+    while (SA.hist.length && now - SA.hist[0].t > 30 * 60000) SA.hist.shift();
+    var span = now - SA.hist[0].t;
+    var mn = Math.min.apply(null, SA.hist.map(function (h) { return h.r; }));
+    var base = (span < 3 * 60000 || mn > 4500) ? 600 : Math.max(150, Math.min(1200, mn));
+    var k = rem - base;
+    SA.ev = ev; SA.est = k;
+    if (k >= SA_LO && k <= SA_HI) { if (!SA.bandSince) { SA.bandSince = now; SA.bandN = 0; } SA.bandN++; SA.lastHigh = now; }
+    else { SA.bandSince = null; SA.bandN = 0; }
+    if (!SA.on && SA.bandSince && now - SA.bandSince >= SA_SUSTAIN && SA.bandN >= 2) { SA.on = true; SA.since = SA.bandSince; }
+    if (SA.on && now - SA.lastHigh > SA_HOLD) { SA.on = false; SA.since = null; }
+    return SA;
+  }
+  function kwTxt(w) { if (w == null || isNaN(w)) return "—"; var kw = w / 1000; return kw >= 0.1 ? num(kw, kw >= 10 ? 1 : 1) + " kW" : Math.round(w) + " W"; }
+  function heroPaint() {
+    var d = DATA || {}, has = !!(DATA && DATA.updated);
+    function el(id) { return document.getElementById(id); }
+    function put(id, html, ready) { var e = el(id); if (!e) return; e.innerHTML = html; e.classList.toggle("skel", !ready); }
+    ["indoorVal", "outdoorVal"].forEach(function (id) { var e = el(id); if (e) e.classList.toggle("skel", !has); });
+    var on = d.lightsOn || [];
+    var names = on.map(function (n) { return (LIGHT_META[n] || {}).fi || n; });
+    put("hLights", has ? (on.length ? on.length + "<span>päällä</span>" : "Kaikki pois") : "—", has);
+    el("hLightsSub").textContent = has ? (names.length ? names.slice(0, 2).join(", ") + (names.length > 2 ? " +" + (names.length - 2) : "") : "napauta pohjakuvaa") : "\u00a0";
+    el("hsLights").classList.toggle("on", has && on.length > 0);
+    var p = Number(d.powerW), pOk = has && !isNaN(p) && d.powerW != null;
+    put("hPower", pOk ? (p >= 100 ? num(p / 1000, p >= 10000 ? 1 : 2) + "<span>kW</span>" : Math.round(p) + "<span>W</span>") : "—", has);
+    el("hPowerSub").textContent = !pOk ? "\u00a0" : d.sauna ? "sis. kiuas ~" + kwTxt(d.saunaEst) : d.evCharge ? "sis. auton lataus" : (COST.spotNow != null ? "pörssi " + num(COST.spotNow, 1) + " snt/kWh" : "kokonaisteho");
+    el("hsPower").classList.toggle("hot", !!d.sauna); el("hsPower").classList.toggle("ev", !d.sauna && !!d.evCharge);
+    var cd = COST.day, cReady = !!cd || !!_costLast;
+    put("hToday", cd ? num(cd.eur, 2) + "<span>€</span>" : "—", cReady);
+    el("hTodaySub").textContent = cd ? num(cd.kwh, cd.kwh >= 100 ? 0 : 1) + " kWh" : "\u00a0";
+    put("hSauna", has ? (d.sauna ? "Lämpiää" : "Ei lämpiä") : "—", has);
+    var since = d.saunaSince ? Math.max(1, Math.round((Date.now() - d.saunaSince) / 60000)) : null;
+    var sSub = d.sauna ? "~" + kwTxt(d.saunaEst) + (since ? " · " + (since < 90 ? since + " min" : Math.round(since / 60) + " h") : "") + " · arvio" : (d.saunaLight ? "saunan valo päällä · arvio tehosta" : "arvio tehosta");
+    el("hSaunaSub").textContent = sSub;
+    var ss = el("saunaSub"); if (ss) ss.textContent = sSub;
+    el("hsSauna").classList.toggle("hot", !!d.sauna);
+    var fe = el("flagEv");
+    if (fe) {
+      fe.className = "flag" + (d.evCharge ? " on" : "");
+      el("evState").textContent = !has ? "—" : d.evCharge ? "Lataa" : d.evRelay === false ? "Rajoitettu" : d.evRelay ? "Ei lataa" : "—";
+      el("evSub").textContent = !has ? "vain tila" : d.evCharge ? "arvio A-vaiheen kuormasta" : d.evRelay === false ? "kuormanvartija rajoittaa" : d.evRelay ? "rele sallii · ei kuormaa" : "rele ei vastaa";
+    }
+    var age = el("hAge"), stale = has && Date.now() - Number(d.updated) > 45000;
+    if (!has) { age.textContent = _liveOk ? "Ladataan…" : "Yhdistetään…"; age.className = "age-chip stale"; }
+    else { age.textContent = (!_liveOk ? "Ei yhteyttä · " : stale ? "Vanha tieto · " : "Live · ") + ageLabel(d.updated); age.className = "age-chip" + (!_liveOk ? " off" : stale ? " stale" : ""); }
+    document.body.classList.toggle("is-stale", has && (stale || !_liveOk));
+    paintAllOffHint();
+  }
+  function paintPresNow() {
+    var pn = document.getElementById("presNow"); if (!pn) return;
+    var m = PRESENCE && PRESENCE.mode;
+    if (_presBusy) { pn.className = "mode-now"; pn.innerHTML = "Vaihdetaan…<small>odota hetki</small>"; return; }
+    if (!_presLoaded) { pn.className = "mode-now"; pn.innerHTML = '<span class="skel">Haetaan…</span>'; return; }
+    pn.className = "mode-now" + (m ? " " + m : "");
+    pn.innerHTML = m === "home" ? "<b>Kotona</b><small>Lämmöt normaalit" + (PRESENCE.at ? " · valittu " + esc(fmtHm(PRESENCE.at)) : "") + "</small>"
+      : m === "away" ? "<b>Poissa</b><small>Säästö päällä" + (PRESENCE.at ? " · valittu " + esc(fmtHm(PRESENCE.at)) : "") + "</small>"
+      : "Ei valittu<small>Valitse alta Kotona tai Poissa</small>";
+    paintAllOffHint();
+  }
+  function planInit() {
+    var f = document.getElementById("planFrame"), wrap = document.getElementById("planFrameWrap");
+    if (!f || f.getAttribute("src")) return;
+    f.addEventListener("load", function () {
+      var doc = null;
+      try { doc = f.contentDocument; } catch (e) {}
+      if (doc && doc.head) {
+        var st = doc.createElement("style");
+        // Upotuksessa: ei omaa otsikkoa eikä sivupalstaa (lämpötilat ja sauna näkyvät tämän sivun tilannekuvassa ja pohjakuvan HUDissa)
+        st.textContent = "html,body{background:transparent!important}body{padding:10px 10px 12px!important;max-width:none!important;min-height:0!important}" +
+          "header.top,.side{display:none!important}.layout{display:block!important}.stage{height:clamp(420px,58vw,660px)!important;min-height:0!important;box-shadow:none!important}" +
+          ".bar{margin-bottom:0!important}";
+        doc.head.appendChild(st);
+        var fit = function () { try { var h = Math.ceil(doc.documentElement.scrollHeight); if (h > 200) { f.style.height = h + "px"; wrap.style.minHeight = h + "px"; } } catch (e) {} };
+        try { new ResizeObserver(fit).observe(doc.body); } catch (e) {}
+        fit(); setTimeout(fit, 400); setTimeout(fit, 1500);
+      }
+      wrap.classList.add("ready");
+    });
+    f.setAttribute("src", f.getAttribute("data-src"));
+  }
   function paint() {
     var d = DATA || {};
     var power = Number(d.powerW);
@@ -1542,7 +1715,7 @@
 
     var hero = document.getElementById("hero");
     hero.className = "hero" + (sauna ? " hot" : (ev ? " ev" : ""));
-    document.getElementById("heroLbl").textContent = sauna ? "Sauna päällä" : (ev ? "Lataus + kulutus" : "Sähköä nyt");
+    document.getElementById("heroLbl").textContent = sauna ? "Sauna lämpiää (arvio)" : (ev ? "Lataus + kulutus" : "Sähköä nyt");
     if (kw == null) {
       document.getElementById("heroKw").innerHTML = "—<span>kW</span>";
     } else if (kw >= 0.1) {
@@ -1555,7 +1728,7 @@
     if (lightsOn.length) meta += "<span class=\"chip on\">" + lightsOn.length + " valo" + (lightsOn.length === 1 ? "" : "a") + "</span>";
     else meta += "<span class=\"chip\">Ei valoja</span>";
     if (ev) meta += "<span class=\"chip ev\">EV lataa</span>";
-    if (sauna) meta += "<span class=\"chip hot\">Sauna</span>";
+    if (sauna) meta += "<span class=\"chip hot\">Kiuas ~" + kwTxt(d.saunaEst) + " (arvio)</span>";
     if (d.online === false) meta += "<span class=\"chip\">Offline</span>";
     document.getElementById("heroMeta").innerHTML = meta;
 
@@ -1567,7 +1740,7 @@
 
     var fs = document.getElementById("flagSauna");
     fs.className = "flag hot" + (sauna ? " on" : "");
-    document.getElementById("saunaState").textContent = sauna ? "Päällä" : "Pois";
+    document.getElementById("saunaState").textContent = d.updated ? (sauna ? "Lämpiää" : "Ei lämpiä") : "—";
 
     function paintSetback(flagId, stateId, subId, on) {
       var fl = document.getElementById(flagId);
@@ -1624,6 +1797,7 @@
     var ageEl = document.getElementById("age");
     ageEl.className = stale ? "stale" : "";
     ageEl.textContent = (_liveOk ? "Shelly live" : "Ei yhteyttä") + " · " + age;
+    heroPaint();
   }
 
   function pull() {
@@ -2742,6 +2916,7 @@
     setInterval(function () { if (!document.hidden) { loadAuto(false); loadFire(); loadAlerts(); } }, 120000);
   }
   function startDashboard() {
+    planInit();
     startAuto();
     paint();
     pull();
@@ -2760,6 +2935,94 @@
       if (!document.hidden && hasSession()) { pull(); climPull(false); }
     });
   }
+
+  // ---------- Kamera: avaa DMSS-sovellus (iOS: dmss://, Android: launcher-intent + Play-varalinkki) ----------
+  (function () {
+    var IOS_STORE = "https://apps.apple.com/fi/app/dmss/id1493268178";
+    var PLAY = "https://play.google.com/store/apps/details?id=com.mm.android.DMSS";
+    var ua = navigator.userAgent || "";
+    var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var isAndroid = /Android/i.test(ua);
+    var a = document.getElementById("camOpen"), stores = document.getElementById("camStores");
+    if (!a) return;
+    if (isAndroid) {
+      a.href = "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.mm.android.DMSS;S.browser_fallback_url=" + encodeURIComponent(PLAY) + ";end";
+      stores.hidden = true;
+    } else if (isIOS) {
+      stores.hidden = true;
+      a.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        var left = false;
+        function gone() { left = true; }
+        document.addEventListener("visibilitychange", gone, { once: true });
+        window.addEventListener("pagehide", gone, { once: true });
+        window.location.href = "dmss://";
+        setTimeout(function () { if (!left && !document.hidden) window.location.href = IOS_STORE; }, 1600);
+      });
+    } else {
+      a.href = IOS_STORE; a.target = "_blank";
+      document.getElementById("camCap").textContent = "Live-kuva DMSS-sovelluksessa (puhelin) · Mökki Räisä";
+    }
+  })();
+
+  // ---------- Sammuta kaikki valot (sivulla; palvelimella ei ole omaa all-off-reittiä) ----------
+  // Kaikki valot + Rappuset + Ranta pois. Kotona-tilassa klo 22–07 (Helsinki) WC peili jää 10 %:iin yövaloksi, jos se on päällä.
+  // Sähköauton latausreleitä (841fe8817aac) EI koskaan ohjata.
+  var ALLOFF_EXTRA = [
+    { name: "Rappuset", fi: "Rappuset", id: "98cdac1fb2dd", channel: 0, kind: "switch" },
+    { name: "Ranta", fi: "Ranta", id: "98cdac1fac17", channel: 0, kind: "switch" }
+  ];
+  var EV_RELAY_ID = "841fe8817aac";
+  var _allOffBusy = false;
+  function hkiHour() { return Number(new Intl.DateTimeFormat("fi-FI", { timeZone: "Europe/Helsinki", hour: "2-digit", hour12: false }).format(new Date())) % 24; }
+  function wcNightRule() { var h = hkiHour(); return !!(PRESENCE && PRESENCE.mode === "home") && (h >= 22 || h < 7); }
+  function paintAllOffHint() {
+    var h = document.getElementById("allOffHint"); if (!h) return;
+    var wcOn = !!(DATA && (DATA.lightsOn || []).indexOf("WC peili") >= 0);
+    h.hidden = !wcNightRule();
+    h.textContent = wcOn ? "🌙 WC:n yövalo jää päälle (10 %)" : "🌙 Yöllä WC:n yövalo jäisi päälle (10 %), nyt se on jo pois";
+  }
+  function allLightsOff() {
+    if (_allOffBusy) return;
+    var btn = document.getElementById("allOffBtn");
+    var night = wcNightRule();
+    var known = !!(DATA && DATA.updated);
+    var onSet = {}; ((DATA && DATA.lightsOn) || []).forEach(function (n) { onSet[n] = true; });
+    var jobs = [];
+    DEVICES.forEach(function (d) {
+      if (d.id === EV_RELAY_ID) return;
+      var isOn = !known || !!onSet[d.name];
+      if (!isOn) return; // tunnetusti jo pois → ei turhaa komentoa
+      if (d.name === "WC peili" && night) jobs.push({ dev: d, fi: "WC peili", body: { id: d.id, channel: d.channel, on: true, brightness: 10, kind: "light" } });
+      else jobs.push({ dev: d, fi: (LIGHT_META[d.name] || {}).fi || d.name, body: { id: d.id, channel: Number(d.channel) || 0, on: false, kind: d.kind || "light" } });
+    });
+    ALLOFF_EXTRA.forEach(function (d) { if (d.id !== EV_RELAY_ID) jobs.push({ dev: d, fi: d.fi, extra: true, body: { id: d.id, channel: d.channel, on: false, kind: d.kind } }); });
+    _allOffBusy = true; btn.disabled = true; btn.classList.add("run");
+    var fails = [], notYet = [], done = 0, wcNote = "";
+    toast("Sammutetaan valoja… (" + jobs.length + ")", null, 4000);
+    var q = Promise.resolve();
+    jobs.forEach(function (j) {
+      q = q.then(function () { return shellyPace(); }).then(function () { return api("/shelly/set", j.body); })
+        .then(function () { done++; })
+        .catch(function (e) {
+          var m = String((e && e.message) || e || "");
+          if (j.body.brightness != null) wcNote = "WC peili jäi päälle (himmennys 10 %:iin ei onnistunut)";
+          else if (j.extra && (e && (e.status === 403 || e.status === 400) || /allow|sallit|not allowed|forbidden|ei sallittu/i.test(m))) notYet.push(j.fi);
+          else fails.push(j.fi + (m === "429" ? " (odota)" : ""));
+        });
+    });
+    _shellyQ = _shellyQ.catch(function () {}).then(function () { return q; });
+    q.then(function () {
+      var msg = fails.length ? "⚠ Ei sammunut: " + fails.join(", ") : "✓ Valot sammutettu" + (night && onSet["WC peili"] ? " · WC:n yövalo 10 %" : "");
+      if (notYet.length) msg += " · " + notYet.join(" ja ") + ": ei vielä käytössä palvelimella";
+      if (wcNote) msg += " · " + wcNote;
+      toast(msg, fails.length ? "err" : "ok", 5000);
+    }).finally(function () {
+      _allOffBusy = false; btn.disabled = false; btn.classList.remove("run");
+      setTimeout(pull, 1500);
+    });
+  }
+  document.getElementById("allOffBtn").addEventListener("click", allLightsOff);
   refreshHint();
   if (hasSession()) unlock(); else showLogin("");
 })();

@@ -2,13 +2,358 @@
 <html lang="fi">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=mokki-ohjaus.html">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mökki → Live</title>
-  <link rel="canonical" href="mokki-ohjaus.html">
-  <script>location.replace("mokki-ohjaus.html" + location.search + location.hash);</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Mökki · Tilanne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=IBM+Plex+Sans:wght@450;550;650;750&display=swap" rel="stylesheet">
+  <style>
+    /* Perusmerkit: samat kuin mokki-ohjaus.html (myös helppokäyttöisyyden kontrastit) */
+    :root { --bg:#0b0f14; --surface:rgba(255,255,255,.035); --surface2:rgba(255,255,255,.055); --line:rgba(255,255,255,.12); --line2:rgba(255,255,255,.16);
+      --text:#f4f1ea; --muted:#c9d0da; --dim:#98a1ae; --teal:#4ecdc4; --blue:#7eb8e0; --blue-dim:rgba(126,184,224,.14); --warm:#e3c36a; --warm-dim:rgba(227,195,106,.14);
+      --danger:#ff7a7a; --danger-dim:rgba(255,122,122,.12); --danger-line:rgba(255,122,122,.28); --ok:#7ddea0; --lamp:#ffd84d;
+      --serif:"Fraunces",Georgia,serif; --sans:"IBM Plex Sans",system-ui,sans-serif; --shadow:0 20px 50px rgba(0,0,0,.35); --safe-b:env(safe-area-inset-bottom,0px); }
+    * { box-sizing:border-box; } html,body { margin:0; padding:0; }
+    body { min-height:100dvh; font-family:var(--sans); color:var(--text); -webkit-font-smoothing:antialiased; margin:0 auto;
+      background: radial-gradient(1200px 600px at 10% -10%, rgba(78,205,196,.10), transparent 55%), radial-gradient(900px 500px at 110% 0%, rgba(126,184,224,.08), transparent 50%), linear-gradient(180deg,#0c1219 0%,var(--bg) 40%,#090d11 100%); }
+    button,input { font:inherit; color:inherit; } button { appearance:none; border:0; background:none; cursor:pointer; }
+    a { color:inherit; }
+    .top { display:flex; justify-content:space-between; gap:12px; }
+    .brand { font-size:11px; font-weight:750; letter-spacing:.2em; text-transform:uppercase; color:var(--dim); }
+    .title { margin:4px 0 0; font-family:var(--serif); font-weight:650; letter-spacing:-.03em; line-height:1; }
+    .live-badge { display:inline-flex; align-items:center; gap:8px; padding:7px 12px; border-radius:999px; font-size:12px; font-weight:700; color:var(--ok); background:rgba(125,222,160,.08); border:1px solid rgba(125,222,160,.22); }
+    .live-badge.off { color:var(--danger); background:var(--danger-dim); border-color:var(--danger-line); }
+    .live-badge .dot { width:7px; height:7px; border-radius:50%; background:currentColor; }
+    .pill { display:inline-flex; align-items:center; gap:6px; padding:10px 16px; border-radius:999px; font-weight:700; font-size:14px; text-decoration:none; border:1px solid rgba(227,195,106,.35); background:var(--warm-dim); color:var(--warm); transition: transform .2s var(--ease), background .3s; }
+    .pill:active { transform: scale(.96); }
+    .lbl { font-size:12px; font-weight:750; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+    .hint { font-size:13px; color:var(--dim); line-height:1.45; }
+
+    .st-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    @media (min-width:720px) { .st-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media (min-width:1080px) { .st-grid { grid-template-columns:repeat(6,minmax(0,1fr)); } }
+    .st { padding:14px; border-radius:20px; background:var(--surface); border:1px solid var(--line); min-width:0; display:flex; flex-direction:column; gap:4px; transition: background .4s var(--ease), border-color .4s var(--ease); }
+    .st .k { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); font-weight:650; }
+    .st .v { font-family:var(--serif); font-weight:650; font-size:30px; line-height:1.05; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .st .v span { font-family:var(--sans); font-size:14px; color:var(--muted); font-weight:600; margin-left:2px; }
+    .st .s { font-size:12.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .st.hot { border-color:rgba(255,122,60,.5); background:linear-gradient(180deg,rgba(255,110,40,.2),rgba(255,110,40,.04)); } .st.hot .v { color:#ffb27a; }
+    .st.on { border-color:rgba(255,216,77,.38); background:linear-gradient(180deg,rgba(255,216,77,.13),rgba(255,216,77,.03)); }
+    .co2-ok { color:var(--ok); } .co2-mid { color:var(--warm); } .co2-hi { color:var(--danger); }
+
+    .en-top { display:grid; gap:12px; }
+    @media (min-width:900px) { .en-top { grid-template-columns: 1fr 1.4fr; align-items:start; } }
+    .pow { padding:18px 20px; border-radius:22px; border:1px solid var(--line); background:linear-gradient(145deg,rgba(255,255,255,.05),transparent 45%),linear-gradient(180deg,#141c26,#0e141c); }
+    .pow .big { font-family:var(--serif); font-weight:650; font-size:52px; line-height:1; letter-spacing:-.03em; margin:8px 0 12px; font-variant-numeric:tabular-nums; }
+    .pow .big span { font-family:var(--sans); font-size:18px; color:var(--muted); margin-left:4px; }
+    .split { display:flex; height:12px; border-radius:999px; overflow:hidden; background:rgba(255,255,255,.06); }
+    .split i { display:block; height:100%; transition: width .8s var(--ease); }
+    .legend { display:grid; grid-template-columns:1fr 1fr; gap:6px 14px; margin-top:12px; font-size:13px; color:var(--muted); }
+    .legend b { color:var(--text); font-weight:650; font-variant-numeric:tabular-nums; }
+    .legend .sw { display:inline-block; width:9px; height:9px; border-radius:3px; margin-right:6px; vertical-align:middle; }
+    .c-ev { background:var(--blue); } .c-sauna { background:#ff8a4c; } .c-light { background:var(--lamp); } .c-other { background:#5c6b7d; }
+    .costs3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+    .cst { padding:14px; border-radius:20px; background:var(--surface); border:1px solid var(--line); }
+    .cst .eur { font-family:var(--serif); font-weight:650; font-size:28px; margin-top:6px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .cst .eur span { font-family:var(--sans); font-size:14px; color:var(--muted); margin-left:2px; }
+    .cst .kwh { font-size:13px; color:var(--muted); margin-top:2px; }
+    .chart-card { margin-top:12px; }
+    .tabs { display:inline-flex; gap:4px; padding:4px; border-radius:999px; background:rgba(255,255,255,.05); border:1px solid var(--line); }
+    .tabs button { padding:8px 14px; border-radius:999px; font-size:13px; font-weight:650; color:var(--muted); transition: background .3s var(--ease), color .3s; }
+    .tabs button[aria-selected="true"] { background:var(--warm); color:#1a1408; }
+    .ch-head2 { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+    .chart { width:100%; height:240px; display:block; }
+    .chart text { fill:var(--dim); font-size:11px; font-family:var(--sans); }
+    .chart .bar { fill:url(#gbar); transition: opacity .3s; } .chart .bar.now { fill:var(--warm); }
+    .chart .spot { fill:none; stroke:var(--teal); stroke-width:2; stroke-linejoin:round; }
+    .chart .grid { stroke:rgba(255,255,255,.06); }
+    .ch-leg { display:flex; gap:16px; flex-wrap:wrap; font-size:12.5px; color:var(--muted); margin-top:6px; }
+    .ch-leg i { display:inline-block; width:14px; height:3px; border-radius:2px; vertical-align:middle; margin-right:6px; }
+    .missing { margin-top:12px; padding:12px 14px; border-radius:14px; background:rgba(255,255,255,.03); border:1px dashed var(--line2); font-size:12.5px; color:var(--dim); line-height:1.5; }
+    .gate { max-width:420px; margin:10vh auto 0; padding:26px; border-radius:26px; border:1px solid var(--line); background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015)); box-shadow:var(--shadow); }
+    .gate input[type=password] { width:100%; padding:14px 16px; border-radius:14px; border:1px solid var(--line2); background:rgba(0,0,0,.25); margin:12px 0; font-size:17px; }
+    .gate .go { width:100%; padding:14px; border-radius:14px; background:var(--warm); color:#1a1408; font-weight:750; font-size:16px; }
+    .gate .err { color:var(--danger); font-size:13px; min-height:18px; margin-top:8px; }
+    .gate label.rm { display:flex; gap:8px; align-items:center; font-size:13px; color:var(--muted); margin-bottom:12px; }
+    body.locked main, body.locked .top-r .live-badge { display:none; } body:not(.locked) .gate { display:none; }
+    .foot { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; font-size:12px; color:var(--dim); }
+    .foot a { color:var(--muted); }
+  </style>
+  <link rel="stylesheet" href="mokki-ui.css">
 </head>
-<body>
-  <p><a href="mokki-ohjaus.html">Avaa mökin live-ohjaus</a></p>
+<body class="locked">
+  <header class="top">
+    <div class="top-l">
+      <div class="brand">Räisä · Valkeisentie 150</div>
+      <h1 class="title">Mökki<em>tilanne</em></h1>
+    </div>
+    <div class="top-r">
+      <div class="live-badge off" id="liveBadge"><span class="dot" aria-hidden="true"></span><span id="liveText">Yhdistetään…</span></div>
+      <a class="pill" href="mokki-ohjaus.html">Mökkilive ›</a>
+    </div>
+  </header>
+
+  <form class="gate" id="gate" autocomplete="on" novalidate>
+    <div class="eyebrow">Mökki</div>
+    <h2 class="title" style="font-size:28px">Kirjaudu</h2>
+    <p class="hint">Sama kirjautuminen kuin Mökkilivessä.</p>
+    <input type="text" name="username" autocomplete="username" value="mokki" hidden readonly>
+    <input type="password" id="pw" autocomplete="current-password" aria-label="Salasana" placeholder="Salasana" enterkeyhint="go">
+    <label class="rm"><input type="checkbox" id="remember" checked> Muista minut tällä laitteella</label>
+    <button class="go" type="submit" id="goBtn">Kirjaudu</button>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+
+  <main>
+    <section class="mode-card" aria-labelledby="modeTitle">
+      <div class="mode-head" style="margin-bottom:2px">
+        <div>
+          <div class="eyebrow" id="modeTitle">Mökin tila</div>
+          <div class="mode-now" id="presNow"><span class="skel">Haetaan…</span></div>
+        </div>
+        <a class="pill" href="mokki-ohjaus.html#presence">Vaihda tila ›</a>
+      </div>
+    </section>
+
+    <div class="sh"><span>Nyt mökillä</span><span class="age-chip stale" id="age">Ladataan…</span></div>
+    <section class="st-grid" aria-label="Tilanne">
+      <div class="st"><span class="k">Sisällä</span><span class="v skel" id="sIn">—</span><span class="s" id="sInSub">Shelly · sängyn takana</span></div>
+      <div class="st"><span class="k">Ulkona</span><span class="v skel" id="sOut">—</span><span class="s">Shelly-ulkoanturi</span></div>
+      <div class="st" id="stIlp"><span class="k">Lämpöpumppu</span><span class="v skel" id="sIlp">—</span><span class="s" id="sIlpSub">&nbsp;</span></div>
+      <div class="st"><span class="k">Ilma · CO₂</span><span class="v skel" id="sCo2">—</span><span class="s" id="sCo2Sub">&nbsp;</span></div>
+      <div class="st" id="stLights"><span class="k">Valot</span><span class="v skel" id="sLights">—</span><span class="s" id="sLightsSub">&nbsp;</span></div>
+      <div class="st" id="stSauna"><span class="k">Sauna</span><span class="v skel" id="sSauna">—</span><span class="s" id="sSaunaSub">arvio tehosta</span></div>
+    </section>
+
+    <div class="sh" id="sahko"><span>Sähkö</span></div>
+    <section class="en-top">
+      <div class="pow">
+        <div class="lbl">Teho nyt</div>
+        <div class="big skel" id="pNow">—</div>
+        <div class="split" id="split" aria-hidden="true"><i class="c-ev"></i><i class="c-sauna"></i><i class="c-light"></i><i class="c-other"></i></div>
+        <div class="legend" id="legend">
+          <span><span class="sw c-ev"></span>Auton lataus <b id="lgEv">—</b></span>
+          <span><span class="sw c-sauna"></span>Kiuas <b id="lgSauna">—</b></span>
+          <span><span class="sw c-light"></span>Valot <b id="lgLight">—</b></span>
+          <span><span class="sw c-other"></span>Muu <b id="lgOther">—</b></span>
+        </div>
+      </div>
+      <div>
+        <div class="costs3">
+          <div class="cst"><div class="lbl">Tänään</div><div class="eur skel" id="eDay">—</div><div class="kwh" id="kDay">&nbsp;</div></div>
+          <div class="cst"><div class="lbl">Viikko</div><div class="eur skel" id="eWeek">—</div><div class="kwh" id="kWeek">&nbsp;</div></div>
+          <div class="cst"><div class="lbl">Kuukausi</div><div class="eur skel" id="eMonth">—</div><div class="kwh" id="kMonth">&nbsp;</div></div>
+        </div>
+        <div class="card chart-card">
+          <div class="ch-head2">
+            <div class="tabs" role="tablist" aria-label="Kulutuskäyrä">
+              <button type="button" role="tab" aria-selected="true" data-tab="day">Tänään · tunnit</button>
+              <button type="button" role="tab" aria-selected="false" data-tab="month">Kuukausi · päivät</button>
+            </div>
+            <span class="hint" id="chNote">&nbsp;</span>
+          </div>
+          <svg class="chart" id="chart" viewBox="0 0 640 240" preserveAspectRatio="none" role="img" aria-label="Kulutus ja pörssihinta"></svg>
+          <div class="ch-leg"><span><i style="background:var(--warm)"></i><span id="lgBars">kWh</span></span><span><i style="background:var(--teal)"></i>Pörssihinta snt/kWh (sis. ALV, ilman siirtoa)</span></div>
+        </div>
+      </div>
+    </section>
+    <div class="missing" id="missing">Jako kuormiin on <b>hetkellinen arvio</b>: auton lataus päätellään latausreleen tilasta ja A-vaiheen kuormasta, kiuas tehon noususta (~6 kW) ja valot Shellyjen omista mittauksista. <b>Lämmitystä</b> (lämpöpumppu, lattia, patterit) ei mitata erikseen, joten se on osa ”Muu”-lukua. Päivä- ja kuukausitason jakoa kuormiin ei ole saatavilla – vain kokonaiskulutus (Shelly EM-3p).</div>
+
+    <footer class="foot">
+      <span id="foot">Hinnat: pörssi + Savon Voima siirto ja vero 8,12 snt/kWh, ei perusmaksua.</span>
+      <span><a href="mokki-ohjaus.html">Mökkilive</a> · <a href="mokki-pohjakuva.html">Pohjakuva</a></span>
+    </footer>
+  </main>
+
+<script>
+(function () {
+  "use strict";
+  var WORKER_URL = "https://mokki-proxy.jussi-raisa.workers.dev";
+  var LS_SESSION = "mokkiSession"; // sama istunto kuin mokki-ohjaus.html ja mokki-pohjakuva.html
+  var DEVICES = [{"name": "Ulkovalot", "id": "34987a496fc8", "channel": 0, "kind": "light"}, {"name": "Pihavalot", "id": "841fe898cd14", "channel": 2, "kind": "switch"}, {"name": "WC peili", "id": "2cbcbba77ee0", "channel": 0, "kind": "light"}, {"name": "Ruokapöytä", "id": "fce8c0cc4010", "channel": 1, "kind": "light"}, {"name": "Eteinen", "id": "fce8c0cc4010", "channel": 0, "kind": "light"}, {"name": "Keittiö", "id": "08f9e0e4be14", "channel": 0, "kind": "light"}, {"name": "Makuusoppi", "id": "08f9e0e4b558", "channel": 0, "kind": "light"}, {"name": "Varastosoppi", "id": "08f9e0e4b558", "channel": 1, "kind": "light"}, {"name": "Parvi valot", "id": "08f9e0e4c028", "channel": 0, "kind": "light"}, {"name": "Parvi oikea", "id": "08f9e0e4c028", "channel": 1, "kind": "light"}, {"name": "Seinävalot", "id": "2cbcbb9f3f6c", "channel": 0, "kind": "light"}, {"name": "Olohuone valo", "id": "2cbcbb9f3f6c", "channel": 1, "kind": "light"}, {"name": "2) sauna", "id": "2cbcbba77ee0", "channel": 1, "kind": "light"}, {"name": "2)pukuhuone", "id": "08f9e0e4be14", "channel": 1, "kind": "light"}, {"name": "Iltavalot", "id": "441793a9c664", "channel": 0, "kind": "switch"}];
+  var LIGHT_FI = { "2) sauna": "Saunan valo", "2)pukuhuone": "Pukuhuone", "Olohuone valo": "Olohuone", "Parvi valot": "Parvi", "Ulkovalot": "Ulkovalo" };
+  var EM = "a4f00fcc6468", TEMP = "441793a9c664", INDOOR = "XB211299191635372", EV = "841fe8817aac"; // EV: vain luku
+  var S = { sh: null, at: 0, clim: null, pres: null, presOk: false, en: null, hist: null, tab: "day", live: false };
+  function $(id) { return document.getElementById(id); }
+  function num(n, d) { return Number(n).toLocaleString("fi-FI", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function put(id, html, ready) { var e = $(id); if (!e) return; e.innerHTML = html; e.classList.toggle("skel", !ready); }
+  function sessRead() { var raw = null; try { raw = localStorage.getItem(LS_SESSION) || sessionStorage.getItem(LS_SESSION); } catch (e) {} if (!raw) return null; try { var o = JSON.parse(raw); return o && o.token && Number(o.exp) > Date.now() + 60000 ? o : null; } catch (e) { return null; } }
+  function lock(msg) { document.body.classList.add("locked"); if (msg) $("err").textContent = msg; }
+  function api(path) {
+    var s0 = sessRead(); if (!s0) { lock(""); return Promise.reject(new Error("ei kirjautunut")); }
+    return fetch(WORKER_URL + path, { mode: "cors", cache: "no-store", headers: { Authorization: "Bearer " + s0.token } }).then(function (r) {
+      if (r.status === 401) { lock("Kirjautuminen vanhentui."); throw new Error("401"); }
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+  }
+  $("gate").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var pw = $("pw").value, rem = $("remember").checked; if (!pw) return;
+    $("goBtn").disabled = true; $("err").textContent = "";
+    fetch(WORKER_URL + "/login", { method: "POST", mode: "cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: pw, remember: rem }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { r: r, j: j }; }); })
+      .then(function (x) {
+        if (!x.r.ok || !x.j.token) { $("err").textContent = x.r.status === 429 ? "Liian monta yritystä – odota 15 min." : "Väärä salasana."; return; }
+        try { localStorage.removeItem(LS_SESSION); sessionStorage.removeItem(LS_SESSION); (rem ? localStorage : sessionStorage).setItem(LS_SESSION, JSON.stringify({ token: x.j.token, exp: x.j.exp, remember: rem })); } catch (e) {}
+        $("pw").value = ""; start();
+      }).catch(function () { $("err").textContent = "Ei yhteyttä palvelimeen."; })
+      .finally(function () { $("goBtn").disabled = false; });
+  });
+
+  // ---- Kiuasarvio: sama logiikka kuin mokki-ohjaus.html / mokki-pohjakuva.html ----
+  var SA = { hist: [], on: false, since: null, bandSince: null, bandN: 0, lastHigh: 0, est: null };
+  function saunaInfer(P, emA, evOn, lightsW) {
+    var now = Date.now(); if (P == null) return SA;
+    var ev = (evOn && emA != null && emA >= 2000) ? Math.max(0, emA - 300) : 0, rem = P - ev - lightsW;
+    SA.hist.push({ t: now, r: rem }); while (SA.hist.length && now - SA.hist[0].t > 30 * 60000) SA.hist.shift();
+    var span = now - SA.hist[0].t, mn = Math.min.apply(null, SA.hist.map(function (h) { return h.r; }));
+    var base = (span < 180000 || mn > 4500) ? 600 : Math.max(150, Math.min(1200, mn)), k = rem - base;
+    SA.est = k; SA.ev = ev; SA.base = base;
+    if (k >= 5300 && k <= 6900) { if (!SA.bandSince) { SA.bandSince = now; SA.bandN = 0; } SA.bandN++; SA.lastHigh = now; } else { SA.bandSince = null; SA.bandN = 0; }
+    if (!SA.on && SA.bandSince && now - SA.bandSince >= 120000 && SA.bandN >= 2) { SA.on = true; SA.since = SA.bandSince; }
+    if (SA.on && now - SA.lastHigh > 360000) { SA.on = false; SA.since = null; }
+    return SA;
+  }
+  function comp(st, k) { var b = st && st[k]; return b && typeof b === "object" ? b : null; }
+  function parse(payload) {
+    var root = payload && payload.data ? payload.data : payload, map = (root && root.devices_status) || {};
+    var on = [], lightsW = 0;
+    DEVICES.forEach(function (d) {
+      var st = map[d.id]; if (!st) return;
+      var b = comp(st, (d.kind === "switch" ? "switch" : "light") + ":" + d.channel) || comp(st, (d.kind === "switch" ? "light" : "switch") + ":" + d.channel);
+      if (b && b.output) { on.push(d.name); if (b.apower > 0) lightsW += Number(b.apower); }
+    });
+    var emR = map[EM] || {}, em = emR["em:0"] || {};
+    var P = em.total_act_power != null ? Number(em.total_act_power) : null, emA = em.a_act_power != null ? Number(em.a_act_power) : null;
+    var evSw = comp(map[EV] || {}, "switch:0"), evOn = !!(evSw && evSw.output);
+    var tin = comp(map[INDOOR] || {}, "temperature:0"), tout = comp(map[TEMP] || {}, "temperature:100");
+    var sa = saunaInfer(P, emA, evOn, lightsW);
+    var ev = evOn && emA != null && emA >= 2000 ? Math.max(0, emA - 300) : 0;
+    return { P: P, on: on, lightsW: lightsW, ev: ev, evOn: evOn, sauna: sa.on, saunaW: sa.on ? Math.max(0, sa.est) : 0, saunaSince: sa.since,
+      tin: tin && tin.tC != null ? Number(tin.tC) : null, tout: tout && tout.tC != null ? Number(tout.tC) : null, online: Object.keys(map).length > 0 };
+  }
+  function kW(w) { return w == null ? "—" : w >= 100 ? num(w / 1000, w >= 10000 ? 1 : 2) + " kW" : Math.round(w) + " W"; }
+  function paintLive() {
+    var d = S.sh, has = !!d;
+    $("liveBadge").className = "live-badge" + (S.live ? "" : " off"); $("liveText").textContent = S.live ? "Live" : "Ei yhteyttä";
+    var ageS = S.at ? Math.round((Date.now() - S.at) / 1000) : null, stale = ageS != null && ageS > 45;
+    $("age").textContent = !has ? "Ladataan…" : (!S.live ? "Ei yhteyttä · " : stale ? "Vanha tieto · " : "Live · ") + (ageS < 10 ? "juuri nyt" : ageS < 90 ? ageS + " s sitten" : Math.round(ageS / 60) + " min sitten");
+    $("age").className = "age-chip" + (!has || stale ? " stale" : "") + (has && !S.live ? " off" : "");
+    document.body.classList.toggle("is-stale", has && (stale || !S.live));
+    if (!has) return;
+    put("sIn", d.tin != null ? num(d.tin, 1) + "<span>°C</span>" : "—", true);
+    put("sOut", d.tout != null ? num(d.tout, 1) + "<span>°C</span>" : "—", true);
+    put("sLights", d.on.length ? d.on.length + "<span>päällä</span>" : "Pois", true);
+    $("sLightsSub").textContent = d.on.length ? d.on.slice(0, 3).map(function (n) { return LIGHT_FI[n] || n; }).join(", ") + (d.on.length > 3 ? " +" + (d.on.length - 3) : "") : "kaikki valot pois";
+    $("stLights").classList.toggle("on", d.on.length > 0);
+    put("sSauna", d.sauna ? "Lämpiää" : "Ei lämpiä", true);
+    var mins = d.saunaSince ? Math.round((Date.now() - d.saunaSince) / 60000) : null;
+    $("sSaunaSub").textContent = d.sauna ? "~" + kW(d.saunaW) + (mins ? " · " + mins + " min" : "") + " · arvio" : "arvio tehosta · ei ohjattavissa";
+    $("stSauna").classList.toggle("hot", d.sauna);
+    put("pNow", d.P != null ? (d.P >= 100 ? num(d.P / 1000, 2) + "<span>kW</span>" : Math.round(d.P) + "<span>W</span>") : "—", true);
+    if (d.P != null) {
+      var tot = Math.max(d.P, 1), ev = Math.min(d.ev, tot), sa = Math.min(d.saunaW, tot - ev), li = Math.min(d.lightsW, tot - ev - sa), ot = Math.max(0, tot - ev - sa - li);
+      var bars = $("split").children; [ev, sa, li, ot].forEach(function (w, i) { bars[i].style.width = (100 * w / tot).toFixed(1) + "%"; });
+      $("lgEv").textContent = d.ev ? kW(ev) + " (arvio)" : (d.evOn ? "ei lataa" : "estetty / ei lataa");
+      $("lgSauna").textContent = d.sauna ? kW(sa) + " (arvio)" : "ei päällä";
+      $("lgLight").textContent = kW(li);
+      $("lgOther").textContent = kW(ot);
+    }
+  }
+  function paintClim() {
+    var c = S.clim || {}, i = c.ilp, v = c.vallox;
+    if (i && !i.error) {
+      put("sIlp", i.on ? (i.setC != null ? num(i.setC, i.setC % 1 ? 1 : 0) + "<span>°C</span>" : "Päällä") : "Pois", true);
+      $("sIlpSub").textContent = i.on ? ({ heat: "lämmittää", cool: "jäähdyttää", auto: "auto", dry: "kuivaa", fan: "puhaltaa" }[String(i.mode).toLowerCase()] || i.mode || "päällä") + (i.indoorC != null ? " · imuilma " + num(i.indoorC) + " °C" : "") : "sammutettu";
+      $("stIlp").classList.toggle("on", !!i.on);
+    } else if (S.clim) { put("sIlp", "—", true); $("sIlpSub").textContent = "ei yhteyttä"; }
+    if (v && !v.error) {
+      put("sCo2", v.co2 != null ? '<b class="' + (v.co2 < 800 ? "co2-ok" : v.co2 < 1000 ? "co2-mid" : "co2-hi") + '" style="font-weight:inherit">' + num(v.co2) + "</b><span>ppm</span>" : "—", true);
+      $("sCo2Sub").textContent = (v.rh != null ? "kosteus " + num(v.rh) + " %" : "") + (v.profile ? " · " + ({ home: "kotona", away: "poissa", boost: "tehostus", fireplace: "takka" }[v.profile] || v.profile) : "");
+    } else if (S.clim) { put("sCo2", "—", true); $("sCo2Sub").textContent = "Vallox ei vastaa"; }
+  }
+  function paintPres() {
+    var p = S.pres, el = $("presNow"); if (!S.presOk) return;
+    var m = p && p.mode, at = p && p.at ? new Date(p.at) : null;
+    var t = at && !isNaN(at) ? at.toLocaleString("fi-FI", { timeZone: "Europe/Helsinki", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+    el.className = "mode-now" + (m ? " " + m : "");
+    el.innerHTML = m === "home" ? "<b>Kotona</b><small>Lämmöt normaalit" + (t ? " · valittu " + esc(t) : "") + "</small>" : m === "away" ? "<b>Poissa</b><small>Säästö päällä" + (t ? " · valittu " + esc(t) : "") + "</small>" : "Ei valittu<small>Valitse tila Mökkilivessä</small>";
+  }
+  function paintEnergy() {
+    var e = S.en; if (!e) return;
+    function c(idE, idK, b) { put(idE, b && b.eur != null ? num(b.eur, 2) + "<span>€</span>" : "—", true); $(idK).textContent = b && b.kwh != null ? num(b.kwh, b.kwh >= 100 ? 0 : 1) + " kWh" : "ei tietoa"; }
+    c("eDay", "kDay", e.today); c("eWeek", "kWeek", e.weekTotal); c("eMonth", "kMonth", e.monthTotal);
+    if (e.spotNow != null) $("foot").textContent = "Pörssi nyt " + num(e.spotNow, 1) + " snt/kWh · hinnat: pörssi + Savon Voima siirto ja vero 8,12 snt/kWh, ei perusmaksua.";
+  }
+  // ---- Käyrä: tunnit tänään (/history, 15 min näytteet → tunnin keskiteho) ja päivät tässä kuussa (/energy/summary) ----
+  function hkiParts(t) { var o = {}; new Intl.DateTimeFormat("fi-FI", { timeZone: "Europe/Helsinki", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hour12: false }).formatToParts(new Date(t)).forEach(function (x) { o[x.type] = x.value; }); return { d: o.year + "-" + o.month + "-" + o.day, h: Number(o.hour) % 24 }; }
+  function dayRows() {
+    var h = S.hist; if (!h) return null;
+    var today = hkiParts(Date.now()).d, nowH = hkiParts(Date.now()).h, acc = {};
+    function add(t, p, sp) { var x = hkiParts(t); if (x.d !== today) return; var a = acc[x.h] || (acc[x.h] = { n: 0, p: 0, sn: 0, sp: 0 }); if (p != null) { a.n++; a.p += p; } if (sp != null) { a.sn++; a.sp += sp; } }
+    ((h.backfill && h.backfill.power) || []).forEach(function (r) { var t = Array.isArray(r) ? r[0] : r.t, p = Array.isArray(r) ? r[1] : (r.p != null ? r.p : r.w); if (t != null && p != null) add(Number(t), Number(p), null); });
+    (h.samples || []).forEach(function (s) { add(s.t, s.p != null ? Number(s.p) : null, s.sp != null ? Number(s.sp) : null); });
+    var rows = []; for (var i = 0; i <= nowH; i++) { var a = acc[i]; rows.push({ lbl: String(i).padStart(2, "0"), v: a && a.n ? a.p / a.n / 1000 : null, sp: a && a.sn ? a.sp / a.sn : null, now: i === nowH }); }
+    return rows;
+  }
+  function monthRows() { var e = S.en; if (!e || !e.month) return null; var today = hkiParts(Date.now()).d; return e.month.map(function (m) { return { lbl: String(Number(m.date.slice(8))), v: m.kwh, sp: m.spotAvg, now: m.date === today, est: m.est }; }); }
+  function drawChart() {
+    var rows = S.tab === "day" ? dayRows() : monthRows(), svg = $("chart");
+    $("lgBars").textContent = S.tab === "day" ? "Tunnin keskiteho kW (≈ kWh)" : "kWh / päivä";
+    if (!rows || !rows.length) { svg.innerHTML = '<text x="320" y="120" text-anchor="middle">' + (S.tab === "day" ? "Ladataan tuntitietoja…" : "Ladataan päivätietoja…") + "</text>"; return; }
+    var W = 640, H = 240, L = 34, R = 34, T = 12, B = 26, n = rows.length, cw = (W - L - R) / n;
+    var vmax = Math.max.apply(null, rows.map(function (r) { return r.v || 0; }).concat([0.5])) * 1.12;
+    var sps = rows.map(function (r) { return r.sp; }).filter(function (x) { return x != null; });
+    var smax = sps.length ? Math.max.apply(null, sps.concat([1])) * 1.15 : 1, smin = Math.min(0, sps.length ? Math.min.apply(null, sps) : 0);
+    var y = function (v) { return T + (H - T - B) * (1 - v / vmax); }, ys = function (v) { return T + (H - T - B) * (1 - (v - smin) / (smax - smin)); };
+    var g = '<defs><linearGradient id="gbar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3c36a" stop-opacity=".9"/><stop offset="1" stop-color="#e3c36a" stop-opacity=".25"/></linearGradient></defs>';
+    for (var k = 0; k <= 3; k++) { var gv = vmax / 1.12 * k / 3, gy = y(gv); g += '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '"/><text x="' + (L - 6) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end">' + num(gv, gv < 10 ? 1 : 0) + "</text>"; }
+    var step = n > 16 ? Math.ceil(n / 12) : 1, pts = [];
+    rows.forEach(function (r, i) {
+      var x = L + i * cw, bw = Math.max(2, cw * 0.66);
+      if (r.v != null) g += '<rect class="bar' + (r.now ? " now" : "") + '" x="' + (x + (cw - bw) / 2).toFixed(1) + '" y="' + y(r.v).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(0, H - B - y(r.v)).toFixed(1) + '" rx="3"' + (r.est ? ' opacity=".55"' : "") + '><title>' + esc(r.lbl) + ": " + num(r.v, 2) + (r.sp != null ? " · pörssi " + num(r.sp, 1) + " snt" : "") + "</title></rect>";
+      if (i % step === 0) g += '<text x="' + (x + cw / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(r.lbl) + "</text>";
+      if (r.sp != null) pts.push((x + cw / 2).toFixed(1) + "," + ys(r.sp).toFixed(1));
+    });
+    if (pts.length > 1) g += '<polyline class="spot" points="' + pts.join(" ") + '"/>';
+    if (sps.length) g += '<text x="' + (W - R + 6) + '" y="' + (ys(smax / 1.15) + 4).toFixed(1) + '" fill="#4ecdc4" style="fill:#4ecdc4">' + num(smax / 1.15, 0) + "</text>";
+    svg.innerHTML = g;
+    $("chNote").textContent = S.tab === "day" ? "Shelly EM-3p · 15 min näytteet" : (rows.some(function (r) { return r.est; }) ? "himmeä = päivän keskihinnalla arvioitu" : "tunti × tunti -hinnoittelu");
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (b) {
+    b.addEventListener("click", function () {
+      S.tab = b.getAttribute("data-tab");
+      Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+      drawChart();
+    });
+  });
+
+  function pullShelly() { return api("/shelly/status").then(function (p) { S.sh = parse(p); S.at = p && p.ts ? Number(p.ts) : Date.now(); S.live = S.sh.online; paintLive(); }).catch(function () { S.live = false; paintLive(); }); }
+  function pullClim() { return api("/status").then(function (j) { S.clim = j; paintClim(); }).catch(function () { S.clim = S.clim || {}; paintClim(); }); }
+  function pullPres() { return api("/presence").then(function (r) { S.pres = r; S.presOk = true; paintPres(); }).catch(function () {}); }
+  function pullEnergy() { return api("/energy/summary").then(function (j) { S.en = j; paintEnergy(); drawChart(); }).catch(function () { ["eDay", "eWeek", "eMonth"].forEach(function (id) { put(id, "—", true); }); }); }
+  function pullHist() { return api("/history?h=24").then(function (j) { S.hist = j; drawChart(); }).catch(function () {}); }
+  var _started = false;
+  function start() {
+    if (!sessRead()) { lock(""); return; }
+    document.body.classList.remove("locked");
+    if (_started) return; _started = true;
+    paintLive(); drawChart();
+    pullShelly(); pullClim(); pullPres(); pullEnergy(); pullHist();
+    setInterval(function () { if (!document.hidden) pullShelly(); }, 15000);
+    setInterval(function () { if (!document.hidden) pullClim(); }, 60000);
+    setInterval(function () { if (!document.hidden) pullPres(); }, 120000);
+    setInterval(function () { if (!document.hidden) { pullEnergy(); pullHist(); } }, 300000);
+    setInterval(paintLive, 5000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) pullShelly(); });
+  }
+  start();
+})();
+</script>
 </body>
 </html>

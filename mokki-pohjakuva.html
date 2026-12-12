@@ -253,6 +253,11 @@ body.locked #login{display:grid}
 @media (prefers-reduced-motion: reduce) { .vt-card, .vt-img img { transition:none; } .vt-card.pending .vt-img img, .vt-card.pending .vt-prog i { animation:none; } }
 
 
+.stage.day{background:linear-gradient(180deg,#a9c9df 0%,#cfe0ea 42%,#e4ecef 100%)}
+.stage.day .stars{opacity:0}
+.stage.day .lamp .lbl{color:#10161d;text-shadow:0 0 5px rgba(255,255,255,.9),0 0 2px rgba(255,255,255,.9)}
+.stage.day .hint{color:#3c4854}
+.chip[hidden]{display:none}
 </style>
 </head>
 <body class="wide">
@@ -282,6 +287,9 @@ body.locked #login{display:grid}
     <div class="bar" id="bar">
       <button class="chip" id="cOut"><span class="sw"></span>Ulkoalue</button>
       <button class="chip" id="cIlta"><span class="sw"></span>Iltavalot</button>
+      <button class="chip" id="cRoof"><span class="sw"></span>Katto</button>
+      <button class="chip t" id="cLow" hidden>Matala kulma</button>
+      <button class="chip t" id="cTheme">Päivä/yö: auto</button>
       <button class="chip t" id="cLoft">Parvi näkyviin</button>
       <button class="chip t" id="cTop">Ylhäältä</button>
       <button class="chip t" id="cRot">↻ Käännä</button>
@@ -353,8 +361,8 @@ var WALLS = [
   [10437,10617,3220,4990, 1, [[3300,4150,"door",0]], null, null],
   [9050,10617,4810,4990, 1, [], null, null],
   [8900,9050,4275,5770, 1, [], null, null],
-  [0,9050,5590,5770, 1, [[250,2550,"win",30],[2850,4450,"win",30],[4950,5850,"door",0],[6150,8850,"win",30]], "tupa", [0,1]],
-  [0,180,1209,5590, 1, [[3500,5300,"win",1500]], "tupa", [-1,0]],
+  [0,9050,5590,5770, 1, [[0,2550,"win",0],[2850,4450,"win",30],[4950,5850,"door",0],[6150,8850,"win",30]], "tupa", [0,1]],
+  [0,180,1209,5590, 1, [[3300,5590,"win",0]], "tupa", [-1,0]],
   [8086,9050,1209,1389, 1, [], null, null],
   [2550,2650,1389,2740, 0, [[1500,2350,"door",0]], null, null],
   [180,2650,2650,2740, 0, [], null, null],
@@ -368,14 +376,16 @@ var FURN = [
   { b: [10270,11150,1540,1880,0,450], c: "#a07a4f", t: "#d9b483" },               // lauteet ala
   { b: [10270,11637,1990,2330,0,900], c: "#a07a4f", t: "#e2bd8a" },               // lauteet ylä
   { b: [11230,11600,1560,1900,0,800], c: "#2a2c30", t: "#4a4d53", kiuas: true },               // kiuas
-  { b: [5800,6250,5080,5470,0,1150], c: "#23262b", t: "#3c4048", ember: true }    // takka (käsipiirros 17.11.)
+  { b: [5800,6250,5080,5470,0,1150], c: "#23262b", t: "#3c4048", ember: true },   // takka (käsipiirros 17.11.)
+  { b: [250,2050,3850,5350,0,480], c: "#2a2c30", t: "#4b4e55" },                  // sänky länsipäädyn kulmaikkunan vieressä (kuvat 27.6., arvio)
+  { b: [6150,7850,3500,4500,0,740], c: "#a98a63", t: "#cdb286" }                  // ruokapöytä (kuvat 9.6., arvio)
 ];
 var PLINTH = [[0,9050,1209,5770],[7906,11817,0,3220],[8900,10617,3220,4990]];
 var DECKS = [
   { b: [-550,9650,5770,7600], fi: "Terassi" },
   { b: [10617,11817,3220,5770], fi: "" }
 ];
-var STEPS = [[3800,5000,7600,7900,-160],[3800,5000,7900,8200,-280],[3800,5000,8200,8500,-380]];
+var STEPS = [[3800,5000,7600,7880,-130],[3800,5000,7880,8160,-190],[3800,5000,8160,8440,-250],[3800,5000,8440,8720,-310],[3800,5000,8720,9000,-370]];   // portaat terassilta rantaan (kuvat 30.6.–4.10.)
 var TREES = [[-2900,300,3600],[-2500,3900,3000],[-3300,7300,3800],[13900,600,3400],[14600,3600,3800],[12900,-2100,3200],
              [2600,-2600,3600],[6200,-2900,4000],[9800,-2500,3300],[15000,8200,3500],[-4000,1900,3300],[-1400,-2300,3200],[4300,-3200,2900],
              [-1900,-900,5600,1],[11800,-1700,6000,1],[16100,2300,5400,1],[-3900,5300,5800,1],[13900,8300,5200,1],[7900,-3600,5900,1],[-5200,8600,5000,1]];
@@ -587,10 +597,213 @@ var WALLPIECES = [], WINDOWS = [];
   });
 })();
 
+
+/* ================= Ulkoasu: katto, verhoilu, lasit + päivä/yö (pohja: ref_julk + valokuvat 2026) ================= */
+var EXT = false, THEME = "auto", DAYNOW = false, PL = null;
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+// Auringon korkeus (astetta) mökin kohdalla – riittää päivä/yö-päätökseen
+function sunAlt(d) {
+  var n = Math.floor((d.getTime() - Date.UTC(d.getUTCFullYear(), 0, 0)) / 864e5);
+  var g = 2 * Math.PI / 365 * (n - 1 + (d.getUTCHours() - 12) / 24);
+  var decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  var eqt = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+  var lat = 63.08 * Math.PI / 180, tst = d.getUTCHours() * 60 + d.getUTCMinutes() + eqt + 4 * 27.785;
+  var ha = (tst / 4 - 180) * Math.PI / 180;
+  return Math.asin(Math.sin(lat) * Math.sin(decl) + Math.cos(lat) * Math.cos(decl) * Math.cos(ha)) * 180 / Math.PI;
+}
+function calcDay() { if (THEME === "day") return true; if (THEME === "night") return false; return sunAlt(new Date()) > 0.5; }
+function pal() {
+  var d = DAYNOW, w = WINTER;
+  return {
+    d: d,
+    g0: d ? (w ? "#eef3f7" : "#6d8a52") : (w ? "#36424f" : "#16231f"), g1: d ? (w ? "#cbd8e2" : "#4b673b") : (w ? "#121a23" : "#0a110f"),
+    l0: d ? (w ? "#d6e3ed" : "#79a6c4") : (w ? "#0d1c2a" : "#0f2233"), l1: d ? (w ? "#bccfdd" : "#4a7a9b") : "#050c14",
+    deck: d ? ["#a8885f", "#d2b280"] : ["#4a3a2c", "#74603f"], deckLn: d ? "rgba(70,48,24,.35)" : "rgba(10,6,3,.45)",
+    plinth: d ? "#3a3b3e" : "#131518", glow: d ? 0.28 : 1,
+    clad: d ? "#2e3034" : "#202226", cladLn: d ? "rgba(255,255,255,.10)" : "rgba(255,255,255,.055)", inner: d ? "#8f6e4a" : "#6b5238",
+    roofTop: d ? (w ? "#e4ebf2" : "#4b5058") : (w ? "#8a97a5" : "#2b2f35"), fascia: d ? "#26282b" : "#18191b", soffit: d ? "#dcbf92" : "#9a7d58",
+    treeA: d ? ["#2d5a3a", "#3f7a4c"] : ["#10241c", "#1d3a2c"], pine: d ? ["#245236", "#2a5e3d", "#33704a"] : ["#13271d", "#183022", "#1d3828"],
+    floorMin: d ? 0.55 : 0, lbl: d ? "rgba(30,24,18,.55)" : "rgba(220,228,236,.28)"
+  };
+}
+// Katto: pulpettikatto, korkea reuna etelässä (lasipuoli, terassi), matala pohjoisessa. Kaltevuus ~8,8° (ref_julk LUODE).
+var RK = 0.155, RZ0 = 2500, RT = 230;
+var ROOFS = [
+  { p: [[-560,550],[7160,550],[7160,3500],[9000,3500],[9000,7480],[-560,7480]], dz: 0 },
+  { p: [[7160,-780],[12120,-780],[12120,5100],[9000,5100],[9000,3500],[7160,3500]], dz: 280 }
+];
+// reunat: [ax,ay,bx,by,nx,ny,dz,(stepTop dz)]
+var FASC = [
+  [-560,550,7160,550,0,-1,0], [-560,550,-560,7480,-1,0,0], [-560,7480,9000,7480,0,1,0], [9000,5100,9000,7480,1,0,0],
+  [9000,5100,12120,5100,0,1,280], [12120,-780,12120,5100,1,0,280], [7160,-780,12120,-780,0,-1,280], [7160,-780,7160,550,-1,0,280],
+  [7160,550,7160,3500,-1,0,0,280], [7160,3500,9000,3500,0,1,0,280], [9000,3500,9000,5100,-1,0,0,280]
+];
+var SOFFB = [[-560,9000,5770,7480,0],[-560,0,550,5770,0],[0,7160,550,1209,0],[7160,12120,-780,0,280],[11817,12120,0,3220,280],[10617,12120,3220,5100,280]];
+function roofAt(y, dz) { return RZ0 + (y - 1209) * RK + (dz || 0); }
+function planeDz(x, y) { return (x >= 7900 && y < 3300) || (x >= 8999 && y >= 3300 && y <= 5100) ? 280 : 0; }
+function topAt(x, y) { return roofAt(y, planeDz(x, y)); }
+function faceVis(nx, ny) { return nx * sa + ny * ca > 0.0001; }
+function faceLum(nx, ny) { return 0.58 + 0.22 * (-(nx * ca - ny * sa)) + 0.12 * (nx * sa + ny * ca); }
+// ulkoseinät: [WALLS-indeksi, ulkonormaali]
+var EXTW = [[0,0,-1],[1,-1,0],[2,0,-1],[3,1,0],[4,0,1],[5,1,0],[6,0,1],[7,1,0],[8,0,1],[9,-1,0]];
+function cladLines(A, B, z0, ha, hb) {
+  var zmax = Math.min(ha, hb) - 40, d = "";
+  for (var z = Math.ceil((z0 + 60) / 340) * 340; z < zmax; z += 340) {
+    var a = P(A[0], A[1], z), b = P(B[0], B[1], z);
+    d += "M" + a[0].toFixed(0) + "," + a[1].toFixed(0) + "L" + b[0].toFixed(0) + "," + b[1].toFixed(0);
+  }
+  return d ? '<path d="' + d + '" stroke="' + PL.cladLn + '" stroke-width="1" fill="none" vector-effect="non-scaling-stroke"/>' : "";
+}
+function glassQuad(A, B, z0, za, zb, room) {
+  var gl = room ? Math.min(1, roomLevel(room) * 1.3) : 0, fill, op;
+  if (PL.d) { fill = gl > 0.02 ? mix("#7fa5bf", "#ffd9a0", gl * 0.6) : "#7fa5bf"; op = 0.6; }
+  else { fill = gl > 0.02 ? mix("#1a2631", "#ffc680", gl) : "#16212c"; op = 0.42 + 0.42 * gl; }
+  var q = [[A[0],A[1],z0],[B[0],B[1],z0],[B[0],B[1],zb],[A[0],A[1],za]];
+  var s = '<polygon points="' + pts(q) + '" fill="' + fill + '" fill-opacity="' + op.toFixed(2) + '" stroke="#08090a" stroke-width="2.3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>';
+  if (PL.d) { var m1 = P(A[0] + (B[0] - A[0]) * 0.18, A[1] + (B[1] - A[1]) * 0.18, za), m2 = P(A[0] + (B[0] - A[0]) * 0.55, A[1] + (B[1] - A[1]) * 0.55, za), b1 = P(A[0] + (B[0] - A[0]) * 0.05, A[1] + (B[1] - A[1]) * 0.05, z0); s += '<polygon points="' + m1[0].toFixed(0) + "," + m1[1].toFixed(0) + " " + m2[0].toFixed(0) + "," + m2[1].toFixed(0) + " " + b1[0].toFixed(0) + "," + b1[1].toFixed(0) + '" fill="#fff" fill-opacity=".10"/>'; }
+  return s;
+}
+function wallPieceSvg(horiz, c, s, t, sg, outer, fnx, fny, room) {
+  var A = horiz ? [s, c] : [c, s], B = horiz ? [t, c] : [c, t];
+  var tA = topAt(A[0], A[1]), tB = topAt(B[0], B[1]);
+  var col = shade(outer ? PL.clad : PL.inner, faceLum(fnx, fny)), out = "";
+  function solid(z0, z1) {
+    var ha = z1 == null ? tA : Math.min(z1, tA), hb = z1 == null ? tB : Math.min(z1, tB);
+    if (ha <= z0 + 5 && hb <= z0 + 5) return "";
+    var r = '<polygon points="' + pts([[A[0],A[1],z0],[B[0],B[1],z0],[B[0],B[1],hb],[A[0],A[1],ha]]) + '" fill="' + col + '"/>';
+    return outer ? r + cladLines(A, B, z0, ha, hb) : r;
+  }
+  var kind = sg[2], sill = sg[3] || 0, mt = Math.min(tA, tB);
+  if (kind === "w") out += solid(0, null);
+  else if (kind === "win") {
+    var head = sill < 600 ? mt - 280 : sill + 700;
+    if (sill > 0) out += solid(0, sill);
+    if (head < mt - 20) out += solid(head, null);
+    out += glassQuad(A, B, sill, head, head, room);
+  } else {   // ovi: tumma lehti + pystykaista, yllä kuvuikkuna
+    var dh = 2100;
+    out += '<polygon points="' + pts([[A[0],A[1],0],[B[0],B[1],0],[B[0],B[1],dh],[A[0],A[1],dh]]) + '" fill="' + shade("#1b1c1f", faceLum(fnx, fny)) + '" stroke="#08090a" stroke-width="2" vector-effect="non-scaling-stroke"/>';
+    var u0 = 0.42, u1 = 0.52, q0 = [A[0] + (B[0] - A[0]) * u0, A[1] + (B[1] - A[1]) * u0], q1 = [A[0] + (B[0] - A[0]) * u1, A[1] + (B[1] - A[1]) * u1];
+    out += '<polygon points="' + pts([[q0[0],q0[1],250],[q1[0],q1[1],250],[q1[0],q1[1],1900],[q0[0],q0[1],1900]]) + '" fill="' + (PL.d ? "#b8d2e2" : "#3b4a58") + '" fill-opacity=".8"/>';
+    if (mt - 280 > dh + 250) out += glassQuad(A, B, dh + 60, mt - 280, mt - 280, room);
+    out += solid(Math.max(dh, mt - 280), null);
+    if (mt - 280 <= dh + 250) out += solid(dh, null);
+  }
+  return out;
+}
+function extWallSolids() {
+  var out = [];
+  EXTW.forEach(function (e) {
+    var w = WALLS[e[0]], nx = e[1], ny = e[2], x0 = w[0], x1 = w[1], y0 = w[2], y1 = w[3];
+    var ops = (w[5] || []).slice().sort(function (p, q) { return p[0] - q[0]; });
+    var horiz = (x1 - x0) >= (y1 - y0), a0 = horiz ? x0 : y0, a1 = horiz ? x1 : y1;
+    var oc = horiz ? (ny < 0 ? y0 : y1) : (nx < 0 ? x0 : x1), ic = horiz ? (ny < 0 ? y1 : y0) : (nx < 0 ? x1 : x0);
+    var segs = [], cur = a0;
+    ops.forEach(function (o) { if (o[0] > cur) segs.push([cur, o[0], "w"]); segs.push([o[0], o[1], o[2], o[3] || 0]); cur = o[1]; });
+    if (a1 > cur) segs.push([cur, a1, "w"]);
+    segs.forEach(function (sg) {
+      var n = Math.max(1, Math.ceil((sg[1] - sg[0]) / 1500));
+      for (var i = 0; i < n; i++) {
+        var s = sg[0] + (sg[1] - sg[0]) * i / n, t = sg[0] + (sg[1] - sg[0]) * (i + 1) / n, str = "";
+        [[oc, true], [ic, false]].forEach(function (f) {
+          var fnx = f[1] ? nx : -nx, fny = f[1] ? ny : -ny;
+          if (faceVis(fnx, fny)) str += wallPieceSvg(horiz, f[0], s, t, sg, f[1], fnx, fny, w[6]);
+        });
+        if (str) out.push({ d: depthOf(horiz ? [s, t, y0, y1] : [x0, x1, s, t]), s: str });
+      }
+    });
+  });
+  return out;
+}
+function roofSolids() {
+  var out = [], topVis = se > RK * ca * ce;
+  if (topVis) ROOFS.forEach(function (R, i) { EXTDEFS += '<clipPath id="clroof' + i + '"><polygon points="' + pts(R.p.map(function (p) { return [p[0], p[1], roofAt(p[1], R.dz) + RT]; })) + '"/></clipPath>'; });
+  // etureunat / paksuus
+  var fs = "";
+  FASC.forEach(function (f) {
+    if (!faceVis(f[4], f[5])) return;
+    var za = roofAt(f[1], f[6]), zb = roofAt(f[3], f[6]), lum = faceLum(f[4], f[5]);
+    if (f.length > 7) {   // porras (korkeampi pulpetti)
+      var ha = roofAt(f[1], f[7]) + RT, hb = roofAt(f[3], f[7]) + RT;
+      fs += '<polygon points="' + pts([[f[0],f[1],za + RT],[f[2],f[3],zb + RT],[f[2],f[3],hb],[f[0],f[1],ha]]) + '" fill="' + shade(PL.fascia, lum) + '"/>';
+    } else {
+      fs += '<polygon points="' + pts([[f[0],f[1],za + 90],[f[2],f[3],zb + 90],[f[2],f[3],zb + RT],[f[0],f[1],za + RT]]) + '" fill="' + shade(PL.fascia, lum) + '"/>';
+      fs += '<polygon points="' + pts([[f[0],f[1],za],[f[2],f[3],zb],[f[2],f[3],zb + 90],[f[0],f[1],za + 90]]) + '" fill="' + shade(PL.soffit, lum * 1.05) + '"/>';
+    }
+  });
+  var top = "";
+  if (topVis) {
+    ROOFS.forEach(function (R) {
+      var q = R.p.map(function (p) { return [p[0], p[1], roofAt(p[1], R.dz) + RT]; });
+      top += '<polygon points="' + pts(q) + '" fill="' + PL.roofTop + '"/>';
+      if (!WINTER) {
+        var xs = R.p.map(function (p) { return p[0]; }), x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), d = "";
+        var ys = R.p.map(function (p) { return p[1]; }), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+        for (var x = x0 + 450; x < x1; x += 600) {
+          var a = P(x, y0 + 40, roofAt(y0 + 40, R.dz) + RT), b = P(x, y1 - 40, roofAt(y1 - 40, R.dz) + RT);
+          d += "M" + a[0].toFixed(0) + "," + a[1].toFixed(0) + "L" + b[0].toFixed(0) + "," + b[1].toFixed(0);
+        }
+        top += '<path d="' + d + '" stroke="rgba(255,255,255,.07)" stroke-width="1" fill="none" vector-effect="non-scaling-stroke" clip-path="url(#clroof' + (R.dz ? 1 : 0) + ')"/>';
+      }
+    });
+  }
+  out.push({ d: P(5900, 3300, 0)[2] + 3200, s: top + fs });
+  if (!topVis) {
+    var sf = "";
+    SOFFB.forEach(function (b) {
+      var q = [[b[0], b[2]], [b[1], b[2]], [b[1], b[3]], [b[0], b[3]]].map(function (p) { return [p[0], p[1], roofAt(p[1], b[4]) - 4]; });
+      sf += '<polygon points="' + pts(q) + '" fill="' + PL.soffit + '"/>';
+      var d = "";
+      for (var x = b[0] + 250; x < b[1]; x += 250) { var a = P(x, b[2], roofAt(b[2], b[4]) - 4), c = P(x, b[3], roofAt(b[3], b[4]) - 4); d += "M" + a[0].toFixed(0) + "," + a[1].toFixed(0) + "L" + c[0].toFixed(0) + "," + c[1].toFixed(0); }
+      sf += '<path d="' + d + '" stroke="rgba(60,36,12,.22)" stroke-width="1" fill="none" vector-effect="non-scaling-stroke"/>';
+    });
+    out.push({ d: P(5900, 6600, 0)[2] - 50, s: sf });
+  }
+  return out;
+}
+var POSTS = [[-420,7380],[4300,7380],[8850,7380]];
+var EGG = [[900,6750],[2150,6850]];
+function extProps(solids) {
+  POSTS.forEach(function (p) { solids.push({ d: P(p[0], p[1], 0)[2] + 40, s: boxSvg([p[0] - 70, p[0] + 70, p[1] - 70, p[1] + 70, -50, roofAt(p[1], 0) - 10], "#1f2022", "#3a3b3e") }); });
+  EGG.forEach(function (p) {
+    var a = P(p[0], p[1], 1250), b = P(p[0], p[1], roofAt(p[1], 0) - 20), s = '<line x1="' + a[0].toFixed(0) + '" y1="' + a[1].toFixed(0) + '" x2="' + b[0].toFixed(0) + '" y2="' + b[1].toFixed(0) + '" stroke="#17181a" stroke-width="1.4" vector-effect="non-scaling-stroke"/>';
+    var c = P(p[0], p[1], 700); s += '<ellipse cx="' + c[0].toFixed(0) + '" cy="' + c[1].toFixed(0) + '" rx="230" ry="' + (320 * (0.55 + 0.45 * ce)).toFixed(0) + '" fill="' + (PL.d ? "#8e9096" : "#4a4c52") + '" stroke="#222" stroke-width="1" vector-effect="non-scaling-stroke"/>';
+    s += '<ellipse cx="' + c[0].toFixed(0) + '" cy="' + (c[1] + 30).toFixed(0) + '" rx="150" ry="' + (210 * (0.55 + 0.45 * ce)).toFixed(0) + '" fill="' + (PL.d ? "#d9d6cf" : "#8d8b86") + '"/>';
+    solids.push({ d: P(p[0], p[1], 0)[2] + 60, s: s });
+  });
+}
+// Yövalot ulkoa: kattovalot räystäässä, seinävalaisimet (ylös/alas), portaat – ohjautuvat samoista valoista (Ulkovalot, Rappuset, Ranta)
+var SCONCE = [[4750,5775,1900,"y"],[6050,5775,1900,"y"],[10632,3400,1900,"x"],[10632,4150,1900,"x"]];
+function extFx(glowGrad, ell) {
+  var s = "", lu = DISP.ulko || 0, lr = DISP.rappu || 0;
+  if (lu > 0.02) {
+    var g = glowGrad("soffit", lu), gk = PL.glow;
+    for (var x = -200; x <= 8800; x += 1100) {
+      var zp = roofAt(6950, 0) - 40, p = P(x, 6950, zp);
+      s += '<circle cx="' + p[0].toFixed(0) + '" cy="' + p[1].toFixed(0) + '" r="' + (150 + 170 * lu).toFixed(0) + '" fill="url(#' + g + ')" opacity="' + (0.9 * lu * gk).toFixed(2) + '"/>';
+      s += ell(x, 6950, -50, 900 + 300 * lu, "url(#" + g + ")", (0.28 + 0.4 * lu) * gk);
+    }
+    SCONCE.forEach(function (c) {
+      var x = c[0], y = c[1], z = c[2], ax = c[3] === "y";
+      function vtx(du, dz) { return P(ax ? x + du : x, ax ? y : y + du, z + dz); }
+      var f = vtx(0, 0), up = [vtx(0, 60), vtx(-380, 950), vtx(380, 950)], dn = [vtx(0, -60), vtx(-380, -950), vtx(380, -950)];
+      [up, dn].forEach(function (t) { s += '<polygon points="' + t.map(function (q) { return q[0].toFixed(0) + "," + q[1].toFixed(0); }).join(" ") + '" fill="url(#' + g + ')" opacity="' + (0.5 * lu * gk).toFixed(2) + '"/>'; });
+      s += '<circle cx="' + f[0].toFixed(0) + '" cy="' + f[1].toFixed(0) + '" r="' + (110 + 90 * lu).toFixed(0) + '" fill="url(#' + g + ')" opacity="' + (0.95 * gk).toFixed(2) + '"/>';
+    });
+  }
+  if (lr > 0.02) {
+    var g2 = glowGrad("stairs", lr);
+    STEPS.forEach(function (st) { [st[0] + 120, st[1] - 120].forEach(function (x) { var p = P(x, (st[2] + st[3]) / 2, st[4] + 40); s += '<circle cx="' + p[0].toFixed(0) + '" cy="' + p[1].toFixed(0) + '" r="' + (130 + 70 * lr).toFixed(0) + '" fill="url(#' + g2 + ')" opacity="' + (0.85 * lr * PL.glow).toFixed(2) + '"/>'; }); });
+  }
+  return s ? '<g style="mix-blend-mode:screen">' + s + '</g>' : "";
+}
+
+var EXTDEFS = "";
 /* ================= Piirto ================= */
 var svg = document.getElementById("scene"), overlay = document.getElementById("overlay"), stage = document.getElementById("stage");
 var SHOW_LOFT = false, SEL = null, LOFT_DISP = 0, WINTER = false;
-function isWinter() { var m = new Date().getMonth() + 1; return (m >= 11 || m <= 3) && !(CL.outC != null && CL.outC > 4); }
+function isWinter() { var qv = QS.get("talvi"); if (qv === "1") return true; if (qv === "0") return false; var m = new Date().getMonth() + 1; return (m >= 11 || m <= 3) && !(CL.outC != null && CL.outC > 4); }
 var VB = null, BASE = null;
 var ZM = { k: 1, fx: 0.5, fy: 0.5 };   // zoom 1–4, näkymän keskipiste osuutena perusnäkymästä
 var ZT = null;                          // animoitu zoom-tavoite
@@ -616,9 +829,10 @@ function render() {
   }
   var GZ = -450;
   WINTER = isWinter();
+  DAYNOW = calcDay(); PL = pal(); EXTDEFS = ""; stage.classList.toggle("day", PL.d); stage.classList.toggle("ext", EXT);
   // --- maa, järvi (talvella lumi)
-  defs += '<radialGradient id="gnd" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="' + (WINTER ? "#36424f" : "#16231f") + '"/><stop offset="1" stop-color="' + (WINTER ? "#121a23" : "#0a110f") + '"/></radialGradient>';
-  defs += '<linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + (WINTER ? "#0d1c2a" : "#0f2233") + '"/><stop offset="1" stop-color="#050c14"/></linearGradient>';
+  defs += '<radialGradient id="gnd" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="' + PL.g0 + '"/><stop offset="1" stop-color="' + PL.g1 + '"/></radialGradient>';
+  defs += '<linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + PL.l0 + '"/><stop offset="1" stop-color="' + PL.l1 + '"/></linearGradient>';
   body += '<polygon points="' + pts([[-60000,-60000],[70000,-60000],[70000,LAKE_Y],[-60000,LAKE_Y]], GZ) + '" fill="url(#gnd)"/>';
   body += '<polygon points="' + pts([[-60000,LAKE_Y],[70000,LAKE_Y],[70000,70000],[-60000,70000]], GZ - 60) + '" fill="url(#lake)"/>';
   for (var wv = 0; wv < 9; wv++) {
@@ -648,18 +862,19 @@ function render() {
   });
   // --- sokkeli, terassi, portaat (alle lattioiden)
   var low = [];
-  PLINTH.forEach(function (p) { low.push({ d: depthOf(p), s: boxSvg([p[0], p[1], p[2], p[3], GZ, 0], "#131518", "#131518") }); });
-  DECKS.forEach(function (dk) { var b = dk.b; low.push({ d: depthOf(b) - 4000, s: boxSvg([b[0], b[1], b[2], b[3], GZ, -50], "#3a2219", "#5a3424") + deckLines(b) }); });
-  STEPS.forEach(function (st) { low.push({ d: depthOf(st), s: boxSvg([st[0], st[1], st[2], st[3], GZ, st[4]], "#3a2219", "#5e3726") }); });
+  PLINTH.forEach(function (p) { low.push({ d: depthOf(p), s: boxSvg([p[0], p[1], p[2], p[3], GZ, 0], PL.plinth, PL.plinth) }); });
+  DECKS.forEach(function (dk) { var b = dk.b; low.push({ d: depthOf(b) - 4000, s: boxSvg([b[0], b[1], b[2], b[3], GZ, -50], PL.deck[0], PL.deck[1]) + deckLines(b) }); });
+  STEPS.forEach(function (st) { low.push({ d: depthOf(st), s: boxSvg([st[0], st[1], st[2], st[3], GZ, st[4]], PL.deck[0], PL.deck[1]) }); });
+  low.push({ d: depthOf([2000,2800,9250,12300]) - 3000, s: boxSvg([2000,2800,9250,12300,GZ - 70,GZ + 10], PL.deck[0], PL.deck[1]) });   // laituri (Ranta)
   low.sort(function (a, b) { return a.d - b.d; });
   body += low.map(function (o) { return o.s; }).join("");
-  body += '<g style="mix-blend-mode:screen">' + groundGlow + '</g>';
+  body += '<g style="mix-blend-mode:screen" opacity="' + PL.glow + '">' + groundGlow + '</g>';
   // --- lattiat
   var FLOORC = { wood: ["#241d18", "#a37b52"], wood2: ["#201a16", "#8a6844"], tile: ["#1c1f23", "#77716a"], tile2: ["#1e2024", "#7a7064"], sauna: ["#2a1e15", "#a5744a"] };
   ROOMS.forEach(function (R) {
     var lv = roomLevel(R.k), fc = FLOORC[R.floor];
     defs += '<clipPath id="cl' + R.k + '"><polygon points="' + pts(R.poly, 0) + '"/></clipPath>';
-    body += '<polygon points="' + pts(R.poly, 0) + '" fill="' + mix(fc[0], fc[1], Math.min(1, lv * 0.9)) + '"/>';
+    body += '<polygon points="' + pts(R.poly, 0) + '" fill="' + mix(fc[0], fc[1], Math.max(PL.floorMin, Math.min(1, lv * 0.9))) + '"/>';
     body += floorPattern(R, lv);
   });
   // --- huoneiden valoläiskät (rajattu huoneeseen)
@@ -677,20 +892,21 @@ function render() {
     roomGlow += '<g clip-path="url(#clsauna)">' + ell(11250, 1950, 0, 1750, "url(#gkiuas)", 0.8 * SAUNA_DISP) + '</g>';
   }
   // parven valo vuotaa alas, jos parvi ei näkyvissä
-  body += '<g style="mix-blend-mode:screen">' + roomGlow + '</g>';
+  body += '<g style="mix-blend-mode:screen" opacity="' + PL.glow + '">' + roomGlow + '</g>';
   // ovien kynnykset & huonenimet
-  ROOMS.forEach(function (R) {
+  if (!EXT) ROOMS.forEach(function (R) {
     var p = P(R.label[0], R.label[1], 0), lv = roomLevel(R.k);
-    body += '<text x="' + p[0].toFixed(0) + '" y="' + p[1].toFixed(0) + '" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="650" font-size="250" letter-spacing="40" fill="' + (lv > 0.05 ? "rgba(60,36,14,.55)" : "rgba(220,228,236,.28)") + '" transform="translate(0,0)">' + R.fi.toUpperCase() + '</text>';
+    body += '<text x="' + p[0].toFixed(0) + '" y="' + p[1].toFixed(0) + '" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="650" font-size="250" letter-spacing="40" fill="' + (lv > 0.05 ? "rgba(60,36,14,.55)" : PL.lbl) + '" transform="translate(0,0)">' + R.fi.toUpperCase() + '</text>';
   });
   // --- pystyosat (seinät, kalusteet, puut)
   var solids = [];
   WALLPIECES.forEach(function (w) {
+    if (EXT && w.ext && !(w.b[2] === 1209 && w.b[0] >= 8086 && w.b[1] <= 9050)) return;   // ulkoseinät piirretään verhottuina (extWallSolids)
     if (w.kind === "g") {
       var gl = w.room ? Math.min(1, roomLevel(w.room) * 1.3) : 0;
       solids.push({ d: depthOf(w.b), s: boxSvg([w.b[0], w.b[1], w.b[2], w.b[3], w.b[4], w.b[5]], gl > 0.02 ? mix("#7fb6d8", "#ffc477", gl) : "#7fb6d8", gl > 0.02 ? "rgba(255,214,160,.4)" : "rgba(170,215,240,.35)", { op: 0.16 + 0.3 * gl }) });
     } else {
-      solids.push({ d: depthOf(w.b), s: boxSvg(w.b, w.ext ? "#2b2d31" : "#3f3c39", w.ext ? "#62656b" : "#77716a") });
+      solids.push({ d: depthOf(w.b), s: boxSvg(EXT ? w.b.slice(0, 5).concat([2300]) : w.b, w.ext && !EXT ? "#2b2d31" : "#3f3c39", w.ext && !EXT ? "#62656b" : "#77716a") });
     }
   });
   FURN.forEach(function (f) {
@@ -701,8 +917,11 @@ function render() {
     solids.push({ d: depthOf(f.b) + 1, s: s });
   });
   TREES.forEach(function (t) { solids.push({ d: P(t[0], t[1], 0)[2], s: t[3] === 1 ? pineSvg(t[0], t[1], t[2], GZ) : treeSvg(t[0], t[1], t[2], GZ) }); });
+  solids.push({ d: P(2500, 7570, 0)[2] + 30, s: railSvg() });
+  if (EXT) { extWallSolids().forEach(function (o) { solids.push(o); }); extProps(solids); roofSolids().forEach(function (o) { solids.push(o); }); }
   solids.sort(function (a, b) { return a.d - b.d; });
   body += solids.map(function (o) { return o.s; }).join("");
+  if (EXT) body += extFx(glowGrad, ell);
   // --- parvi (kerros 2)
   if (LOFT_DISP > 0.01) {
     var lb = [8086, 11637, 180, 3040, 2250, 2350];
@@ -733,7 +952,7 @@ function render() {
     cones += '<polygon points="' + (top[0] - 60).toFixed(0) + "," + top[1].toFixed(0) + " " + (top[0] + 60).toFixed(0) + "," + top[1].toFixed(0) + " " + (bot[0] + r).toFixed(0) + "," + bot[1].toFixed(0) + " " + (bot[0] - r).toFixed(0) + "," + bot[1].toFixed(0) + '" fill="url(#' + id + ')" opacity="' + (0.25 + 0.5 * lv).toFixed(2) + '"/>';
     cones += '<circle cx="' + top[0].toFixed(0) + '" cy="' + top[1].toFixed(0) + '" r="' + (380 + 420 * lv).toFixed(0) + '" fill="url(#' + glowGrad(L.k, lv) + ')" opacity="' + (0.5 + 0.5 * lv).toFixed(2) + '"/>';
   });
-  body += '<g style="mix-blend-mode:screen">' + cones + '</g>';
+  body += '<g style="mix-blend-mode:screen" opacity="' + PL.glow + '">' + cones + '</g>';
   // ripustuslangat merkeille
   var stems = "";
   LIGHTS.forEach(function (L) {
@@ -744,16 +963,16 @@ function render() {
   body += stems;
 
   // --- näkymän rajaus
-  var fit = [[-700,-200],[13300,-200],[13300,9200],[-700,9200]];
+  var fit = EXT ? [[-1000,-1000],[12800,-1000],[12800,8900],[-1000,8900]] : [[-700,-200],[13300,-200],[13300,9200],[-700,9200]];
   var mnx = 1e9, mny = 1e9, mxx = -1e9, mxy = -1e9;
-  fit.forEach(function (f) { [GZ, 2500].forEach(function (z) { var p = P(f[0], f[1], z); mnx = Math.min(mnx, p[0]); mxx = Math.max(mxx, p[0]); mny = Math.min(mny, p[1]); mxy = Math.max(mxy, p[1]); }); });
+  fit.forEach(function (f) { [GZ, EXT ? 3900 : 2500].forEach(function (z) { var p = P(f[0], f[1], z); mnx = Math.min(mnx, p[0]); mxx = Math.max(mxx, p[0]); mny = Math.min(mny, p[1]); mxy = Math.max(mxy, p[1]); }); });
   var W = stage.clientWidth, H = stage.clientHeight;
   var padT = 46, padB = 34;
   var tw = mxx - mnx, th = mxy - mny;
   var s = Math.min(W / tw, (H - padT - padB) / th);
   var target = { x: mnx - (W / s - tw) / 2, y: mny - padT / s - ((H - padT - padB) / s - th) / 2, w: W / s, h: H / s };
   BASE = target;
-  svg.innerHTML = "<defs>" + defs + "</defs>" + body;
+  svg.innerHTML = "<defs>" + defs + EXTDEFS + "</defs>" + body;
   SCENE_DIRTY = false;
   applyView();
 }
@@ -767,9 +986,21 @@ function applyView() {
   svg.setAttribute("viewBox", VB.x.toFixed(1) + " " + VB.y.toFixed(1) + " " + VB.w.toFixed(1) + " " + VB.h.toFixed(1));
   placeLamps(W / VB.w); placeChips(W / VB.w);
 }
+function railSvg() {
+  var s = "", Z0 = -50, Z1 = 980;
+  function seg(xa, ya, xb, yb) {
+    s += '<polygon points="' + pts([[xa,ya,Z0],[xb,yb,Z0],[xb,yb,Z1],[xa,ya,Z1]]) + '" fill="' + (PL.d ? "rgba(200,225,240,.20)" : "rgba(170,205,225,.10)") + '"/>';
+    var a = P(xa, ya, Z1), b = P(xb, yb, Z1);
+    s += '<line x1="' + a[0].toFixed(0) + '" y1="' + a[1].toFixed(0) + '" x2="' + b[0].toFixed(0) + '" y2="' + b[1].toFixed(0) + '" stroke="' + (PL.d ? "#8a6b45" : "#6d5a43") + '" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linecap="round"/>';
+    var n = Math.max(1, Math.round(Math.hypot(xb - xa, yb - ya) / 1500));
+    for (var i = 0; i <= n; i++) { var x = xa + (xb - xa) * i / n, y = ya + (yb - ya) * i / n, p0 = P(x, y, Z0), p1 = P(x, y, Z1); s += '<line x1="' + p0[0].toFixed(0) + '" y1="' + p0[1].toFixed(0) + '" x2="' + p1[0].toFixed(0) + '" y2="' + p1[1].toFixed(0) + '" stroke="' + (PL.d ? "#7a5d3b" : "#5a4a38") + '" stroke-width="2" vector-effect="non-scaling-stroke"/>'; }
+  }
+  seg(-540, 7580, 3700, 7580); seg(5100, 7580, 9640, 7580); seg(-540, 5780, -540, 7580);
+  return s;
+}
 function deckLines(b) {
   var s = "", n = 0;
-  for (var y = b[2] + 150; y < b[3]; y += 150) { n++; s += '<line x1="' + P(b[0], y, -50)[0].toFixed(0) + '" y1="' + P(b[0], y, -50)[1].toFixed(0) + '" x2="' + P(b[1], y, -50)[0].toFixed(0) + '" y2="' + P(b[1], y, -50)[1].toFixed(0) + '" stroke="rgba(20,8,4,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/>'; }
+  for (var y = b[2] + 150; y < b[3]; y += 150) { n++; s += '<line x1="' + P(b[0], y, -50)[0].toFixed(0) + '" y1="' + P(b[0], y, -50)[1].toFixed(0) + '" x2="' + P(b[1], y, -50)[0].toFixed(0) + '" y2="' + P(b[1], y, -50)[1].toFixed(0) + '" stroke="' + PL.deckLn + '" stroke-width="1" vector-effect="non-scaling-stroke"/>'; }
   return s;
 }
 function floorPattern(R, lv) {
@@ -799,7 +1030,7 @@ function treeSvg(x, y, h, gz) {
   s += '<ellipse cx="' + b[0].toFixed(0) + '" cy="' + b[1].toFixed(0) + '" rx="' + (900 * k).toFixed(0) + '" ry="' + (900 * k * se).toFixed(0) + '" fill="rgba(0,0,0,.25)"/>';
   tiers.forEach(function (t, i) {
     var zb = gz + h * t[0], zt = gz + h * Math.min(1, t[0] + 0.36), pb = P(x, y, zb), pt = P(x, y, zt), w = t[2];
-    s += '<polygon points="' + (pb[0] - w).toFixed(0) + "," + pb[1].toFixed(0) + " " + pt[0].toFixed(0) + "," + pt[1].toFixed(0) + " " + (pb[0] + w).toFixed(0) + "," + pb[1].toFixed(0) + '" fill="' + mix("#10241c", "#1d3a2c", i / 3) + '"/>';
+    s += '<polygon points="' + (pb[0] - w).toFixed(0) + "," + pb[1].toFixed(0) + " " + pt[0].toFixed(0) + "," + pt[1].toFixed(0) + " " + (pb[0] + w).toFixed(0) + "," + pb[1].toFixed(0) + '" fill="' + mix(PL.treeA[0], PL.treeA[1], i / 3) + '"/>';
     s += '<polygon points="' + pt[0].toFixed(0) + "," + pt[1].toFixed(0) + " " + (pb[0] + w).toFixed(0) + "," + pb[1].toFixed(0) + " " + (pb[0] + w * 0.15).toFixed(0) + "," + pb[1].toFixed(0) + '" fill="rgba(0,0,0,.18)"/>';
     if (WINTER) { var my = pt[1] + (pb[1] - pt[1]) * 0.5; s += '<polygon points="' + pt[0].toFixed(0) + "," + pt[1].toFixed(0) + " " + (pt[0] - w * 0.5).toFixed(0) + "," + my.toFixed(0) + " " + (pt[0] + w * 0.12).toFixed(0) + "," + (my - (pb[1] - pt[1]) * 0.08).toFixed(0) + '" fill="rgba(215,228,242,.30)"/>'; }
   });
@@ -811,7 +1042,7 @@ function pineSvg(x, y, h, gz) {
   s += '<ellipse cx="' + b[0].toFixed(0) + '" cy="' + b[1].toFixed(0) + '" rx="' + (700 * k).toFixed(0) + '" ry="' + (700 * k * se).toFixed(0) + '" fill="rgba(0,0,0,.22)"/>';
   s += '<line x1="' + b[0].toFixed(0) + '" y1="' + b[1].toFixed(0) + '" x2="' + t[0].toFixed(0) + '" y2="' + t[1].toFixed(0) + '" stroke="#5a3626" stroke-width="2.6" vector-effect="non-scaling-stroke"/>';
   var c1 = P(x - 250 * k, y, gz + h * 0.8), c2 = P(x + 300 * k, y, gz + h * 0.9), c3 = P(x, y, gz + h * 0.98);
-  [[c1, 820 * k, "#13271d"], [c2, 700 * k, "#183022"], [c3, 560 * k, "#1d3828"]].forEach(function (c) {
+  [[c1, 820 * k, PL.pine[0]], [c2, 700 * k, PL.pine[1]], [c3, 560 * k, PL.pine[2]]].forEach(function (c) {
     s += '<ellipse cx="' + c[0][0].toFixed(0) + '" cy="' + c[0][1].toFixed(0) + '" rx="' + c[1].toFixed(0) + '" ry="' + (c[1] * 0.55).toFixed(0) + '" fill="' + c[2] + '"/>';
     if (WINTER) s += '<ellipse cx="' + (c[0][0] - c[1] * 0.15).toFixed(0) + '" cy="' + (c[0][1] - c[1] * 0.22).toFixed(0) + '" rx="' + (c[1] * 0.62).toFixed(0) + '" ry="' + (c[1] * 0.22).toFixed(0) + '" fill="rgba(215,228,242,.26)"/>';
   });
@@ -1089,6 +1320,9 @@ function paintAll() {
   document.getElementById("cIlta").classList.toggle("on", ILTA_ON);
   document.getElementById("cLoft").classList.toggle("on", SHOW_LOFT);
   document.getElementById("cTop").classList.toggle("on", V.tEl > 70);
+  document.getElementById("cRoof").classList.toggle("on", EXT);
+  document.getElementById("cLow").hidden = !EXT; document.getElementById("cLow").classList.toggle("on", V.tEl < 12);
+  document.getElementById("cTheme").textContent = THEME === "auto" ? "Päivä/yö: auto (" + (DAYNOW ? "päivä" : "yö") + ")" : (THEME === "day" ? "☀ Päivä" : "☾ Yö");
   VIEW_DIRTY = true; kick();
 }
 
@@ -1208,7 +1442,7 @@ function zoomButton(dir) {
   if (dir < 0 && k2 < 1.08) k2 = 1;
   hap(6); animateZoomTo(k2, f.x, f.y);
 }
-function resetView() { animateZoomTo(1, 0.5, 0.5); V.tAz = defaultAz(); V.tEl = 52; AZMODE = "spring"; hap(6); paintAll(); }
+function resetView() { animateZoomTo(1, 0.5, 0.5); V.tAz = EXT ? extAz() : defaultAz(); V.tEl = EXT ? 22 : 52; AZMODE = "spring"; hap(6); paintAll(); }
 function updateZoomUI() {
   stage.classList.toggle("zoomed", zoomed());
   var i = document.getElementById("zIn"), o = document.getElementById("zOut");
@@ -1374,7 +1608,12 @@ document.getElementById("zIn").addEventListener("click", function () { zoomButto
 document.getElementById("zOut").addEventListener("click", function () { zoomButton(-1); });
 document.getElementById("zReset").addEventListener("click", resetView);
 document.getElementById("cRot").addEventListener("click", function () { V.tAz += 90; AZMODE = "spring"; hap(6); kick(); });
-document.getElementById("cTop").addEventListener("click", function () { V.tEl = V.tEl > 70 ? 52 : 82; hap(6); paintAll(); });
+document.getElementById("cTop").addEventListener("click", function () { V.tEl = V.tEl > 70 ? (EXT ? 22 : 52) : 82; hap(6); paintAll(); });
+function extAz() { return stage.clientWidth < 560 ? 46 : -26; }
+function setExt(on, save) { EXT = !!on; if (save) lsSet("mokkiPohjaKatto", on ? "1" : "0"); V.tEl = on ? 22 : 52; V.tAz = on ? extAz() : defaultAz(); AZMODE = "spring"; SCENE_DIRTY = true; hap(6); paintAll(); }
+document.getElementById("cRoof").addEventListener("click", function () { setExt(!EXT, true); });
+document.getElementById("cLow").addEventListener("click", function () { V.tEl = V.tEl < 12 ? 22 : 7; hap(6); paintAll(); });
+document.getElementById("cTheme").addEventListener("click", function () { THEME = THEME === "auto" ? "day" : THEME === "day" ? "night" : "auto"; lsSet("mokkiPohjaTeema", THEME); SCENE_DIRTY = true; hap(6); paintAll(); });
 document.getElementById("cLoft").addEventListener("click", function () { SHOW_LOFT = !SHOW_LOFT; hap(6); paintAll(); });
 document.getElementById("cOut").addEventListener("click", toggleOutdoor);
 document.getElementById("cIlta").addEventListener("click", toggleIlta);
@@ -1564,6 +1803,15 @@ function tick() { var d = new Date(); document.getElementById("clock").textConte
 
 /* ================= Käynnistys ================= */
 V.az = V.tAz = defaultAz();
+(function () {
+  var t = QS.get("paiva"); THEME = t === "1" ? "day" : t === "0" ? "night" : (lsGet("mokkiPohjaTeema") || "auto");
+  if (THEME !== "day" && THEME !== "night") THEME = "auto";
+  var k = QS.get("katto"), lv = lsGet("mokkiPohjaKatto");
+  EXT = k != null ? k === "1" : (lv != null ? lv === "1" : window.self === window.top);   // oletus: ulkoa kokosivulla, leikkauskuva upotuksessa
+  if (EXT) { V.az = V.tAz = extAz(); V.el = V.tEl = 22; }
+  var lo = QS.get("matala"); if (EXT && lo === "1") { V.el = V.tEl = 7; }
+  setInterval(function () { if (THEME === "auto" && calcDay() !== DAYNOW) { SCENE_DIRTY = true; paintAll(); } }, 60000);
+})();
 buildLamps(); buildList(); stars(); tick(); setInterval(tick, 30000);
 if (QS.get("demo") === "1") startDemo();
 else if (sessRead()) startLive();

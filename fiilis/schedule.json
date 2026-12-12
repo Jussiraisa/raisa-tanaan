@@ -1,6 +1,6 @@
 {
   "timezone": "Europe/Helsinki",
-  "updated": "2026-12-11T05:55:00+02:00",
+  "updated": "2026-12-12T05:58:00+02:00",
   "schoolStarts": [
     {
       "who": "Ellen",
@@ -3337,6 +3337,14 @@
       "end": "15:00"
     },
     {
+      "date": "2026-12-15",
+      "time": "11:30",
+      "who": "Milla",
+      "title": "ENA01.6 välikoe (epäsäännölliset verbit)",
+      "kind": "muu",
+      "source": "gcal:perhe"
+    },
+    {
       "date": "2026-12-16",
       "time": "18:00",
       "end": "20:30",
@@ -3365,6 +3373,15 @@
       "note": "sanakoe · TB s. 38, WB s. 62 · aikaa ei merkitty"
     },
     {
+      "date": "2026-12-16",
+      "time": "18:00",
+      "who": "Riikka",
+      "title": "Huoltajat: digiriskit-keskustelu (Teams, Samuel & Ellen)",
+      "kind": "muu",
+      "source": "gcal:perhe",
+      "place": "Teams"
+    },
+    {
       "date": "2026-12-17",
       "time": "11:15",
       "end": "12:00",
@@ -3382,6 +3399,13 @@
       "date": "2026-12-17",
       "time": "14:00",
       "end": "15:00"
+    },
+    {
+      "date": "2026-12-17",
+      "who": "Milla",
+      "title": "Pikkujoulut",
+      "kind": "juhla",
+      "source": "gcal:perhe"
     },
     {
       "date": "2026-12-18",
@@ -3402,6 +3426,15 @@
       "place": "Bella Center",
       "kind": "treeni",
       "source": "gcal:voimistelu"
+    },
+    {
+      "date": "2026-12-18",
+      "time": "16:00",
+      "who": "Riikka",
+      "title": "Pikkujoulut",
+      "kind": "muu",
+      "source": "gcal:jussi",
+      "note": "Riikka pikkujoulut alkaen 16.00 — älä ehdota Riikkaa illan kuskiksi"
     },
     {
       "who": "Milla",

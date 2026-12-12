@@ -699,7 +699,7 @@
       <span class="p-sub">Valot pois, lämmöt säästölle</span>
     </button>
   </section>
-  <div class="pres-hint" id="presHint">Poissa = valot pois, lattia ja patterit pienemmälle*, lämpöpumppu 16 °C (pienin mahdollinen), ilmanvaihto pienelle. Autolataus ja saattolämmitys pysyvät ennallaan. *oletus: rele päällä = lämmön pudotus.</div>
+  <div class="pres-hint" id="presHint">Poissa = valot pois, lattia ja patterit pienemmälle*, sisällä saa laskea 12 °C:een (lämpöpumppu päälle alle 11,5 °C, laitteen asetus 16 °C eli minimi), ilmanvaihto pienelle. Autolataus ja saattolämmitys pysyvät ennallaan. *oletus: rele päällä = lämmön pudotus.</div>
 
   <button class="motion-line" type="button" id="motionLine" aria-expanded="false" aria-controls="motionList">
     <span class="m-ic" aria-hidden="true">🚶</span><span id="motionTxt">Liike (tie): —</span><span class="m-more">Näytä ▾</span>
@@ -733,7 +733,7 @@
     <article class="metric" data-chart="indoor" role="button" tabindex="0">
       <div class="lbl">Sisällä</div>
       <div class="val" id="indoorVal">—°</div>
-      <div class="sub" id="indoorSub">Katon anturi</div>
+      <div class="sub" id="indoorSub">Sängyn takana</div>
     </article>
     <article class="metric" data-chart="outdoor" role="button" tabindex="0">
       <div class="lbl">Ulkona</div>
@@ -776,7 +776,7 @@
       </div>
       <div class="clim">
         <div class="clim-box" data-chart="ilp" role="button" tabindex="0">
-          <div class="cl-lbl">Sisällä</div>
+          <div class="cl-lbl">Sisällä (Shelly)</div>
           <div class="cl-val" id="ilpIndoor">—°</div>
         </div>
         <div class="clim-box ilp-dimmable">
@@ -892,6 +892,7 @@
     <div class="auto-line" id="autoLine"><span class="dot" aria-hidden="true"></span><span>Automaatio: koeajo – ei ohjaa laitteita</span></div>
     <div class="hint" id="autoWhen">—</div>
     <div class="hint" id="autoSensor" style="margin-top:4px">—</div>
+    <div class="hint" id="autoTrace" style="margin-top:4px" hidden></div>
     <div class="hint" id="autoHomeNight" style="margin-top:4px" hidden></div>
     <div class="lbl" style="margin-top:14px">Mitä automaatio tekisi nyt</div>
     <ul class="plan-list" id="planNow"><li>Ladataan…</li></ul>
@@ -922,16 +923,16 @@
     <div class="safe-box">
       <b>Näin mökki pysyy turvassa vikatilanteissa:</b>
       <ul>
-        <li>🌡️ Jos sisällä (alin uskottava lukema: ILP-anturi tai katon Shelly) on alle <b data-s="frostC">8</b> °C, lämmitetään aina – hinnasta riippumatta.</li>
+        <li>🌡️ Jos sisällä (alin uskottava lukema ohjauksen käyttämistä antureista) on alle <b data-s="frostC">8</b> °C, lämmitetään aina – hinnasta riippumatta.</li>
         <li>🛟 Jos jokin tieto puuttuu tai on vanha (Shelly, lämpöpumppu, ilmanvaihto, hinta) tai lämpömittari näyttää mahdotonta, automaatio menee <b>turvatilaan</b>: ei säästöä, patterit ja lattia normaalisti, lämpöpumppuun ei kosketa. Sivulla näkyy keltainen ilmoitus.</li>
         <li>💶 Ilman hintatietoa ei säästetä hinnan perusteella.</li>
         <li>⏱️ Säästö (pudotus) palautuu itsestään normaaliksi: automaatiolla 20 min kuluttua ellei sitä uusita, Poissa-napilla <b data-s="setbackFailsafeH">24</b> h kuluttua. Jos palvelin kaatuu, lämmitys palaa normaaliksi.</li>
         <li>✔️ Jokainen ohjaus tarkistetaan lukemalla laitteen tila, yritetään kerran uudelleen. Jos säästön päälle meno ei varmistu, se käännetään pois.</li>
         <li>🧊 Jäähdytys (myös auto ja kuivaus) on estetty lämmityskaudella ja aina kun ulkona on alle <b data-s="coolMinOutdoorC">20</b> °C (tai ulkolämpöä ei tiedetä). Jos lämpöpumppu löytyy jäähdytykseltä, siitä tulee hälytys ja se vaihdetaan lämmitykselle samaan lämpötilaan (koeajossa vain kirjataan).</li>
-        <li>❄️ Lämpöpumppua ei sammuteta lämmityskaudella (<b data-s="heatSeasonStart">9</b>.–<b data-s="heatSeasonEnd">4</b>. kuukausi) eikä kun ulkona on alle <b data-s="heatOutdoorC">10</b> °C. Muulloin Poissa voi sammuttaa sen. Hälytys (alin sisälukema): kotona jos pois ja sisällä alle <b data-s="ilpAlertIndoorC">18</b> °C tai ulkona alle <b data-s="ilpOffAlarmC">0</b> °C; poissa vain jos sisällä ≤ poissa-perustaso (<b data-s="awayBaseC">15</b> °C) tai pumppu on ollut pois ≥ <b data-s="ilpOffAwayHours">6</b> h ja ulkona alle <b data-s="ilpOffAwaySevereC">−15</b> °C — pelkkä 0 °C ulkona ei hälytä poissa-tilassa.</li>
-        <li>🌙 Yöllä (klo <b data-s="nightStartH">22</b>–<b data-s="nightEndH">7</b>) ohjaus käyttää lämpöpumpun omaa sisäanturia, koska Shelly katonrajassa näyttää liikaa. Lämpöpumpun anturi mittaa sisäyksikön imuilmaa kokonaisasteina ja voi näyttää vähän liikaa kun pumppu käy. Jos sen lukema puuttuu, on vanha tai epäuskottava, käytetään Shellyä. Automaatio käynnistää pumpun hiljaisella puhaltimella; käsin vaihdettu puhallin jää voimaan.</li>
+        <li>❄️ Lämpöpumppua ei sammuteta lämmityskaudella (<b data-s="heatSeasonStart">9</b>.–<b data-s="heatSeasonEnd">4</b>. kuukausi) eikä kun ulkona on alle <b data-s="heatOutdoorC">10</b> °C. Muulloin Poissa voi sammuttaa sen. Hälytys (alin sisälukema): kotona jos pois ja sisällä alle <b data-s="ilpAlertIndoorC">18</b> °C tai ulkona alle <b data-s="ilpOffAlarmC">0</b> °C; poissa vain jos sisällä alle poissa-perustaso − hystereesi (<b data-s="awayBaseC">12</b> − <b data-s="ilpHystC">0,5</b> °C) tai pumppu on ollut pois ≥ <b data-s="ilpOffAwayHours">6</b> h ja ulkona alle <b data-s="ilpOffAwaySevereC">−15</b> °C — 12 °C poissa-tilassa ei hälytä, eikä pelkkä 0 °C ulkona.</li>
+        <li>🌙 Mökin lämpötila otetaan sängyn takana olevasta Shelly-anturista (Mökin lämpötila) myös yöllä. Jos se on poissa, varalla on katon anturi, ja yöllä (klo <b data-s="nightStartH">22</b>–<b data-s="nightEndH">7</b>) voidaan käyttää lämpöpumpun omaa anturia, koska katon anturi näyttää liikaa. Lämpöpumpun anturi mittaa sisäyksikön imuilmaa kokonaisasteina. Automaatio käynnistää pumpun hiljaisella puhaltimella; käsin vaihdettu puhallin jää voimaan.</li>
         <li id="ruleHomeOn">🏠 Kotona-tilassa lämpöpumppu on päällä kotona-asetuksella hiljaisella puhaltimella <span id="ruleHomeOnWhen">koko vuorokauden</span>: yöllä (klo <b data-s="nightStartH">22</b>–<b data-s="nightEndH">7</b>) kun ulkona on alle <b data-s="ilpHomeNightOnBelowOutdoorC">20</b> °C ja päivällä kun ulkona on alle <b data-s="ilpHomeDayOnBelowOutdoorC">20</b> °C (−30 = ei käytössä) – katon anturin "tarpeeksi lämmin" -sammutus ja sähkön hinta eivät sammuta sitä. Jos ulkolämpöä ei saada, oletetaan kylmä. Pakkassuoja, turvatila, käsiohitus ja takka toimivat kuten ennen; Poissa-tila ennallaan. Kotona/Poissa-vaihto (napit tai CO₂-kotiintulo) nollaa lämpöpumpun käsisäädön pidon.</li>
-        <li>🌡️ Sisälämpömittari on katon rajassa, jossa on lämpimämpää kuin oleskelutasolla. Siksi kylmärajat ovat varovaisia: oikeasti oleskelutasolla on vähän kylmempää kuin näkyy.</li>
+        <li>🌡️ Sivulla näkyvä sisälämpötila tulee vain sängyn takana olevasta Shelly-anturista (Mökin lämpötila), ei muista lähteistä. Ohjaus voi käyttää varalla muita antureita; katon anturia käytetään myös takan tunnistukseen.</li>
         <li>🔥 Takan tunnistus: normaalisti katon nousu ≥ <b data-s="fireRiseC">4</b> °C ja poistoilma ≥ <b data-s="fireExtractRiseC">2</b> °C puolessa tunnissa. Nopea polku: katon nousu ≥ <b data-s="fireFastRiseC">6</b> °C ilman poistoilmaa, vain jos pumppu ei selitä nousua ja ILP-anturi nousee (≥ <b data-s="fireFastIlpRiseC">2</b> °C) tai pumppu on pois. Ei lasketa, jos lämpöpumppu, sauna, iso sähköteho tai aurinko selittää nousun.</li>
         <li>🔥 Takka päällä: ilmanvaihto EI mene tehostukselle eikä poissa-tilaan (alipaine voi vetää savua sisään). Takkatoiminto (ylipaine) auttaa vetoa. Poissa-nappi kysyy varmistuksen. Lämpöpumppua ei sammuteta, mutta sen lämpöä voidaan laskea.</li>
         <li>⏰ Jos automaatio ei ole käynyt tuntiin, sivulla näkyy varoitus.</li>
@@ -979,6 +980,8 @@
   var SENSOR = {
     em: "a4f00fcc6468",
     tempHost: "441793a9c664",
+    indoorId: "XB211299191635372",
+    indoorChPrimary: 0,
     indoorCh: 101,
     outdoorCh: 100,
     ev: "841fe8817aac",
@@ -1236,7 +1239,7 @@
   var PRESENCE = { mode: null, at: null };
   var _presBusy = false;
   var PRES_TXT = {
-    away: "🚪 Lähdetäänkö mökiltä (Poissa)?\n\n• Kaikki valot sammuvat (ulkovalo palaa vielä 3 min)\n• Lämmitys menee säästölle: lattia ja patterit pienemmälle, lämpöpumppu 16 °C (kesällä lämpimällä säällä lämpöpumppu sammutetaan)\n• Ilmanvaihto pienelle\n\nAutolatausta ja saattolämmitystä ei muuteta.\nPaina OK, niin tämä tehdään.",
+    away: "🚪 Lähdetäänkö mökiltä (Poissa)?\n\n• Kaikki valot sammuvat (ulkovalo palaa vielä 3 min)\n• Lämmitys menee säästölle: lattia ja patterit pienemmälle, sisällä saa laskea 12 °C:een (lämpöpumppu päälle alle 11,5 °C, laitteen asetus 16 °C; kesällä lämpimällä säällä lämpöpumppu sammutetaan)\n• Ilmanvaihto pienelle\n\nAutolatausta ja saattolämmitystä ei muuteta.\nPaina OK, niin tämä tehdään.",
     home: "🏠 Tullaanko mökille (Kotona)?\n\n• Lämmitys normaaliksi: lattia ja patterit täysille, lämpöpumppu 21 °C\n• Ilmanvaihto normaaliksi\n• Valot pysyvät ennallaan\n\nPaina OK, niin tämä tehdään."
   };
   function fmtHm(iso) {
@@ -1452,9 +1455,15 @@
       }
     }
     var tempHost = map[SENSOR.tempHost] || {};
-    var indoor = component(tempHost, "temperature", SENSOR.indoorCh);
+    // Sisälämpötila: VAIN Shelly BLU -anturi (sängyn takana, "Mökin lämpötila"). Ei varalähdettä, ei katon anturia, ei ILP:tä.
+    var indoorDev = map[SENSOR.indoorId] || {};
+    var indoorPrimary = component(indoorDev, "temperature", SENSOR.indoorChPrimary);
     var outdoor = component(tempHost, "temperature", SENSOR.outdoorCh);
-    var indoorC = indoor && indoor.tC != null ? Math.round(Number(indoor.tC) * 10) / 10 : null;
+    var primaryC = indoorPrimary && indoorPrimary.tC != null ? Math.round(Number(indoorPrimary.tC) * 10) / 10 : null;
+    var indoorC = primaryC;
+    // Shellyn oma mittausaika (_updated, UTC "YYYY-MM-DD HH:MM:SS")
+    var indoorAt = null;
+    if (indoorDev._updated) { var _t = Date.parse(String(indoorDev._updated).replace(" ", "T") + "Z"); if (isFinite(_t)) indoorAt = _t; }
     var outdoorC = outdoor && outdoor.tC != null ? Math.round(Number(outdoor.tC) * 10) / 10 : null;
     var evSw = component(map[SENSOR.ev] || {}, "switch", SENSOR.evCh);
     // EV-rele on vain pääsulakkeiden kuormanvartija → "lataa" vain kun rele sallii JA A-vaiheella on iso kuorma
@@ -1476,6 +1485,7 @@
       powerW: powerW,
       totalActWh: totalActWh,
       indoorC: indoorC,
+      indoorAt: indoorAt,
       outdoorC: outdoorC,
       lightsOn: lightsOn,
       lightBright: lightBright,
@@ -1491,11 +1501,17 @@
     };
   }
 
-  // 31.10.2026: Shelly is a ceiling sensor → label it, show the heat pump's own reading next to it
-  var _ilpIndoorC = null;
+  // Sisälämpötila näytetään vain Shelly BLU -anturilta (sängyn takana, "Mökin lämpötila") + anturin oma mittausaika.
+  function indoorAgeTxt(at) {
+    if (at == null) return "ei mittausaikaa";
+    var m = Math.max(0, Math.round((Date.now() - at) / 60000));
+    var hm = new Intl.DateTimeFormat("fi-FI", { timeZone: "Europe/Helsinki", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(at));
+    return "mitattu klo " + hm + (m < 1 ? " (juuri nyt)" : m < 90 ? " (" + m + " min sitten)" : " (" + Math.round(m / 60) + " h sitten)");
+  }
   function updIndoorSub() {
     var el = document.getElementById("indoorSub"); if (!el) return;
-    el.textContent = "Katon anturi" + (_ilpIndoorC != null ? " · ILP-anturi " + num(_ilpIndoorC, 0) + " °C" : "");
+    var d = DATA || {};
+    el.textContent = d.indoorC == null ? "Shelly · sängyn takana · ei lukemaa" : "Shelly · sängyn takana · " + indoorAgeTxt(d.indoorAt);
   }
 
   function paint() {
@@ -1529,6 +1545,7 @@
     document.getElementById("indoorVal").textContent = d.indoorC != null ? num(d.indoorC, 1) + "°" : "—°";
     document.getElementById("outdoorVal").textContent = d.outdoorC != null ? num(d.outdoorC, 1) + "°" : "—°";
     updIndoorSub();
+    var ilpInEl = document.getElementById("ilpIndoor"); if (ilpInEl) ilpInEl.textContent = d.indoorC != null ? num(d.indoorC, 1) + "°" : "—°";
     document.getElementById("outdoorSub").textContent = "lämpötila ulkona";
 
     var fs = document.getElementById("flagSauna");
@@ -1662,7 +1679,7 @@
       CLIM = j; CLIM._at = Date.now(); _climErr = "";
       var lv = {}, v = j.vallox, il = j.ilp;
       if (v && !v.error) { lv.vs = v.supplyC; lv.ve = v.extractC; lv.vo = v.outdoorC; lv.vx = v.exhaustC; lv.rh = v.rh; lv.co2 = v.co2; }
-      if (il && !il.error) { lv.ii = il.indoorC; lv.is = il.setC; lv.io = il.on == null ? null : (il.on ? 1 : 0); }
+      if (il && !il.error) { lv.is = il.setC; lv.io = il.on == null ? null : (il.on ? 1 : 0); }
       liveAppend(lv);
     }).catch(function (e) {
       if (e && e.status === 401) return;
@@ -1735,15 +1752,13 @@
       var setTxt = degC(ilp.setC, ilp.step === 0.5 ? 1 : 0);
       if (ilp.on) {
         bBig.textContent = "Lämpöpumppu päällä";
-        bSub.textContent = verb + " · " + setTxt + (ilp.indoorC != null ? " · sisällä " + degC(ilp.indoorC) : "");
+        bSub.textContent = verb + " · " + setTxt;
       } else {
         bBig.textContent = "Lämpöpumppu pois";
         bSub.textContent = "Sammutettu · viimeisin asetus " + (ILP_MODE_FI[ilp.mode] || ilp.mode || "—").toLowerCase() + " " + setTxt;
       }
       chip.textContent = ilp.on ? "Päällä" : "Pois";
       chip.className = "chip" + (ilp.on ? (cool ? " on" : " hot") : "");
-      document.getElementById("ilpIndoor").textContent = degC(ilp.indoorC);
-      _ilpIndoorC = ilp.indoorC; updIndoorSub();
       var shown = _ilpPendingSet != null ? _ilpPendingSet : ilp.setC;
       setEl.textContent = degC(shown, ilp.step === 0.5 ? 1 : 0);
       setEl.className = "cl-val" + (_ilpPendingSet != null ? " pending" : "");
@@ -1766,7 +1781,6 @@
       card.className = "card";
       bBig.textContent = ilpErr ? "ILP — ei yhteyttä" : "ILP —";
       bSub.textContent = ilpErr ? "Tilaa ei saatu" : "Haetaan tilaa…";
-      document.getElementById("ilpIndoor").textContent = "—°";
       setEl.textContent = "—°"; setEl.className = "cl-val";
       pw.textContent = "—"; pw.className = "btn";
       document.getElementById("ilpHint").textContent = ilpErr ? ("ILP ei vastaa: " + ilpErr) : "Haetaan tilaa…";
@@ -1896,9 +1910,9 @@
     ebars7:  { title: "Sähkönkulutus · 7 vrk", bars: "week" },
     ebarsM:  { title: "Sähkönkulutus · kuukausi", bars: "month" },
     spot:    { title: "Pörssisähkö (sis. ALV)", unit: "snt", dec: 1, spot: true, series: [{ k: "sp", label: "snt/kWh", color: "#e3c36a", step: true, area: true }] },
-    indoor:  { title: "Sisälämpötila", unit: "°", dec: 1, series: [{ k: "ti", label: "Sisä · Shelly", color: "#e3c36a" }, { k: "ii", label: "ILP-anturi", color: "#7eb8e0", thin: true }, { k: "ve", label: "Vallox poisto", color: "#a8b0bc", thin: true }] },
+    indoor:  { title: "Sisälämpötila", unit: "°", dec: 1, series: [{ k: "ti", label: "Sisä · Shelly (Mökin lämpötila)", color: "#e3c36a" }] },
     outdoor: { title: "Ulkolämpötila", unit: "°", dec: 1, series: [{ k: "to", label: "Ulko · Shelly", color: "#7eb8e0" }, { k: "vo", label: "Vallox ulko", color: "#a8b0bc", thin: true }] },
-    ilp:     { title: "ILP · sisä ja asetus", unit: "°", dec: 1, onBand: "io", series: [{ k: "ii", label: "Sisä (ILP)", color: "#e3c36a" }, { k: "is", label: "Asetus", color: "#4ecdc4", step: true, thin: true }] },
+    ilp:     { title: "ILP · asetus ja sisä (Shelly)", unit: "°", dec: 1, onBand: "io", series: [{ k: "ti", label: "Sisä · Shelly", color: "#e3c36a" }, { k: "is", label: "Asetus", color: "#4ecdc4", step: true, thin: true }] },
     co2:     { title: "Hiilidioksidi CO₂", unit: "ppm", dec: 0, refs: [{ v: 800, label: "800", color: "rgba(227,195,106,.55)" }, { v: 1000, label: "1000", color: "rgba(255,122,122,.6)" }], minSpan: 300, series: [{ k: "co2", label: "CO₂ · Vallox", color: "#7ddea0", area: true }] },
     rh:      { title: "Suhteellinen kosteus", unit: "%", dec: 0, minSpan: 10, series: [{ k: "rh", label: "RH · Vallox", color: "#7eb8e0", area: true }] },
     vallox:  { title: "Vallox · lämpötilat", unit: "°", dec: 1, series: [{ k: "vs", label: "Tulo", color: "#4ecdc4" }, { k: "ve", label: "Poisto", color: "#e3c36a" }, { k: "vo", label: "Ulko", color: "#7eb8e0" }, { k: "vx", label: "Jäte", color: "#a8b0bc" }] }
@@ -2540,12 +2554,18 @@
     var inp = p.inputs || {};
     var sensEl = document.getElementById("autoSensor");
     if (sensEl) {
-      var isIlp = /^ILP/.test(inp.indoorSrc || "");
-      sensEl.textContent = "🌡️ Ohjaus käyttää: " + (isIlp ? "lämpöpumpun omaa anturia" + (inp.night ? " (yö)" : "") : "Shellyä (katonraja)") +
-        (inp.indoorC != null ? " " + fmtNum(inp.indoorC, 0.1) + " °C" : "") +
-        " · Shelly " + (inp.indoorShellyC != null ? fmtNum(inp.indoorShellyC, 0.1) + " °C" : "—") +
-        " · ILP " + (inp.indoorIlpC != null ? fmtNum(inp.indoorIlpC, 1) + " °C" : "—") +
-        (inp.indoorWhy ? " — " + inp.indoorWhy : "");
+      sensEl.textContent = "🌡️ Mökin lämpötila (Shelly, sängyn takana): " + (inp.indoorPrimaryC != null ? fmtNum(inp.indoorPrimaryC, 0.1) + " °C" : "—");
+    }
+    var trEl = document.getElementById("autoTrace"), tr = p.devices && p.devices.trace, tri = p.inputs || {};
+    if (trEl) {
+      if (tr && (tr.tC != null || tri.traceT != null || tr.reason)) {
+        trEl.hidden = false;
+        var ttxt = (tr.tC != null ? tr.tC : tri.traceT);
+        trEl.textContent = "❄️ Saatto: T " + (ttxt != null ? fmtNum(ttxt, 0.1) + " °C" : "—")
+          + (tr.src || tri.traceSrc ? " (" + (tr.src || tri.traceSrc) + ")" : "")
+          + (tr.bandLabel || tri.traceBandLabel ? " · " + (tr.bandLabel || tri.traceBandLabel) : "")
+          + (tr.onMin != null ? " · " + (tr.onMin >= 60 ? "aina päällä" : (tr.onMin <= 0 ? "pois" : tr.onMin + " min/h")) : "");
+      } else trEl.hidden = true;
     }
     var hnEl = document.getElementById("autoHomeNight"), hn = p.devices && p.devices.ilp && p.devices.ilp.homeNight;
     if (hnEl) {
@@ -2571,6 +2591,11 @@
   }
   var _setTimer = null, _setPending = {};
   function setRowHtml(k, sc, v) {
+    if (sc.type === "string") {
+      var defS = AUTO.settings.defaults[k];
+      return '<div class="set-row" data-k="' + k + '"><div class="set-name">' + esc(sc.fi) + '<small>oletus ' + esc(String(defS || "")) + '</small></div>' +
+        '<div class="sv">' + esc(String(v == null ? "" : v)) + '</div></div>';
+    }
     var isBool = sc.min === 0 && sc.max === 1 && sc.step === 1 && !sc.unit;
     var val = isBool ? (v ? "Kyllä" : "Ei") : fmtNum(v, sc.step) + (sc.unit ? "<small>" + esc(sc.unit) + "</small>" : "");
     var def = AUTO.settings.defaults[k];
@@ -2582,7 +2607,7 @@
     var keys = Object.keys(S.schema);
     document.getElementById("setMain").innerHTML = MAIN_SET.filter(function (k) { return S.schema[k]; }).map(function (k) { return setRowHtml(k, S.schema[k], S.values[k]); }).join("");
     document.getElementById("setMore").innerHTML = keys.filter(function (k) { return MAIN_SET.indexOf(k) < 0; }).map(function (k) { return setRowHtml(k, S.schema[k], S.values[k]); }).join("");
-    Array.prototype.forEach.call(document.querySelectorAll("[data-s]"), function (el) { var k = el.getAttribute("data-s"); if (S.values[k] != null) el.textContent = fmtNum(S.values[k], S.schema[k].step); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-s]"), function (el) { var k = el.getAttribute("data-s"); if (S.values[k] != null && S.schema[k] && S.schema[k].type !== "string") el.textContent = fmtNum(S.values[k], S.schema[k].step); });
     var rw = document.getElementById("ruleHomeOnWhen");
     if (rw) { var nOn = Number(S.values.ilpHomeNightOnBelowOutdoorC != null ? S.values.ilpHomeNightOnBelowOutdoorC : 20) > -30, dOn = Number(S.values.ilpHomeDayOnBelowOutdoorC != null ? S.values.ilpHomeDayOnBelowOutdoorC : 20) > -30;
       rw.textContent = nOn && dOn ? "koko vuorokauden" : nOn ? "yöllä (päiväsääntö pois käytöstä)" : dOn ? "päivällä (yösääntö pois käytöstä)" : "– molemmat säännöt pois käytöstä"; }
@@ -2591,6 +2616,7 @@
   document.getElementById("saveCard").addEventListener("click", function (ev) {
     var b = ev.target.closest("[data-step]"); if (!b || !AUTO.settings) return;
     var row = b.closest(".set-row"), k = row.getAttribute("data-k"), sc = AUTO.settings.schema[k];
+    if (!sc || sc.type === "string") return;
     var v = Math.round((Number(AUTO.settings.values[k]) + Number(b.getAttribute("data-step")) * sc.step) * 100) / 100;
     if (v < sc.min || v > sc.max) { toast("Raja: " + fmtNum(sc.min, sc.step) + "–" + fmtNum(sc.max, sc.step) + " " + sc.unit, "err", 2500); return; }
     AUTO.settings.values[k] = v; _setPending[k] = v;

@@ -685,6 +685,23 @@
       <button class="icon-btn" type="button" id="settingsToggle" aria-label="Asetukset" aria-expanded="false" aria-controls="settingsPanel">⚙</button>
     </div>
   </header>
+  <a class="pohja-link" id="pohjaLink" href="mokki-pohjakuva.html" aria-label="Avaa pohjakuvanäkymä">
+    <span class="pl-ic" aria-hidden="true">🏡</span>
+    <span class="pl-txt"><b>Pohjakuva</b><small>Valot mökin pohjapiirustuksessa · napauta sytyttääksesi · nipistä zoomataksesi</small></span>
+    <span class="pl-go" aria-hidden="true">›</span>
+  </a>
+  <style>
+    .pohja-link { display: flex; align-items: center; gap: 14px; margin: 0 0 var(--gap); padding: 16px 18px; border-radius: var(--r);
+      text-decoration: none; color: var(--text); border: 1px solid rgba(227,195,106,.32);
+      background: linear-gradient(135deg, rgba(255,180,94,.20), rgba(227,195,106,.08) 55%, rgba(78,205,196,.08));
+      box-shadow: 0 12px 30px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.06); }
+    .pohja-link:active { transform: scale(.985); }
+    .pohja-link .pl-ic { font-size: 30px; line-height: 1; filter: drop-shadow(0 0 10px rgba(255,180,90,.45)); }
+    .pohja-link .pl-txt { flex: 1; min-width: 0; }
+    .pohja-link .pl-txt b { display: block; font-family: var(--serif); font-weight: 650; font-size: 21px; line-height: 1.1; }
+    .pohja-link .pl-txt small { display: block; margin-top: 4px; font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+    .pohja-link .pl-go { font-size: 28px; color: var(--warm); line-height: 1; }
+  </style>
 
   <div id="banners" aria-live="polite"></div>
   <section class="presence" aria-label="Kotona / Poissa" id="presence">
@@ -808,23 +825,6 @@
     </div>
   </section>
 
-  <a class="pohja-link" id="pohjaLink" href="mokki-pohjakuva.html" aria-label="Avaa pohjakuvanäkymä">
-    <span class="pl-ic" aria-hidden="true">🏡</span>
-    <span class="pl-txt"><b>Pohjakuva</b><small>Valot mökin pohjapiirustuksessa · napauta sytyttääksesi · nipistä zoomataksesi</small></span>
-    <span class="pl-go" aria-hidden="true">›</span>
-  </a>
-  <style>
-    .pohja-link { display: flex; align-items: center; gap: 14px; margin: 0 0 var(--gap); padding: 16px 18px; border-radius: var(--r);
-      text-decoration: none; color: var(--text); border: 1px solid rgba(227,195,106,.32);
-      background: linear-gradient(135deg, rgba(255,180,94,.20), rgba(227,195,106,.08) 55%, rgba(78,205,196,.08));
-      box-shadow: 0 12px 30px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.06); }
-    .pohja-link:active { transform: scale(.985); }
-    .pohja-link .pl-ic { font-size: 30px; line-height: 1; filter: drop-shadow(0 0 10px rgba(255,180,90,.45)); }
-    .pohja-link .pl-txt { flex: 1; min-width: 0; }
-    .pohja-link .pl-txt b { display: block; font-family: var(--serif); font-weight: 650; font-size: 21px; line-height: 1.1; }
-    .pohja-link .pl-txt small { display: block; margin-top: 4px; font-size: 12.5px; color: var(--muted); line-height: 1.35; }
-    .pohja-link .pl-go { font-size: 28px; color: var(--warm); line-height: 1; }
-  </style>
   <section class="card" aria-label="Valot">
     <div class="lbl">Valot yksitellen</div>
     <div id="lightGrid"><div class="empty">Odottaa Shelly-liveä…</div></div>

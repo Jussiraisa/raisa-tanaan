@@ -683,18 +683,9 @@
     <div class="top-r">
       <div class="live-badge off" id="liveBadge"><span class="dot" aria-hidden="true"></span><span id="liveText">Yhdistetään…</span></div>
       <button class="icon-btn" type="button" id="refreshNow" aria-label="Päivitä" title="Päivitä">↻</button>
-      <button class="icon-btn" type="button" id="settingsToggle" aria-label="Asetukset" aria-expanded="false" aria-controls="settingsPanel">⚙</button>
+      <a class="icon-btn" id="settingsLink" href="mokki-asetukset.html" aria-label="Asetukset, lokit ja tietoa" title="Asetukset, lokit ja tietoa">⚙</a>
     </div>
   </header>
-  <div class="settings-panel" id="settingsPanel" hidden>
-    <div class="lbl">Istunto</div>
-    <div class="sess-row">
-      <span class="hint" id="sessInfo">—</span>
-      <button class="link-btn" type="button" id="logoutBtn">Kirjaudu ulos</button>
-    </div>
-    <p class="hint" style="margin:12px 0 0">Shelly, ILP ja Vallox kulkevat mökin välityspalvelimen kautta — laiteavaimia ei tallenneta selaimeen. Tila päivittyy ~15 s välein.</p>
-  </div>
-
   <div id="banners" aria-live="polite"></div>
 
   <!-- Kotona / Poissa: sivun tärkein valinta -->
@@ -704,10 +695,6 @@
         <div class="eyebrow" id="modeTitle">Mökin tila</div>
         <div class="mode-now" id="presNow" aria-live="polite"><span class="skel">Haetaan…</span></div>
       </div>
-      <details class="mode-info">
-        <summary>Mitä tilat tekevät?</summary>
-        <div class="pres-hint" id="presHint">Poissa = valot pois, lattia ja patterit pienemmälle*, sisällä saa laskea 12 °C:een (lämpöpumppu päälle alle 11,5 °C, laitteen asetus 16 °C eli minimi), ilmanvaihto pienelle. Autolataus ja saattolämmitys pysyvät ennallaan. *oletus: rele päällä = lämmön pudotus.</div>
-      </details>
     </div>
     <div class="presence" aria-label="Kotona / Poissa" id="presence" role="group">
       <button class="pres-btn home" type="button" data-action="presence" data-target="home" id="presHome" aria-pressed="false">
@@ -760,9 +747,9 @@
       <div class="chart-panel" data-chart-panel="outdoor" hidden></div>
       <div class="hx-stats">
         <a class="hs" id="hsLights" href="#pohjakuva"><span class="hs-l">Valot</span><b class="skel" id="hLights">—</b><small id="hLightsSub">&nbsp;</small></a>
-        <a class="hs" id="hsPower" href="#sahko"><span class="hs-l">Teho nyt</span><b class="skel" id="hPower">—</b><small id="hPowerSub">&nbsp;</small></a>
-        <a class="hs" id="hsToday" href="#sahko"><span class="hs-l">Tänään</span><b class="skel" id="hToday">—</b><small id="hTodaySub">&nbsp;</small></a>
-        <a class="hs" id="hsSauna" href="#saunaCard"><span class="hs-l">Sauna</span><b class="skel" id="hSauna">—</b><small id="hSaunaSub">arvio tehosta</small></a>
+        <a class="hs" id="hsPower" href="mokki.html"><span class="hs-l">Teho nyt</span><b class="skel" id="hPower">—</b><small id="hPowerSub">&nbsp;</small></a>
+        <a class="hs" id="hsToday" href="mokki.html"><span class="hs-l">Tänään</span><b class="skel" id="hToday">—</b><small id="hTodaySub">&nbsp;</small></a>
+        <a class="hs" id="hsSauna" href="mokki.html"><span class="hs-l">Sauna</span><b class="skel" id="hSauna">—</b><small id="hSaunaSub">arvio tehosta</small></a>
       </div>
     </div>
   </section>
@@ -811,18 +798,6 @@
         <span class="f-ic" aria-hidden="true">🔥</span>
         <span><span class="f-big" id="fireBig">Takka</span><span class="f-sub" id="fireSub">Paina, kun sytytät takan</span></span>
       </button>
-      <section class="flags" aria-label="Lämmityksen pudotus" id="setbackFlags">
-        <div class="flag save" id="flagFloor">
-          <div class="name">Lattialämmitys pudotus</div>
-          <div class="state" id="floorSetbackState">—</div>
-          <div class="state-sub" id="floorSetbackSub">rele —</div>
-        </div>
-        <div class="flag save" id="flagRadiator">
-          <div class="name">Patterit pudotus</div>
-          <div class="state" id="radiatorSetbackState">—</div>
-          <div class="state-sub" id="radiatorSetbackSub">rele —</div>
-        </div>
-      </section>
       <section class="card" aria-label="ILP" id="ilpCard">
         <div class="card-head">
           <div class="lbl">Lämpöpumppu</div>
@@ -841,10 +816,6 @@
             </div>
           </div>
           <div class="clim">
-            <div class="clim-box" data-chart="ilp" role="button" tabindex="0">
-              <div class="cl-lbl">Sisällä (Shelly)</div>
-              <div class="cl-val" id="ilpIndoor">—°</div>
-            </div>
             <div class="clim-box ilp-dimmable">
               <div class="stepper">
                 <button class="step-btn" type="button" data-ilp="down" aria-label="Laske asetusta">−</button>
@@ -859,17 +830,12 @@
           <div class="row">
             <button class="btn big-power" type="button" data-ilp="power" id="ilpPower">—</button>
           </div>
-          <button class="ilp-ev" type="button" id="ilpEv" aria-expanded="false" hidden>
-            <span id="ilpEvOn">—</span><span id="ilpEvOff">—</span><span class="ilp-ev-more">Näytä historia ▾</span>
-          </button>
-          <div class="ilp-ev-list" id="ilpEvList" hidden></div>
           <div class="row ilp-dimmable">
             <button class="btn mode" type="button" data-ilp-mode="heat">🔥 Lämmitys</button>
             <button class="btn mode" type="button" data-ilp-mode="cool">❄️ Jäähdytys</button>
             <button class="btn mode" type="button" data-ilp-mode="auto">Auto</button>
           </div>
           <div class="hint cool-note" id="coolNote" hidden>❄️ Jäähdytys estetty lämmityskaudella</div>
-          <div class="chart-panel" data-chart-panel="ilp" hidden></div>
           <div class="hint clim-hint" id="ilpHint">—</div>
         </div>
       </section>
@@ -901,153 +867,31 @@
             <button class="btn prof" type="button" data-vx="fireplace">Takka</button>
           </div>
           <div class="hint clim-hint" id="vxHint">—</div>
-          <details class="sect">
-            <summary><span>Ilmavirtojen lämpötilat</span><small>tulo, poisto, ulko, jäte</small></summary>
-            <div class="mini-grid" data-chart="vallox" role="button" tabindex="0" style="border-radius:14px">
-              <div class="mini"><div class="m-lbl">Tulo</div><div class="m-val" id="vxSupply">—°</div></div>
-              <div class="mini"><div class="m-lbl">Poisto</div><div class="m-val" id="vxExtract">—°</div></div>
-              <div class="mini"><div class="m-lbl">Ulko</div><div class="m-val" id="vxOutdoor">—°</div></div>
-              <div class="mini"><div class="m-lbl">Jäte</div><div class="m-val" id="vxExhaust">—°</div></div>
-            </div>
-            <div class="chart-panel" data-chart-panel="vallox" hidden></div>
-          </details>
         </div>
       </section>
 
-      <div class="sh" id="sahko"><span>Sähkö</span><a class="sh-link" href="mokki.html">Energiakatsaus ›</a></div>
-      <section class="hero" id="hero" aria-label="Teho" data-chart="power" role="button" tabindex="0">
-        <div class="hero-hint">〽 Käyrä</div>
-        <div class="hero-lbl" id="heroLbl">Sähköä nyt</div>
-        <div class="hero-kw" id="heroKw">—<span>kW</span></div>
+      <a class="en-card" id="hero" href="mokki.html" aria-label="Avaa Mökkitilanne: sähkö ja kulutus">
+        <div class="en-top"><span class="eyebrow" id="heroLbl">Sähköä nyt</span><span class="en-go">Mökkitilanne ›</span></div>
+        <div class="en-main">
+          <div class="hero-kw" id="heroKw">—<span>kW</span></div>
+          <svg class="spark" id="enSpark" viewBox="0 0 220 64" preserveAspectRatio="none" role="img" aria-label="Sähkönkulutus tänään"></svg>
+        </div>
         <div class="hero-meta" id="heroMeta"></div>
-      </section>
-      <div class="chart-panel" data-chart-panel="power" hidden></div>
-      <section class="costs" aria-label="Sähkökustannus">
-        <article class="cost" data-chart="ebars7" role="button" tabindex="0" aria-expanded="false">
-          <div class="lbl">Tänään</div>
-          <div class="eur" id="costDay">—<span>€</span></div>
-          <div class="sub" id="kwhDay">— kWh</div>
-        </article>
-        <article class="cost" data-chart="ebars7" role="button" tabindex="0" aria-expanded="false">
-          <div class="lbl">Viikko</div>
-          <div class="eur" id="costWeek">—<span>€</span></div>
-          <div class="sub" id="kwhWeek">— kWh</div>
-        </article>
-        <article class="cost" data-chart="ebarsM" role="button" tabindex="0" aria-expanded="false">
-          <div class="lbl">Kuukausi</div>
-          <div class="eur" id="costMonth">—<span>€</span></div>
-          <div class="sub" id="kwhMonth">— kWh</div>
-        </article>
-      </section>
-      <div class="chart-panel" data-chart-panel="ebars7" hidden></div>
-      <div class="chart-panel" data-chart-panel="ebarsM" hidden></div>
-      <div class="spot-bar" aria-label="Pörssisähkö">
-        <span class="chip" id="spotNowChip" data-chart="spot" role="button" tabindex="0">Pörssi —</span>
-        <span class="hint-inline" id="costHint">Pörssi + Savon Voima siirto+vero 8,12 snt/kWh · ei perusmaksua</span>
-      </div>
-      <div class="chart-panel" data-chart-panel="spot" hidden></div>
-
-      <div class="duo">
-        <section class="card mini-card" id="saunaCard" aria-label="Sauna">
-          <div class="flag hot" id="flagSauna">
-            <div class="name">🧖 Sauna · kiuas 6 kW</div>
-            <div class="state" id="saunaState">—</div>
-            <div class="state-sub" id="saunaSub">arvio tehosta</div>
-          </div>
-          <p class="note-s">Kiuasta ei voi ohjata etänä. Tila päätellään tehosta: noin 6 kW tasainen kuorma, kun sähköauton lataus ja valot on vähennetty.</p>
-        </section>
-        <section class="card mini-card" id="evCard" aria-label="Auton lataus">
-          <div class="flag" id="flagEv">
-            <div class="name">🔌 Auton lataus</div>
-            <div class="state" id="evState">—</div>
-            <div class="state-sub" id="evSub">vain tila</div>
-          </div>
-          <p class="note-s">Latausta ei ohjata tältä sivulta. Rele on pääsulakkeiden kuormanvartija.</p>
-        </section>
-      </div>
+        <div class="en-row">
+          <div><span class="lbl">Tänään</span><b class="eur" id="costDay">—<span>€</span></b><small id="kwhDay">— kWh</small></div>
+          <div><span class="lbl">Kuukausi</span><b class="eur" id="costMonth">—<span>€</span></b><small id="kwhMonth">— kWh</small></div>
+          <div><span class="lbl">Pörssi nyt</span><span class="chip" id="spotNowChip">—</span><small id="costHint">&nbsp;</small></div>
+        </div>
+      </a>
     </div>
   </div>
 
-  <button class="more-toggle" type="button" id="moreToggle" aria-expanded="false" aria-controls="moreBox">
-    <span>Näytä lisää</span><span class="more-sub">tapahtumat, automaatio, säästöasetukset ja turvallisuus</span><span class="more-arrow" aria-hidden="true">▾</span>
-  </button>
-  <div id="moreBox" hidden>
-  <div class="cols">
-    <div class="col">
-  <section class="card" aria-label="Tapahtumat" id="eventsCard">
-    <div class="lbl">Tapahtumat</div>
-    <button class="motion-line" type="button" id="motionLine" aria-expanded="false" aria-controls="motionList">
-      <span class="m-ic" aria-hidden="true">🚶</span><span id="motionTxt">Liike (tie): —</span><span class="m-more">Näytä ▾</span>
-    </button>
-    <ul class="motion-list" id="motionList" hidden></ul>
-    <button class="motion-line" type="button" id="lightLogLine" aria-expanded="false" aria-controls="lightLogList">
-      <span class="m-ic" aria-hidden="true">💡</span><span id="lightLogTxt">Ulkovalojen tapahtumat</span><span class="m-more">Näytä ▾</span>
-    </button>
-    <ul class="motion-list" id="lightLogList" hidden></ul>
-    <div class="motion-line" id="co2AutoLine" style="cursor:default"><span class="m-ic" aria-hidden="true">🫁</span><span id="co2AutoTxt">CO₂ → Kotona: —</span></div>
-  </section>
-
-  <section class="card" aria-label="Automaatio" id="autoCard">
-    <div class="lbl">Automaatio</div>
-    <div class="auto-line" id="autoLine"><span class="dot" aria-hidden="true"></span><span>Automaatio: koeajo – ei ohjaa laitteita</span></div>
-    <div class="hint" id="autoWhen">—</div>
-    <div class="hint" id="autoSensor" style="margin-top:4px">—</div>
-    <div class="hint" id="autoTrace" style="margin-top:4px" hidden></div>
-    <div class="hint" id="autoHomeNight" style="margin-top:4px" hidden></div>
-    <div class="lbl" style="margin-top:14px">Mitä automaatio tekisi nyt</div>
-    <ul class="plan-list" id="planNow"><li>Ladataan…</li></ul>
-    <div class="lbl" style="margin-top:14px">Seuraavat tunnit</div>
-    <div class="hint">Sininen reuna = lämmön säästö (pudotus) päällä.</div>
-    <div class="ahead-grid" id="planAhead"></div>
-    <details class="more-set" id="drylogBox">
-      <summary>📜 Mitä automaatio olisi tehnyt (7 vrk)</summary>
-      <ul class="plan-list" id="drylogList"><li>—</li></ul>
-    </details>
-  </section>
-    </div>
-    <div class="col">
-  <section class="card" aria-label="Säästöasetukset" id="saveCard">
-    <div class="lbl">Säästöasetukset</div>
-    <div class="hint" style="margin-bottom:6px">Paina − tai +. Muutos tallentuu itsestään.</div>
-    <div id="setMain"></div>
-    <details class="more-set" id="setMoreBox">
-      <summary>⚙️ Lisäasetukset</summary>
-      <div id="setMore"></div>
-    </details>
-    <div class="set-btns">
-      <button class="btn" type="button" id="setReset">↺ Palauta oletukset</button>
-      <button class="btn" type="button" id="mailTest">✉️ Lähetä testiviesti</button>
-    </div>
-    <div class="hint" id="mailInfo" style="margin-top:8px">—</div>
-    <div class="hint" id="relayNote" style="margin-top:8px">Oletus: rele päällä = lämmön pudotus (matalampi lämpötila) — ei vielä varmistettu.</div>
-    <div class="lbl" style="margin-top:16px">Turvallisuus</div>
-    <div class="safe-box">
-      <b>Näin mökki pysyy turvassa vikatilanteissa:</b>
-      <ul>
-        <li>🌡️ Jos sisällä (alin uskottava lukema ohjauksen käyttämistä antureista) on alle <b data-s="frostC">8</b> °C, lämmitetään aina – hinnasta riippumatta.</li>
-        <li>🛟 Jos jokin tieto puuttuu tai on vanha (Shelly, lämpöpumppu, ilmanvaihto, hinta) tai lämpömittari näyttää mahdotonta, automaatio menee <b>turvatilaan</b>: ei säästöä, patterit ja lattia normaalisti, lämpöpumppuun ei kosketa. Sivulla näkyy keltainen ilmoitus.</li>
-        <li>💶 Ilman hintatietoa ei säästetä hinnan perusteella.</li>
-        <li>⏱️ Säästö (pudotus) palautuu itsestään normaaliksi: automaatiolla 20 min kuluttua ellei sitä uusita, Poissa-napilla <b data-s="setbackFailsafeH">24</b> h kuluttua. Jos palvelin kaatuu, lämmitys palaa normaaliksi.</li>
-        <li>✔️ Jokainen ohjaus tarkistetaan lukemalla laitteen tila, yritetään kerran uudelleen. Jos säästön päälle meno ei varmistu, se käännetään pois.</li>
-        <li>🧊 Jäähdytys (myös auto ja kuivaus) on estetty lämmityskaudella ja aina kun ulkona on alle <b data-s="coolMinOutdoorC">20</b> °C (tai ulkolämpöä ei tiedetä). Jos lämpöpumppu löytyy jäähdytykseltä, siitä tulee hälytys ja se vaihdetaan lämmitykselle samaan lämpötilaan (koeajossa vain kirjataan).</li>
-        <li>❄️ Lämpöpumppua ei sammuteta lämmityskaudella (<b data-s="heatSeasonStart">9</b>.–<b data-s="heatSeasonEnd">4</b>. kuukausi) eikä kun ulkona on alle <b data-s="heatOutdoorC">10</b> °C. Muulloin Poissa voi sammuttaa sen. Hälytys (alin sisälukema): kotona jos pois ja sisällä alle <b data-s="ilpAlertIndoorC">18</b> °C tai ulkona alle <b data-s="ilpOffAlarmC">0</b> °C; poissa vain jos sisällä alle poissa-perustaso − hystereesi (<b data-s="awayBaseC">12</b> − <b data-s="ilpHystC">0,5</b> °C) tai pumppu on ollut pois ≥ <b data-s="ilpOffAwayHours">6</b> h ja ulkona alle <b data-s="ilpOffAwaySevereC">−15</b> °C — 12 °C poissa-tilassa ei hälytä, eikä pelkkä 0 °C ulkona.</li>
-        <li>🌙 Mökin lämpötila otetaan sängyn takana olevasta Shelly-anturista (Mökin lämpötila) myös yöllä. Jos se on poissa, varalla on katon anturi, ja yöllä (klo <b data-s="nightStartH">22</b>–<b data-s="nightEndH">7</b>) voidaan käyttää lämpöpumpun omaa anturia, koska katon anturi näyttää liikaa. Lämpöpumpun anturi mittaa sisäyksikön imuilmaa kokonaisasteina. Automaatio käynnistää pumpun hiljaisella puhaltimella; käsin vaihdettu puhallin jää voimaan.</li>
-        <li id="ruleHomeOn">🏠 Kotona-tilassa lämpöpumppu on päällä kotona-asetuksella hiljaisella puhaltimella <span id="ruleHomeOnWhen">koko vuorokauden</span>: yöllä (klo <b data-s="nightStartH">22</b>–<b data-s="nightEndH">7</b>) kun ulkona on alle <b data-s="ilpHomeNightOnBelowOutdoorC">20</b> °C ja päivällä kun ulkona on alle <b data-s="ilpHomeDayOnBelowOutdoorC">20</b> °C (−30 = ei käytössä) – katon anturin "tarpeeksi lämmin" -sammutus ja sähkön hinta eivät sammuta sitä. Jos ulkolämpöä ei saada, oletetaan kylmä. Pakkassuoja, turvatila, käsiohitus ja takka toimivat kuten ennen; Poissa-tila ennallaan. Kotona/Poissa-vaihto (napit tai CO₂-kotiintulo) nollaa lämpöpumpun käsisäädön pidon.</li>
-        <li>🌡️ Sivulla näkyvä sisälämpötila tulee vain sängyn takana olevasta Shelly-anturista (Mökin lämpötila), ei muista lähteistä. Ohjaus voi käyttää varalla muita antureita; katon anturia käytetään myös takan tunnistukseen.</li>
-        <li>🔥 Takan tunnistus: normaalisti katon nousu ≥ <b data-s="fireRiseC">4</b> °C ja poistoilma ≥ <b data-s="fireExtractRiseC">2</b> °C puolessa tunnissa. Nopea polku: katon nousu ≥ <b data-s="fireFastRiseC">6</b> °C ilman poistoilmaa, vain jos pumppu ei selitä nousua ja ILP-anturi nousee (≥ <b data-s="fireFastIlpRiseC">2</b> °C) tai pumppu on pois. Ei lasketa, jos lämpöpumppu, sauna, iso sähköteho tai aurinko selittää nousun.</li>
-        <li>🔥 Takka päällä: ilmanvaihto EI mene tehostukselle eikä poissa-tilaan (alipaine voi vetää savua sisään). Takkatoiminto (ylipaine) auttaa vetoa. Poissa-nappi kysyy varmistuksen. Lämpöpumppua ei sammuteta, mutta sen lämpöä voidaan laskea.</li>
-        <li>⏰ Jos automaatio ei ole käynyt tuntiin, sivulla näkyy varoitus.</li>
-        <li>✉️ Sähköposti: sähkö- tai verkkokatko (laitteet hiljaa yli <b data-s="alertOutageMin">2</b> min), yhteyden palautuminen, lyhyet katkot sekä sisälämpö alle <b data-s="alertColdC">10</b> °C ja kriittinen alle <b data-s="alertCritC">5</b> °C. Katkossa tarkistetaan Savon Voiman häiriökartta.</li>
-      </ul>
-    </div>
-    <details class="more-set" id="alertBox">
-      <summary>🔔 Hälytykset ja viestit</summary>
-      <ul class="al-list" id="alertList"><li>—</li></ul>
-    </details>
-  </section>
-    </div>
-  </div>
-  </div>
+  <nav class="tiny-links" aria-label="Lisää">
+    <a href="mokki-asetukset.html#asetukset">Asetukset ›</a>
+    <a href="mokki-asetukset.html#lokit">Lokit ja hälytykset ›</a>
+    <a href="mokki-asetukset.html#tietoa">Tietoa ›</a>
+    <a href="mokki-pohjakuva.html">Pohjakuva koko näytölle ›</a>
+  </nav>
 
   <footer class="foot">
     <span id="age">—</span>
@@ -1062,6 +906,8 @@
   // Selaimeen ei tallenneta laiteavaimia.
   var WORKER_URL = "https://mokki-proxy.jussi-raisa.workers.dev";
   var LS_SESSION = "mokkiSession";
+  // Poistetut/siirretyt elementit eivät kaada koodia: puuttuva id palauttaa irrallisen tyhjän elementin
+  function gid(id) { return document.getElementById(id) || document.createElement("div"); }
   var CLIM_POLL_MS = 60000;
   var DEVICES = [{"name": "Ulkovalot", "id": "34987a496fc8", "channel": 0, "kind": "light"}, {"name": "Pihavalot", "id": "841fe898cd14", "channel": 2, "kind": "switch"}, {"name": "WC peili", "id": "2cbcbba77ee0", "channel": 0, "kind": "light"}, {"name": "Ruokapöytä", "id": "fce8c0cc4010", "channel": 1, "kind": "light"}, {"name": "Eteinen", "id": "fce8c0cc4010", "channel": 0, "kind": "light"}, {"name": "Keittiö", "id": "08f9e0e4be14", "channel": 0, "kind": "light"}, {"name": "Makuusoppi", "id": "08f9e0e4b558", "channel": 0, "kind": "light"}, {"name": "Varastosoppi", "id": "08f9e0e4b558", "channel": 1, "kind": "light"}, {"name": "Parvi valot", "id": "08f9e0e4c028", "channel": 0, "kind": "light"}, {"name": "Parvi oikea", "id": "08f9e0e4c028", "channel": 1, "kind": "light"}, {"name": "Seinävalot", "id": "2cbcbb9f3f6c", "channel": 0, "kind": "light"}, {"name": "Olohuone valo", "id": "2cbcbb9f3f6c", "channel": 1, "kind": "light"}, {"name": "2) sauna", "id": "2cbcbba77ee0", "channel": 1, "kind": "light"}, {"name": "2)pukuhuone", "id": "08f9e0e4be14", "channel": 1, "kind": "light"}, {"name": "Iltavalot", "id": "441793a9c664", "channel": 0, "kind": "switch"}];
   var MAIN_LIGHTS = ["Ulkovalot", "Pihavalot", "WC peili", "Ruokapöytä", "Eteinen", "Keittiö", "Seinävalot", "Olohuone valo", "Parvi valot", "Parvi oikea", "Makuusoppi", "Varastosoppi", "2)pukuhuone", "2) sauna", "Iltavalot"];
@@ -1113,7 +959,7 @@
     return Math.round(mins / 60) + " h sitten";
   }
   function toast(msg, kind, ms) {
-    var el = document.getElementById("toast");
+    var el = gid("toast");
     el.textContent = msg;
     el.className = "toast show" + (kind ? " " + kind : "") + (String(msg).indexOf("\n") >= 0 ? " long" : "");
     clearTimeout(toast._t);
@@ -1182,18 +1028,18 @@
   }
   function refreshHint() {
     var s0 = sessRead();
-    document.getElementById("hookHint").textContent = s0 ? "Kirjautunut" : "Ei kirjautunut";
+    gid("hookHint").textContent = s0 ? "Kirjautunut" : "Ei kirjautunut";
     var d = s0 ? new Date(Number(s0.exp)) : null;
-    document.getElementById("sessInfo").textContent = s0
+    gid("sessInfo").textContent = s0
       ? "Kirjautuneena · voimassa " + d.toLocaleDateString("fi-FI", { timeZone: "Europe/Helsinki" }) + " asti" + (s0.remember === false ? " (vain tämä istunto)" : "")
       : "Ei kirjautunut";
   }
   function setLive(ok, text) {
     setTimeout(heroPaint, 0);
     _liveOk = !!ok;
-    var b = document.getElementById("liveBadge");
+    var b = gid("liveBadge");
     b.className = "live-badge" + (ok ? "" : " off");
-    document.getElementById("liveText").textContent = text || (ok ? "Live" : "Offline");
+    gid("liveText").textContent = text || (ok ? "Live" : "Offline");
   }
 
   var _shellyQ = Promise.resolve();
@@ -1282,7 +1128,7 @@
   var _sceneBusy = false;
   function sceneButtons() { return Array.prototype.slice.call(document.querySelectorAll('.btn.scn')); }
   function sceneStatus(txt, kind) {
-    var el = document.getElementById("sceneStatus");
+    var el = gid("sceneStatus");
     el.textContent = txt; el.className = "scene-status" + (kind ? " " + kind : "");
   }
   function runScene(name) {
@@ -1337,7 +1183,7 @@
   }
   function paintPresence() {
     ["home", "away"].forEach(function (m) {
-      var b = document.getElementById(m === "home" ? "presHome" : "presAway");
+      var b = gid(m === "home" ? "presHome" : "presAway");
       var on = PRESENCE.mode === m;
       b.classList.toggle("active", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
@@ -1386,7 +1232,7 @@
     api("/presence", force ? { mode: mode, force: true } : { mode: mode }).then(function (r) {
       PRESENCE = { mode: mode, at: r.at || new Date().toISOString() };
       var txt = presenceSummary(mode, r);
-      document.getElementById("presHint").textContent = txt.replace(/\n/g, " · ");
+      gid("presHint").textContent = txt.replace(/\n/g, " · ");
       toast(txt, r.ok ? "ok" : "err", 9000);
       setTimeout(pull, 1500);
       if (typeof climPull === "function") setTimeout(function () { climPull(true); }, 2500);
@@ -1423,18 +1269,18 @@
   function paintCost() {
     function set(idEur, idKwh, block) {
       if (!block) {
-        document.getElementById(idEur).innerHTML = "—<span>€</span>";
-        document.getElementById(idKwh).textContent = "— kWh";
+        gid(idEur).innerHTML = "—<span>€</span>";
+        gid(idKwh).textContent = "— kWh";
         return;
       }
-      document.getElementById(idEur).innerHTML = num(block.eur, 2) + "<span>€</span>";
-      document.getElementById(idKwh).textContent = num(block.kwh, block.kwh >= 100 ? 0 : 1) + " kWh";
+      gid(idEur).innerHTML = num(block.eur, 2) + "<span>€</span>";
+      gid(idKwh).textContent = num(block.kwh, block.kwh >= 100 ? 0 : 1) + " kWh";
     }
     set("costDay", "kwhDay", COST.day);
     set("costWeek", "kwhWeek", COST.week);
     set("costMonth", "kwhMonth", COST.month);
     heroPaint();
-    var chip = document.getElementById("spotNowChip");
+    var chip = gid("spotNowChip");
     if (COST.spotNow != null) {
       var pc = priceClass(COST.spotNow, Date.now());
       chip.textContent = "Pörssi " + num(COST.spotNow, 1) + " snt · " + PRICE_LBL[pc];
@@ -1485,7 +1331,7 @@
         COST.spotAvg = j.spotTodayAvg;
         if (typeof spotLoad === "function") spotLoad(24).then(function () { paintCost(); }).catch(function () {});
         _costLast = Date.now();
-        document.getElementById("costHint").textContent = "Pörssi + Savon Voima siirto+vero 8,12 snt/kWh · ei perusmaksua · napauta korttia: päiväpylväät";
+        gid("costHint").textContent = "Pörssi + Savon Voima siirto+vero 8,12 snt/kWh · ei perusmaksua · napauta korttia: päiväpylväät";
         paintCost();
         ["ebars7", "ebarsM"].forEach(function (k) { if (CH_OPEN[k]) renderChart(k); });
         if (j.pendingHourly > 0 && !refreshCosts._retry) {
@@ -1495,7 +1341,7 @@
       })
       .catch(function (e) {
         console.warn("cost refresh", e);
-        document.getElementById("costHint").textContent =
+        gid("costHint").textContent =
           "Kustannus: " + (e && e.message ? e.message : "haku epäonnistui") + " · Savon Voima siirto+vero 8,12 snt";
       })
       .finally(function () { _costBusy = false; });
@@ -1609,7 +1455,7 @@
     return "mitattu klo " + hm + (m < 1 ? " (juuri nyt)" : m < 90 ? " (" + m + " min sitten)" : " (" + Math.round(m / 60) + " h sitten)");
   }
   function updIndoorSub() {
-    var el = document.getElementById("indoorSub"); if (!el) return;
+    var el = gid("indoorSub"); if (!el) return;
     var d = DATA || {};
     el.textContent = d.indoorC == null ? "Shelly · sängyn takana · ei lukemaa" : "Shelly · sängyn takana · " + indoorAgeTxt(d.indoorAt);
   }
@@ -1642,7 +1488,7 @@
   function kwTxt(w) { if (w == null || isNaN(w)) return "—"; var kw = w / 1000; return kw >= 0.1 ? num(kw, kw >= 10 ? 1 : 1) + " kW" : Math.round(w) + " W"; }
   function heroPaint() {
     var d = DATA || {}, has = !!(DATA && DATA.updated);
-    function el(id) { return document.getElementById(id); }
+    function el(id) { return gid(id); }
     function put(id, html, ready) { var e = el(id); if (!e) return; e.innerHTML = html; e.classList.toggle("skel", !ready); }
     ["indoorVal", "outdoorVal"].forEach(function (id) { var e = el(id); if (e) e.classList.toggle("skel", !has); });
     var on = d.lightsOn || [];
@@ -1676,7 +1522,7 @@
     paintAllOffHint();
   }
   function paintPresNow() {
-    var pn = document.getElementById("presNow"); if (!pn) return;
+    var pn = gid("presNow"); if (!pn) return;
     var m = PRESENCE && PRESENCE.mode;
     if (_presBusy) { pn.className = "mode-now"; pn.innerHTML = "Vaihdetaan…<small>odota hetki</small>"; return; }
     if (!_presLoaded) { pn.className = "mode-now"; pn.innerHTML = '<span class="skel">Haetaan…</span>'; return; }
@@ -1687,7 +1533,7 @@
     paintAllOffHint();
   }
   function planInit() {
-    var f = document.getElementById("planFrame"), wrap = document.getElementById("planFrameWrap");
+    var f = gid("planFrame"), wrap = gid("planFrameWrap");
     if (!f || f.getAttribute("src")) return;
     f.addEventListener("load", function () {
       var doc = null;
@@ -1716,15 +1562,15 @@
     var lightsOn = d.lightsOn || [];
     var watts = d.lightWatts || {};
 
-    var hero = document.getElementById("hero");
-    hero.className = "hero" + (sauna ? " hot" : (ev ? " ev" : ""));
-    document.getElementById("heroLbl").textContent = sauna ? "Sauna lämpiää (arvio)" : (ev ? "Lataus + kulutus" : "Sähköä nyt");
+    var hero = gid("hero");
+    hero.className = "en-card" + (sauna ? " hot" : (ev ? " ev" : ""));
+    gid("heroLbl").textContent = sauna ? "Sauna lämpiää (arvio)" : (ev ? "Lataus + kulutus" : "Sähköä nyt");
     if (kw == null) {
-      document.getElementById("heroKw").innerHTML = "—<span>kW</span>";
+      gid("heroKw").innerHTML = "—<span>kW</span>";
     } else if (kw >= 0.1) {
-      document.getElementById("heroKw").innerHTML = num(kw, kw >= 10 ? 1 : 2) + "<span>kW</span>";
+      gid("heroKw").innerHTML = num(kw, kw >= 10 ? 1 : 2) + "<span>kW</span>";
     } else {
-      document.getElementById("heroKw").innerHTML = Math.round(power) + "<span>W</span>";
+      gid("heroKw").innerHTML = Math.round(power) + "<span>W</span>";
     }
 
     var meta = "";
@@ -1733,32 +1579,32 @@
     if (ev) meta += "<span class=\"chip ev\">EV lataa</span>";
     if (sauna) meta += "<span class=\"chip hot\">Kiuas ~" + kwTxt(d.saunaEst) + " (arvio)</span>";
     if (d.online === false) meta += "<span class=\"chip\">Offline</span>";
-    document.getElementById("heroMeta").innerHTML = meta;
+    gid("heroMeta").innerHTML = meta;
 
-    document.getElementById("indoorVal").textContent = d.indoorC != null ? num(d.indoorC, 1) + "°" : "—°";
-    document.getElementById("outdoorVal").textContent = d.outdoorC != null ? num(d.outdoorC, 1) + "°" : "—°";
+    gid("indoorVal").textContent = d.indoorC != null ? num(d.indoorC, 1) + "°" : "—°";
+    gid("outdoorVal").textContent = d.outdoorC != null ? num(d.outdoorC, 1) + "°" : "—°";
     updIndoorSub();
-    var ilpInEl = document.getElementById("ilpIndoor"); if (ilpInEl) ilpInEl.textContent = d.indoorC != null ? num(d.indoorC, 1) + "°" : "—°";
-    document.getElementById("outdoorSub").textContent = "lämpötila ulkona";
+    var ilpInEl = gid("ilpIndoor"); if (ilpInEl) ilpInEl.textContent = d.indoorC != null ? num(d.indoorC, 1) + "°" : "—°";
+    gid("outdoorSub").textContent = "lämpötila ulkona";
 
-    var fs = document.getElementById("flagSauna");
+    var fs = gid("flagSauna");
     fs.className = "flag hot" + (sauna ? " on" : "");
-    document.getElementById("saunaState").textContent = d.updated ? (sauna ? "Lämpiää" : "Ei lämpiä") : "—";
+    gid("saunaState").textContent = d.updated ? (sauna ? "Lämpiää" : "Ei lämpiä") : "—";
 
     function paintSetback(flagId, stateId, subId, on) {
-      var fl = document.getElementById(flagId);
+      var fl = gid(flagId);
       if (on == null) {
         fl.className = "flag save";
-        document.getElementById(stateId).textContent = "—";
-        document.getElementById(subId).textContent = "rele ei vastaa";
+        gid(stateId).textContent = "—";
+        gid(subId).textContent = "rele ei vastaa";
       } else if (on) {
         fl.className = "flag save on";
-        document.getElementById(stateId).textContent = "Päällä";
-        document.getElementById(subId).textContent = "lämmitys pienemmällä";
+        gid(stateId).textContent = "Päällä";
+        gid(subId).textContent = "lämmitys pienemmällä";
       } else {
         fl.className = "flag save";
-        document.getElementById(stateId).textContent = "Pois";
-        document.getElementById(subId).textContent = "normaali lämpö";
+        gid(stateId).textContent = "Pois";
+        gid(subId).textContent = "normaali lämpö";
       }
     }
     paintSetback("flagFloor", "floorSetbackState", "floorSetbackSub", d.floorSetback);
@@ -1794,11 +1640,11 @@
       if (tiles) html += '<div class="lgroup"><div class="lgroup-t">' + g.ic + " " + esc(g.fi) + '</div><div class="lgrid">' + tiles + '</div></div>';
     });
     if (!html) html = "<div class=\"empty\">Ei valoja listalla.</div>";
-    if (!_dimDrag) document.getElementById("lightGrid").innerHTML = html; // ei rikota liukusäädintä kesken vedon
+    if (!_dimDrag) gid("lightGrid").innerHTML = html; // ei rikota liukusäädintä kesken vedon
 
     var age = ageLabel(d.updated);
     var stale = d.updated && (Date.now() - Number(d.updated) > 45000);
-    var ageEl = document.getElementById("age");
+    var ageEl = gid("age");
     ageEl.className = stale ? "stale" : "";
     ageEl.textContent = (_liveOk ? "Shelly live" : "Ei yhteyttä") + " · " + age;
     heroPaint();
@@ -1821,8 +1667,8 @@
         if (e && e.status === 401) return;
         var msg = e && e.message ? e.message : "virhe";
         setLive(false, msg === "429" ? "Rate limit" : "Virhe");
-        document.getElementById("age").textContent = "Live epäonnistui · " + msg;
-        document.getElementById("age").className = "stale";
+        gid("age").textContent = "Live epäonnistui · " + msg;
+        gid("age").className = "stale";
         if (msg === "429") toast("Shelly rate limit — odota", "err");
       })
       .finally(function () { _pullBusy = false; });
@@ -1852,15 +1698,15 @@
   function paintClimShell() {
     var note = climNote();
     ["ilpCard", "valloxCard"].forEach(function (id) {
-      var card = document.getElementById(id);
+      var card = gid(id);
       var n = card.querySelector("[data-clim-note]");
       var body = card.querySelector("[data-clim-body]");
       n.hidden = !note;
       if (note) n.querySelector("[data-clim-note-text]").innerHTML = note;
       body.hidden = !!note;
     });
-    document.getElementById("ilpChip").hidden = !!note;
-    document.getElementById("vxChip").hidden = !!note;
+    gid("ilpChip").hidden = !!note;
+    gid("vxChip").hidden = !!note;
     return !note;
   }
   function mokkiApi(path, body) { return api(path, body); }
@@ -1906,13 +1752,13 @@
   }
   function paintIlpEvents() {
     if (CLIM && CLIM.ilpEvents) ILP_EV = CLIM.ilpEvents;
-    var box = document.getElementById("ilpEv");
+    var box = gid("ilpEv");
     if (!box) return;
     if (!ILP_EV || (!ILP_EV.lastOn && !ILP_EV.lastOff)) { box.hidden = true; return; }
     box.hidden = false;
-    document.getElementById("ilpEvOn").innerHTML = ILP_EV.lastOn ? "Käynnistetty <b>" + esc(evWhen(ILP_EV.lastOn.t)) + "</b> (" + esc(evWho(ILP_EV.lastOn)) + ")" : "Käynnistys: ei tiedossa";
-    document.getElementById("ilpEvOff").innerHTML = ILP_EV.lastOff ? "Sammutettu <b>" + esc(evWhen(ILP_EV.lastOff.t)) + "</b> (" + esc(evWho(ILP_EV.lastOff)) + ")" : "Sammutus: ei tiedossa";
-    var list = document.getElementById("ilpEvList");
+    gid("ilpEvOn").innerHTML = ILP_EV.lastOn ? "Käynnistetty <b>" + esc(evWhen(ILP_EV.lastOn.t)) + "</b> (" + esc(evWho(ILP_EV.lastOn)) + ")" : "Käynnistys: ei tiedossa";
+    gid("ilpEvOff").innerHTML = ILP_EV.lastOff ? "Sammutettu <b>" + esc(evWhen(ILP_EV.lastOff.t)) + "</b> (" + esc(evWho(ILP_EV.lastOff)) + ")" : "Sammutus: ei tiedossa";
+    var list = gid("ilpEvList");
     list.innerHTML = (ILP_EV.events || []).slice(0, 10).map(function (e) {
       return '<div class="ev-row"><span class="' + (e.on ? "ev-on" : "ev-off") + '">' + (e.on ? "▶ Päälle" : "■ Pois") + '</span><span>' + esc(evWhen(e.t)) + " · " + esc(evWho(e)) + '</span></div>';
     }).join("") + '<div class="ev-row" style="font-size:12.5px;color:var(--dim)">Aika tarkistetaan 5 min välein. Gree-pilvi ei kerro, oliko kyseessä kaukosäädin, puhelinsovellus vai laitteen oma ajastin.</div>';
@@ -1921,9 +1767,9 @@
     if (!paintClimShell()) return;
     var ilp = ilpState();
     var ilpErr = _climErr || (CLIM && CLIM.ilp && CLIM.ilp.error) || "";
-    var chip = document.getElementById("ilpChip");
-    var pw = document.getElementById("ilpPower");
-    var setEl = document.getElementById("ilpSet");
+    var chip = gid("ilpChip");
+    var pw = gid("ilpPower");
+    var setEl = gid("ilpSet");
     var cg = CLIM && CLIM.coolGuard;
     var coolBlocked = !cg || cg.allowed === false; // tieto puuttuu → estetty
     document.querySelectorAll("#ilpCard [data-ilp], #ilpCard [data-ilp-mode]").forEach(function (b) {
@@ -1933,13 +1779,13 @@
       b.classList.toggle("blocked", bl);
       if (m && m !== "heat") b.hidden = bl && m === "auto"; // auto piiloon, jäähdytys näkyy yliviivattuna
     });
-    var cn = document.getElementById("coolNote");
+    var cn = gid("coolNote");
     if (cn) {
       cn.hidden = !coolBlocked;
       cn.textContent = "❄️ Jäähdytys estetty lämmityskaudella" + (cg && cg.why ? " (" + cg.why.replace(/^Jäähdytys estetty:\s*/, "") + ")" : "");
     }
-    var card = document.getElementById("ilpCard");
-    var bBig = document.getElementById("ilpBannerBig"), bSub = document.getElementById("ilpBannerSub");
+    var card = gid("ilpCard");
+    var bBig = gid("ilpBannerBig"), bSub = gid("ilpBannerSub");
     if (ilp) {
       var cool = ilp.mode === "cool" || ilp.mode === "dry" || ilp.mode === "fan";
       card.className = "card " + (ilp.on ? "ilp-on" : "ilp-off") + (cool ? " ilp-cool" : "");
@@ -1969,7 +1815,7 @@
       if (_ilpPendingSet != null) hint = "Asetetaan " + degC(_ilpPendingSet, ilp.step === 0.5 ? 1 : 0) + "…";
       if (_ilpSending) hint = "Lähetetään…";
       if (_climErr) hint = "Päivitys epäonnistui (" + _climErr + ") · näytetään " + ageLabel(CLIM._at);
-      document.getElementById("ilpHint").textContent = hint;
+      gid("ilpHint").textContent = hint;
     } else {
       chip.textContent = ilpErr ? "Ei yhteyttä" : "Haetaan…";
       chip.className = "chip";
@@ -1978,30 +1824,30 @@
       bSub.textContent = ilpErr ? "Tilaa ei saatu" : "Haetaan tilaa…";
       setEl.textContent = "—°"; setEl.className = "cl-val";
       pw.textContent = "—"; pw.className = "btn";
-      document.getElementById("ilpHint").textContent = ilpErr ? ("ILP ei vastaa: " + ilpErr) : "Haetaan tilaa…";
+      gid("ilpHint").textContent = ilpErr ? ("ILP ei vastaa: " + ilpErr) : "Haetaan tilaa…";
     }
 
     paintIlpEvents();
 
     var vx = vxState();
     var vxErr = _climErr || (CLIM && CLIM.vallox && CLIM.vallox.error) || "";
-    var vchip = document.getElementById("vxChip");
+    var vchip = gid("vxChip");
     document.querySelectorAll("#valloxCard [data-vx]").forEach(function (b) { b.disabled = !vx || !!_vxPending; });
     if (vx) {
       if (_vxPending && (vx.profile === _vxPending.profile || Date.now() > _vxPending.until)) _vxPending = null;
       var prof = _vxPending ? _vxPending.profile : vx.profile;
       vchip.textContent = (VX_FI[prof] || prof || "—") + (_vxPending ? " · vaihtuu…" : "");
       vchip.className = "chip" + (prof === "home" ? " on" : (prof === "boost" || prof === "fireplace") ? " hot" : prof === "away" ? " ev" : "");
-      document.getElementById("vxSupply").textContent = degC(vx.supplyC);
-      document.getElementById("vxExtract").textContent = degC(vx.extractC);
-      document.getElementById("vxOutdoor").textContent = degC(vx.outdoorC);
-      document.getElementById("vxExhaust").textContent = degC(vx.exhaustC);
+      gid("vxSupply").textContent = degC(vx.supplyC);
+      gid("vxExtract").textContent = degC(vx.extractC);
+      gid("vxOutdoor").textContent = degC(vx.outdoorC);
+      gid("vxExhaust").textContent = degC(vx.exhaustC);
       var chips = "";
       if (vx.fanSpeed != null) chips += "<span class=\"chip\">Puhallus " + esc(num(vx.fanSpeed)) + " %</span>";
-      var co2El = document.getElementById("vxCo2");
+      var co2El = gid("vxCo2");
       co2El.innerHTML = vx.co2 != null ? esc(num(vx.co2)) + "<small>ppm</small>" : "—";
       co2El.className = "m-val" + (vx.co2 == null ? "" : vx.co2 < 800 ? " co2-ok" : vx.co2 < 1000 ? " co2-mid" : " co2-hi");
-      document.getElementById("vxRh").innerHTML = vx.rh != null ? esc(num(vx.rh)) + "<small>%</small>" : "—";
+      gid("vxRh").innerHTML = vx.rh != null ? esc(num(vx.rh)) + "<small>%</small>" : "—";
       if (vx.profile === "boost" && vx.boostMinLeft > 0) chips += "<span class=\"chip hot\">Tehostus " + esc(num(vx.boostMinLeft)) + " min</span>";
       if (vx.profile === "fireplace" && vx.fireplaceMinLeft > 0) chips += "<span class=\"chip hot\">Takka " + esc(num(vx.fireplaceMinLeft)) + " min</span>";
       if (vx.online === false) {
@@ -2009,22 +1855,22 @@
         chips += "<span class=\"chip hot\">⚠ Vallox ei ole yhteydessä Valloxin pilveen" + (ls && !isNaN(ls) ? " (viimeksi nähty klo " + String(ls.getHours()).padStart(2, "0") + "." + String(ls.getMinutes()).padStart(2, "0") + ")" : "") + " – komentoa ei voi lähettää</span>";
       }
       if (vx.pending && vx.pending.profile) chips += "<span class=\"chip\">⏳ Jonossa: " + esc(VX_FI[vx.pending.profile] || vx.pending.profile) + " – asetetaan kun Vallox palaa</span>";
-      document.getElementById("vxChips").innerHTML = chips;
+      gid("vxChips").innerHTML = chips;
       document.querySelectorAll("#valloxCard [data-vx]").forEach(function (b) {
         var p = b.getAttribute("data-vx");
         b.className = "btn prof" + (p === prof ? ((p === "boost" || p === "fireplace") ? " warm-on" : " on") : "");
       });
-      document.getElementById("vxHint").textContent = _climErr
+      gid("vxHint").textContent = _climErr
         ? "Päivitys epäonnistui (" + _climErr + ") · näytetään " + ageLabel(CLIM._at)
         : (_vxPending ? "Profiili vaihtuu — Vallox-pilvi päivittyy viiveellä." : "Päivitetty " + ageLabel(CLIM._at));
     } else {
       vchip.textContent = vxErr ? "Ei yhteyttä" : "Haetaan…";
       vchip.className = "chip";
-      ["vxSupply", "vxExtract", "vxOutdoor", "vxExhaust"].forEach(function (id) { document.getElementById(id).textContent = "—°"; });
-      document.getElementById("vxCo2").textContent = "—"; document.getElementById("vxCo2").className = "m-val";
-      document.getElementById("vxRh").textContent = "—";
-      document.getElementById("vxChips").innerHTML = "";
-      document.getElementById("vxHint").textContent = vxErr ? ("Vallox ei vastaa: " + vxErr) : "Haetaan tilaa…";
+      ["vxSupply", "vxExtract", "vxOutdoor", "vxExhaust"].forEach(function (id) { gid(id).textContent = "—°"; });
+      gid("vxCo2").textContent = "—"; gid("vxCo2").className = "m-val";
+      gid("vxRh").textContent = "—";
+      gid("vxChips").innerHTML = "";
+      gid("vxHint").textContent = vxErr ? ("Vallox ei vastaa: " + vxErr) : "Haetaan tilaa…";
     }
   }
 
@@ -2562,8 +2408,8 @@
     }
   }, HIST_REFRESH_MS);
 
-  document.getElementById("settingsToggle").addEventListener("click", function () {
-    var panel = document.getElementById("settingsPanel");
+  gid("settingsToggle").addEventListener("click", function () {
+    var panel = gid("settingsPanel");
     var open = panel.hidden;
     panel.hidden = !open;
     this.setAttribute("aria-expanded", open ? "true" : "false");
@@ -2572,14 +2418,14 @@
   var _started = false;
   function showLogin(msg, kind) {
     document.body.classList.add("locked");
-    var err = document.getElementById("loginErr");
+    var err = gid("loginErr");
     err.textContent = msg || "";
     err.className = "login-err" + (kind === "info" ? " info" : "");
-    document.getElementById("loginBtn").disabled = false;
-    document.getElementById("loginBtn").textContent = "Kirjaudu";
+    gid("loginBtn").disabled = false;
+    gid("loginBtn").textContent = "Kirjaudu";
     setLive(false, "Kirjaudu");
     refreshHint();
-    setTimeout(function () { try { document.getElementById("loginPw").focus(); } catch (e) {} }, 50);
+    setTimeout(function () { try { gid("loginPw").focus(); } catch (e) {} }, 50);
   }
   function unlock() {
     document.body.classList.remove("locked");
@@ -2591,13 +2437,13 @@
     var m = Math.ceil(Number(sec || 0) / 60);
     return m <= 1 ? "noin minuutiksi" : m + " minuutiksi";
   }
-  document.getElementById("loginForm").addEventListener("submit", function (ev) {
+  gid("loginForm").addEventListener("submit", function (ev) {
     ev.preventDefault();
-    var pwEl = document.getElementById("loginPw");
+    var pwEl = gid("loginPw");
     var pw = pwEl.value;
-    var remember = document.getElementById("loginRemember").checked;
-    var err = document.getElementById("loginErr");
-    var btn = document.getElementById("loginBtn");
+    var remember = gid("loginRemember").checked;
+    var err = gid("loginErr");
+    var btn = gid("loginBtn");
     if (!pw) { err.className = "login-err"; err.textContent = "Kirjoita salasana."; pwEl.focus(); return; }
     btn.disabled = true; btn.textContent = "Kirjaudutaan…";
     err.className = "login-err info"; err.textContent = "";
@@ -2634,7 +2480,7 @@
       btn.disabled = false; btn.textContent = "Kirjaudu";
     });
   });
-  document.getElementById("logoutBtn").addEventListener("click", function () {
+  gid("logoutBtn").addEventListener("click", function () {
     var s0 = sessRead();
     if (s0) {
       fetch(WORKER_URL + "/logout", { method: "POST", mode: "cors", cache: "no-store", headers: { "Authorization": "Bearer " + s0.token } }).catch(function () {});
@@ -2643,12 +2489,12 @@
     DATA = null; CLIM = null; ENERGY = null; HIST = {}; LIVE.length = 0;
     COST = { day: null, week: null, month: null, spotNow: null, spotAvg: null };
     Object.keys(CH_OPEN).forEach(closeChart);
-    document.getElementById("settingsPanel").hidden = true;
-    document.getElementById("settingsToggle").setAttribute("aria-expanded", "false");
+    gid("settingsPanel").hidden = true;
+    gid("settingsToggle").setAttribute("aria-expanded", "false");
     paint(); paintCost();
     showLogin("Kirjauduit ulos.", "info");
   });
-  document.getElementById("refreshNow").addEventListener("click", function () {
+  gid("refreshNow").addEventListener("click", function () {
     pull();
     if (!_climLast || Date.now() - _climLast > 15000) climPull(true);
     toast("Päivitetään…");
@@ -2678,39 +2524,10 @@
     else if (action === "presence") runPresence(t.getAttribute("data-target"));
   });
 
-  document.getElementById("ilpEv").addEventListener("click", function () {
-    var l = document.getElementById("ilpEvList"), open = l.hidden;
-    l.hidden = !open; this.setAttribute("aria-expanded", open ? "true" : "false");
-    this.querySelector(".ilp-ev-more").textContent = open ? "Piilota historia ▴" : "Näytä historia ▾";
-  });
-  (function () {
-    var btn = document.getElementById("moreToggle"), box = document.getElementById("moreBox");
-    function setMore(open) {
-      box.hidden = !open; btn.setAttribute("aria-expanded", open ? "true" : "false");
-      btn.querySelector("span").textContent = open ? "Näytä vähemmän" : "Näytä lisää";
-      try { localStorage.setItem("mokkiMore", open ? "1" : "0"); } catch (e) {}
-      if (open) { refreshCosts(false); if (typeof climPull === "function") climPull(false); }
-    }
-    btn.addEventListener("click", function () { setMore(box.hidden); });
-    var saved = null; try { saved = localStorage.getItem("mokkiMore"); } catch (e) {}
-    if (saved === "1") { box.hidden = false; btn.setAttribute("aria-expanded", "true"); btn.querySelector("span").textContent = "Näytä vähemmän"; }
-  })();
 
 
-  // ---------- Automaatio, säästöasetukset, takka, turvallisuus ----------
-  var AUTO = { plan: null, settings: null, health: null, alerts: null, fire: null };
-  var MAIN_SET = ["ilpHomeC", "homeMinC", "homeSetbackMinSnt", "homeTopHours", "awayBaseC", "awayExtraSnt", "awayMinC", "frostC"];
-  var DEV_FI = { floor: "Lattialämmitys", radiator: "Patterit", trace: "Saattolämmitys", ilp: "Lämpöpumppu", vallox: "Ilmanvaihto" };
-  var VXP_FI = { home: "kotona", away: "poissa", boost: "tehostus", fireplace: "takkatoiminto", adaptive: "adaptiivinen" };
-  function fmtNum(v, st) { var d = st && st < 1 ? 1 : 0; return String((Math.round(v * 10) / 10).toFixed(d)).replace(".", ","); }
-  function tgtTxt(dev, t) {
-    if (t == null) return "ei muutosta";
-    if (dev === "floor" || dev === "radiator") return t ? "säästö päälle (pienemmälle)" : "normaali lämpö";
-    if (dev === "trace") return t ? "päälle" : "pois";
-    if (dev === "ilp") return t.on === false ? "pois päältä" : "lämmitys " + t.setC + " °C";
-    if (dev === "vallox") return VXP_FI[t] || t;
-    return JSON.stringify(t);
-  }
+  // ---------- Varoitusnauhat + takka (automaatio, asetukset, lokit ja hälytyslistat ovat sivulla mokki-asetukset.html) ----------
+  var AUTO = { plan: null, health: null, alerts: null, fire: null };
   function hhmm(iso) { try { return new Date(iso).toLocaleString("fi-FI", { timeZone: "Europe/Helsinki", weekday: "short", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
   function paintBanners() {
     var h = AUTO.health, p = AUTO.plan && AUTO.plan.plan, out = [];
@@ -2720,20 +2537,20 @@
     al.forEach(function (a) { out.push({ c: "red", ic: "🚨", t: a.text, s: a.since ? "Alkoi " + hhmm(a.since) : "" }); });
     var em = AUTO.alerts && AUTO.alerts.email && AUTO.alerts.email.active;
     if (em && em.outage) out.push({ c: "red", ic: "⚡", t: "Mökin laitteet eivät vastaa", s: (em.outage.why || "") + " – alkoi " + hhmm(new Date(em.outage.since).toISOString()) });
-    document.getElementById("banners").innerHTML = out.map(function (b) {
+    gid("banners").innerHTML = out.map(function (b) {
       return '<div class="warn-banner ' + b.c + '"><span class="wb-ic">' + b.ic + '</span><span>' + esc(b.t) + (b.s ? '<span class="wb-sub">' + esc(b.s) + '</span>' : '') + '</span></div>';
     }).join("");
   }
   function paintFire() {
-    var f = AUTO.fire || {}, b = document.getElementById("fireBtn");
+    var f = AUTO.fire || {}, b = gid("fireBtn");
     b.classList.toggle("on", !!f.manual); b.classList.toggle("sug", !f.manual && !!f.detected);
     b.setAttribute("aria-pressed", f.manual ? "true" : "false");
-    var big = document.getElementById("fireBig"), sub = document.getElementById("fireSub");
+    var big = gid("fireBig"), sub = gid("fireSub");
     if (f.manual) { big.textContent = "Takka päällä (käsin)"; sub.textContent = "Päättyy itsestään " + hhmm(f.until) + ". Paina, kun takka on sammunut."; }
     else if (f.detected) { big.textContent = "Takka päällä? (tunnistettu)"; sub.textContent = "Varmuus " + Math.round((f.confidence || 0) * 100) + " % – " + (f.why || "") + ". Paina, jos takka on päällä."; }
     else { big.textContent = "Takka"; sub.textContent = "Paina, kun sytytät takan"; }
   }
-  document.getElementById("fireBtn").addEventListener("click", function () {
+  gid("fireBtn").addEventListener("click", function () {
     var f = AUTO.fire || {}, on = !f.manual;
     var h = (AUTO.settings && AUTO.settings.values && AUTO.settings.values.fireHours) || 4;
     if (!window.confirm(on ? "🔥 Takka päälle?\n\n• Ilmanvaihto ei mene tehostukselle eikä poissa-tilaan\n• Lämmitystä voidaan vähentää, koska takka lämmittää\n• Päättyy itsestään " + h + " tunnin päästä" : "Takka on sammunut?\n\nLämmitys ja ilmanvaihto palaavat tavalliseen.")) return;
@@ -2741,186 +2558,20 @@
   });
   function loadFire() { return api("/fireplace").then(function (r) { AUTO.fire = r; paintFire(); }).catch(function () {}); }
 
-  function paintPlan() {
-    var d = AUTO.plan; if (!d || !d.plan) return;
-    var p = d.plan;
-    document.getElementById("autoLine").lastChild.textContent = d.dryRun ? "Automaatio: koeajo – ei ohjaa laitteita" : "Automaatio: OHJAA LAITTEITA";
-    document.getElementById("autoWhen").textContent = "Laskettu " + hhmm(p.generatedAt) + " · tila: " + ((d.occupancy && d.occupancy.mode) === "away" ? "poissa" : (d.occupancy && d.occupancy.mode) === "home" ? "kotona" : ((d.occupancy && d.occupancy.mode) || "?")) + (p.inputs && p.inputs.spotNow != null ? " · hinta nyt " + fmtNum(p.inputs.spotNow, 0.1) + " snt" : "") + (p.fireplace && p.fireplace.on ? " · 🔥 takka" : "");
-    var inp = p.inputs || {};
-    var sensEl = document.getElementById("autoSensor");
-    if (sensEl) {
-      sensEl.textContent = "🌡️ Mökin lämpötila (Shelly, sängyn takana): " + (inp.indoorPrimaryC != null ? fmtNum(inp.indoorPrimaryC, 0.1) + " °C" : "—");
-    }
-    var trEl = document.getElementById("autoTrace"), tr = p.devices && p.devices.trace, tri = p.inputs || {};
-    if (trEl) {
-      if (tr && (tr.tC != null || tri.traceT != null || tr.reason)) {
-        trEl.hidden = false;
-        var ttxt = (tr.tC != null ? tr.tC : tri.traceT);
-        trEl.textContent = "❄️ Saatto: T " + (ttxt != null ? fmtNum(ttxt, 0.1) + " °C" : "—")
-          + (tr.src || tri.traceSrc ? " (" + (tr.src || tri.traceSrc) + ")" : "")
-          + (tr.bandLabel || tri.traceBandLabel ? " · " + (tr.bandLabel || tri.traceBandLabel) : "")
-          + (tr.onMin != null ? " · " + (tr.onMin >= 60 ? "aina päällä" : (tr.onMin <= 0 ? "pois" : tr.onMin + " min/h")) : "");
-      } else trEl.hidden = true;
-    }
-    var hnEl = document.getElementById("autoHomeNight"), hn = p.devices && p.devices.ilp && p.devices.ilp.homeNight;
-    if (hnEl) {
-      var ha = p.devices && p.devices.ilp && p.devices.ilp.homeAlwaysOn;
-      if (ha && ha.active) { hnEl.hidden = false; hnEl.textContent = (ha.period === "päivä" ? "🏠 Kotona-päiväsääntö PÄÄLLÄ: " : "🌙 Kotona-yösääntö PÄÄLLÄ: ") + (ha.text || "lämpöpumppu päällä") + (ha.outdoorAssumed ? " (ulkolämpö puuttuu → oletettu kylmä)" : ""); }
-      else if (hn && hn.active) { hnEl.hidden = false; hnEl.textContent = "🌙 Kotona-yösääntö PÄÄLLÄ: " + (hn.text || "lämpöpumppu päällä koko yön") + (hn.outdoorAssumed ? " (ulkolämpö puuttuu → oletettu kylmä)" : ""); }
-      else hnEl.hidden = true;
-    }
-    var items = Object.keys(p.devices || {}).map(function (k) { var it = p.devices[k]; return { k: k, it: it }; });
-    document.getElementById("planNow").innerHTML = items.map(function (x) {
-      var it = x.it;
-      return '<li><span class="pl-what">' + (it.change ? "➜ " : "✓ ") + esc(DEV_FI[x.k] || it.name || x.k) + ": " + esc(it.change ? tgtTxt(x.k, it.target) : "pysyy ennallaan") + '</span><span class="pl-why">' + esc(it.reason || "") + '</span></li>';
-    }).join("") || "<li>Ei toimintoja</li>";
-    var ah = d.ahead || [];
-    document.getElementById("planAhead").innerHTML = ah.slice(0, 12).map(function (a) {
-      var sv = a.floor || a.radiator;
-      return '<div class="ah' + (sv ? ' sv' : '') + '"><b>klo ' + esc(String(a.hour).padStart(2, "0")) + '</b>' + (a.spot != null ? fmtNum(a.spot, 0.1) + " snt<br>" : "") + (sv ? "säästö" : "normaali") + (a.ilp === "off" ? "<br>ILP pois" : a.ilp != null ? "<br>ILP " + a.ilp + "°" : "") + '</div>';
-    }).join("") || '<div class="hint">Ei hintatietoja tuleville tunneille.</div>';
-    var dl = (d.drylog || []).filter(function (e) { return e.actions && e.actions.length; });
-    document.getElementById("drylogList").innerHTML = dl.slice(0, 60).map(function (e) {
-      return '<li><span class="pl-t">' + esc(hhmm(e.t)) + '</span>' + e.actions.map(function (a) { return '<span class="pl-what">' + esc(DEV_FI[a.device] || a.device) + ": " + esc(tgtTxt(a.device, a.to)) + '</span><span class="pl-why">' + esc(a.reason || "") + '</span>'; }).join("") + '</li>';
-    }).join("") || "<li>Ei vielä kirjauksia (koeajo kirjaa 15 min välein).</li>";
-  }
-  var _setTimer = null, _setPending = {};
-  function setRowHtml(k, sc, v) {
-    if (sc.type === "string") {
-      var defS = AUTO.settings.defaults[k];
-      return '<div class="set-row" data-k="' + k + '"><div class="set-name">' + esc(sc.fi) + '<small>oletus ' + esc(String(defS || "")) + '</small></div>' +
-        '<div class="sv">' + esc(String(v == null ? "" : v)) + '</div></div>';
-    }
-    var isBool = sc.min === 0 && sc.max === 1 && sc.step === 1 && !sc.unit;
-    var val = isBool ? (v ? "Kyllä" : "Ei") : fmtNum(v, sc.step) + (sc.unit ? "<small>" + esc(sc.unit) + "</small>" : "");
-    var def = AUTO.settings.defaults[k];
-    return '<div class="set-row" data-k="' + k + '"><div class="set-name">' + esc(sc.fi) + '<small>oletus ' + esc(isBool ? (def ? "kyllä" : "ei") : fmtNum(def, sc.step) + " " + sc.unit) + ' · ' + esc(isBool ? "" : fmtNum(sc.min, sc.step) + "–" + fmtNum(sc.max, sc.step)) + '</small></div>' +
-      '<div class="stepper"><button type="button" data-step="-1" aria-label="Vähemmän">−</button><span class="sv">' + val + '</span><button type="button" data-step="1" aria-label="Enemmän">+</button></div></div>';
-  }
-  function paintSettings() {
-    var S = AUTO.settings; if (!S) return;
-    var keys = Object.keys(S.schema);
-    document.getElementById("setMain").innerHTML = MAIN_SET.filter(function (k) { return S.schema[k]; }).map(function (k) { return setRowHtml(k, S.schema[k], S.values[k]); }).join("");
-    document.getElementById("setMore").innerHTML = keys.filter(function (k) { return MAIN_SET.indexOf(k) < 0; }).map(function (k) { return setRowHtml(k, S.schema[k], S.values[k]); }).join("");
-    Array.prototype.forEach.call(document.querySelectorAll("[data-s]"), function (el) { var k = el.getAttribute("data-s"); if (S.values[k] != null && S.schema[k] && S.schema[k].type !== "string") el.textContent = fmtNum(S.values[k], S.schema[k].step); });
-    var rw = document.getElementById("ruleHomeOnWhen");
-    if (rw) { var nOn = Number(S.values.ilpHomeNightOnBelowOutdoorC != null ? S.values.ilpHomeNightOnBelowOutdoorC : 20) > -30, dOn = Number(S.values.ilpHomeDayOnBelowOutdoorC != null ? S.values.ilpHomeDayOnBelowOutdoorC : 20) > -30;
-      rw.textContent = nOn && dOn ? "koko vuorokauden" : nOn ? "yöllä (päiväsääntö pois käytöstä)" : dOn ? "päivällä (yösääntö pois käytöstä)" : "– molemmat säännöt pois käytöstä"; }
-    if (S.relayNote) document.getElementById("relayNote").textContent = S.relayNote;
-  }
-  document.getElementById("saveCard").addEventListener("click", function (ev) {
-    var b = ev.target.closest("[data-step]"); if (!b || !AUTO.settings) return;
-    var row = b.closest(".set-row"), k = row.getAttribute("data-k"), sc = AUTO.settings.schema[k];
-    if (!sc || sc.type === "string") return;
-    var v = Math.round((Number(AUTO.settings.values[k]) + Number(b.getAttribute("data-step")) * sc.step) * 100) / 100;
-    if (v < sc.min || v > sc.max) { toast("Raja: " + fmtNum(sc.min, sc.step) + "–" + fmtNum(sc.max, sc.step) + " " + sc.unit, "err", 2500); return; }
-    AUTO.settings.values[k] = v; _setPending[k] = v;
-    row.outerHTML = setRowHtml(k, sc, v);
-    var r2 = document.querySelector('.set-row[data-k="' + k + '"]'); if (r2) r2.classList.add("changed");
-    clearTimeout(_setTimer);
-    _setTimer = setTimeout(function () {
-      var vals = _setPending; _setPending = {};
-      api("/settings", { values: vals }).then(function (r) { AUTO.settings.values = r.values || AUTO.settings.values; paintSettings(); toast("✓ Tallennettu", "ok", 2000); loadAuto(true); })
-        .catch(function (e) { toast("Ei tallentunut: " + e.message, "err", 5000); loadSettingsUi(); });
-    }, 900);
-  });
-  document.getElementById("setReset").addEventListener("click", function () {
-    if (!window.confirm("Palautetaanko kaikki säästöasetukset oletuksiin?")) return;
-    api("/settings", { reset: true }).then(function (r) { AUTO.settings.values = r.values; paintSettings(); toast("✓ Oletukset palautettu", "ok", 2500); }).catch(function (e) { toast(e.message, "err", 5000); });
-  });
-  document.getElementById("mailTest").addEventListener("click", function () {
-    toast("Lähetetään testiviesti…", null, 8000);
-    api("/alerts/test", {}).then(function (r) { toast("✓ Testiviesti lähetetty: " + r.to, "ok", 5000); loadAlerts(); }).catch(function (e) { toast("Ei lähtenyt: " + e.message, "err", 8000); });
-  });
-  function loadSettingsUi() { return api("/settings").then(function (r) { AUTO.settings = r; paintSettings(); }).catch(function () {}); }
-  function paintAlerts() {
-    var a = AUTO.alerts; if (!a) return;
-    var em = a.email || {};
-    document.getElementById("mailInfo").textContent = em.configured ? "Hälytykset sähköpostiin: " + em.to + " (sijainti häiriökarttaa varten: " + em.cabinLocation + ")" : "Sähköpostia ei ole vielä otettu käyttöön (palvelun avain puuttuu). Hälytykset näkyvät tällä sivulla.";
-    var rows = [];
-    (em.log || []).forEach(function (x) { rows.push({ t: x.t, s: (x.ok ? "✉️ " : "⚠️ ") + x.subj + (x.ok ? "" : " – ei lähtenyt: " + (x.error || "")) }); });
-    (a.log || []).forEach(function (x) { rows.push({ t: x.t, s: (x.state === "alkoi" ? "🚨 " : "✓ ") + x.text + " (" + x.state + ")" }); });
-    rows.sort(function (x, y) { return x.t < y.t ? 1 : -1; });
-    document.getElementById("alertList").innerHTML = rows.slice(0, 40).map(function (r) { return "<li><b>" + esc(hhmm(r.t)) + "</b> " + esc(r.s) + "</li>"; }).join("") || "<li>Ei hälytyksiä.</li>";
-  }
-  function loadAlerts() { return api("/alerts").then(function (r) { AUTO.alerts = r; paintAlerts(); paintBanners(); }).catch(function () {}); }
+  function loadAlerts() { return api("/alerts").then(function (r) { AUTO.alerts = r; paintBanners(); }).catch(function () {}); }
   function loadAuto(refresh) {
     return Promise.all([
-      api("/plan" + (refresh ? "?refresh=1&log=120" : "?log=120")).then(function (r) { AUTO.plan = r; paintPlan(); }).catch(function () {}),
+      api("/plan" + (refresh ? "?refresh=1&log=1" : "?log=1")).then(function (r) { AUTO.plan = r; }).catch(function () {}),
       api("/health").then(function (r) { AUTO.health = r; }).catch(function () {}),
     ]).then(paintBanners);
   }
-
-  // ---------- Liiketunnistin tie (GET /motion, loki palvelimen KV:ssä) ----------
-  var MOTION = null;
-  function hkiHm(iso) { try { return new Date(iso).toLocaleTimeString("fi-FI", { timeZone: "Europe/Helsinki", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
-  function hkiDay(iso) {
-    var d = new Date(iso), f = function (x) { return new Date(x).toLocaleDateString("fi-FI", { timeZone: "Europe/Helsinki" }); };
-    if (f(d) === f(Date.now())) return "tänään";
-    if (f(d) === f(Date.now() - 86400000)) return "eilen";
-    return d.toLocaleDateString("fi-FI", { timeZone: "Europe/Helsinki", weekday: "short", day: "numeric", month: "numeric" });
-  }
-  function paintMotion() {
-    var m = MOTION, el = document.getElementById("motionTxt"), btn = document.getElementById("motionLine");
-    if (!m) return;
-    btn.classList.toggle("now", !!m.active);
-    if (m.active) el.textContent = "Liikettä nyt (tie) – alkoi klo " + hkiHm(m.cur.start);
-    else if (m.last) el.textContent = "Liikettä viimeksi " + (hkiDay(m.last) === "tänään" ? "" : hkiDay(m.last) + " ") + "klo " + hkiHm(m.last) + " (tie)";
-    else el.textContent = "Liike (tie): ei havaintoja vielä";
-    var ev = m.events || [];
-    document.getElementById("motionList").innerHTML = ev.slice(0, 20).map(function (e) {
-      var guess = e.kind !== "liike";
-      var dur = e.end ? Math.round((Date.parse(e.end) - Date.parse(e.start)) / 60000) : null;
-      return "<li>" + (guess ? "❔ " : "🚶 ") + esc(hkiDay(e.start)) + " klo " + esc(hkiHm(e.start)) + (e.end && e.end !== e.start ? "–" + esc(hkiHm(e.end)) : !e.end ? " – jatkuu" : "") +
-        " <small>" + (guess ? "lyhyt pulssi? (arvio)" : dur != null ? (dur < 1 ? "alle 1 min" : dur + " min") : "") + "</small></li>";
-    }).join("") + '<li><small>' + esc(m.note || "") + "</small></li>";
-  }
-  function loadMotion() { return api("/motion").then(function (r) { MOTION = r; paintMotion(); }).catch(function () {}); }
-  document.getElementById("motionLine").addEventListener("click", function () {
-    var l = document.getElementById("motionList"), open = l.hidden;
-    l.hidden = !open; this.setAttribute("aria-expanded", open ? "true" : "false");
-    this.querySelector(".m-more").textContent = open ? "Piilota ▴" : "Näytä ▾";
-    if (open) loadMotion();
-  });
-  // ---------- Ulkovalojen tapahtumat (GET /lights/log) ----------
-  function paintLightLog(r) {
-    var ev = (r && r.events) || [], src = (r && r.sources) || {}, st = (r && r.state) || {};
-    var now = Object.keys(st).map(function (k) { return k + " " + (st[k].on ? "päällä" + (st[k].b != null ? " " + st[k].b + " %" : "") : "pois"); }).join(" · ");
-    document.getElementById("lightLogTxt").textContent = "Ulkovalojen tapahtumat" + (now ? " – " + now : "");
-    document.getElementById("lightLogList").innerHTML = (ev.length ? ev.slice(0, 30).map(function (e) {
-      var when = esc(hkiDay(e.t)) + " klo " + esc(hkiHm(e.t)), what;
-      if (e.kind === "valo") what = (e.on ? "💡 " : "⚫ ") + esc(e.name) + " " + (e.on ? "päälle" + (e.b != null ? " " + e.b + " %" : "") : "pois") +
-        " <small>" + esc(e.src ? (src[e.src] ? src[e.src] + " (" + e.src + ")" : e.src) : "lähde ?") + (e.why ? " – " + esc(e.why) + (e.ok === false ? " epäonnistui" : "") : "") + "</small>";
-      else what = (e.kind === "tila" ? "🏠 Tila " : "🎬 Kohtaus ") + esc(e.name || "") + " <small>" + esc(e.src || "") + (e.ok === false ? " – epäonnistui" : "") + "</small>";
-      return "<li>" + when + " " + what + "</li>";
-    }).join("") : "<li><small>Ei tapahtumia vielä (loki alkoi 12.10.2026).</small></li>") + "<li><small>" + esc((r && r.note) || "") + "</small></li>";
-  }
-  // ---------- CO₂ nousu → Kotona (GET /co2/auto) ----------
-  function loadCo2Auto() {
-    return api("/co2/auto").then(function (r) {
-      var s = r.settings || {}, d = r.detector || {}, el = document.getElementById("co2AutoTxt");
-      var txt = "CO₂ → Kotona: " + (s.co2AutoHome == 1 ? "käytössä" : "pois käytöstä") + " (nousu ≥ " + s.co2RisePpm + " ppm ja ≥ " + s.co2MinPpm + " ppm, 2 mittausta, vain Poissa-tilasta)";
-      if (d.cur != null) txt += " · nyt " + d.cur + " ppm" + (d.base != null ? " (taso " + d.base + ")" : "");
-      if (d.why) txt += " · " + d.why;
-      if (r.last && r.last.at) txt += " · viimeksi " + hkiDay(r.last.at) + " klo " + hkiHm(r.last.at);
-      el.textContent = txt;
-    }).catch(function () {});
-  }
-  function loadLightLog() { return api("/lights/log?n=30").then(paintLightLog).catch(function () {}); }
-  document.getElementById("lightLogLine").addEventListener("click", function () {
-    var l = document.getElementById("lightLogList"), open = l.hidden;
-    l.hidden = !open; this.setAttribute("aria-expanded", open ? "true" : "false");
-    this.querySelector(".m-more").textContent = open ? "Piilota ▴" : "Näytä ▾";
-    if (open) loadLightLog();
-  });
   function startAuto() {
-    loadLightLog(); loadCo2Auto();
-    loadAuto(false); loadSettingsUi(); loadFire(); loadAlerts(); loadMotion();
-    setInterval(function () { if (!document.hidden) loadMotion(); }, 60000);
+    loadAuto(false); loadFire(); loadAlerts();
     setInterval(function () { if (!document.hidden) { loadAuto(false); loadFire(); loadAlerts(); } }, 120000);
   }
   function startDashboard() {
     planInit();
+    sparkLoad(); setInterval(function () { if (!document.hidden) sparkLoad(); }, 300000);
     startAuto();
     paint();
     pull();
@@ -2947,7 +2598,7 @@
     var ua = navigator.userAgent || "";
     var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     var isAndroid = /Android/i.test(ua);
-    var a = document.getElementById("camOpen"), stores = document.getElementById("camStores");
+    var a = gid("camOpen"), stores = gid("camStores");
     if (!a) return;
     if (isAndroid) {
       a.href = "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.mm.android.DMSS;S.browser_fallback_url=" + encodeURIComponent(PLAY) + ";end";
@@ -2965,7 +2616,7 @@
       });
     } else {
       a.href = IOS_STORE; a.target = "_blank";
-      document.getElementById("camCap").textContent = "Live-kuva DMSS-sovelluksessa (puhelin) · Mökki Räisä";
+      gid("camCap").textContent = "Live-kuva DMSS-sovelluksessa (puhelin) · Mökki Räisä";
     }
   })();
 
@@ -2981,14 +2632,14 @@
   function hkiHour() { return Number(new Intl.DateTimeFormat("fi-FI", { timeZone: "Europe/Helsinki", hour: "2-digit", hour12: false }).format(new Date())) % 24; }
   function wcNightRule() { var h = hkiHour(); return !!(PRESENCE && PRESENCE.mode === "home") && (h >= 22 || h < 7); }
   function paintAllOffHint() {
-    var h = document.getElementById("allOffHint"); if (!h) return;
+    var h = gid("allOffHint"); if (!h) return;
     var wcOn = !!(DATA && (DATA.lightsOn || []).indexOf("WC peili") >= 0);
     h.hidden = !wcNightRule();
     h.textContent = wcOn ? "🌙 WC:n yövalo jää päälle (10 %)" : "🌙 Yöllä WC:n yövalo jäisi päälle (10 %), nyt se on jo pois";
   }
   function allLightsOff() {
     if (_allOffBusy) return;
-    var btn = document.getElementById("allOffBtn");
+    var btn = gid("allOffBtn");
     var night = wcNightRule();
     var known = !!(DATA && DATA.updated);
     var onSet = {}; ((DATA && DATA.lightsOn) || []).forEach(function (n) { onSet[n] = true; });
@@ -3026,7 +2677,7 @@
       setTimeout(pull, 1500);
     });
   }
-  document.getElementById("allOffBtn").addEventListener("click", allLightsOff);
+  gid("allOffBtn").addEventListener("click", allLightsOff);
 
   // ---------- Kirkkaus liukusäätimellä (listassa; pohjakuvassa painallus pohjassa → liukusäädin) ----------
   // Palvelin: POST /shelly/set {id, channel, on:true, brightness 1..100, kind:"light"} – vain himmentimet (ALLOW kind "light").
@@ -3056,7 +2707,7 @@
     }, delay == null ? 300 : delay);
   }
   (function () {
-    var grid = document.getElementById("lightGrid");
+    var grid = gid("lightGrid");
     function label(inp) {
       var v = Number(inp.value), pct = inp.parentNode.querySelector(".lt-pct");
       inp.style.setProperty("--v", v + "%");
@@ -3076,6 +2727,38 @@
       grid.addEventListener(evn, function () { clearTimeout(_dimDragT); _dimDragT = setTimeout(function () { _dimDrag = false; }, 900); }, { passive: true });
     });
   })();
+
+  // ---------- Sähkökortin pikkukäyrä: tämän päivän tuntiteho (GET /history, ei uusia reittejä) ----------
+  var _sparkBusy = false, _sparkDrawn = false;
+  function hkiDH(t) { var o = {}; new Intl.DateTimeFormat("fi-FI", { timeZone: "Europe/Helsinki", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hour12: false }).formatToParts(new Date(t)).forEach(function (x) { o[x.type] = x.value; }); return { d: o.year + "-" + o.month + "-" + o.day, h: Number(o.hour) % 24 }; }
+  function sparkLoad() {
+    if (_sparkBusy || !hasSession()) return; _sparkBusy = true;
+    api("/history?h=24").then(function (h) {
+      var now = hkiDH(Date.now()), acc = {};
+      function add(t, p) { var x = hkiDH(t); if (x.d !== now.d || p == null || isNaN(p)) return; (acc[x.h] = acc[x.h] || []).push(Number(p)); }
+      ((h.backfill && h.backfill.power) || []).forEach(function (r) { var t = Array.isArray(r) ? r[0] : r.t, p = Array.isArray(r) ? r[1] : (r.p != null ? r.p : r.w); if (t != null) add(Number(t), p); });
+      (h.samples || []).forEach(function (x) { add(x.t, x.p); });
+      var pts = []; for (var i = 0; i <= now.h; i++) if (acc[i]) pts.push({ h: i, v: acc[i].reduce(function (a, b) { return a + b; }, 0) / acc[i].length / 1000 });
+      drawSpark(pts, now.h);
+    }).catch(function () {}).finally(function () { _sparkBusy = false; });
+  }
+  function drawSpark(pts, nowH) {
+    var svg = gid("enSpark");
+    if (pts.length < 2) { svg.innerHTML = '<text x="110" y="36" text-anchor="middle" style="fill:#98a1ae;font-size:11px">kertyy tunneittain</text>'; return; }
+    var W = 220, H = 64, pad = 6, mx = Math.max.apply(null, pts.map(function (p) { return p.v; }).concat([0.5])) * 1.1;
+    var X = function (h) { return pad + (W - 2 * pad) * h / Math.max(nowH, 1); }, Y = function (v) { return H - pad - (H - 2 * pad) * v / mx; };
+    var d = "", last = pts[pts.length - 1];
+    pts.forEach(function (p, i) {
+      if (!i) { d = "M" + X(p.h).toFixed(1) + "," + Y(p.v).toFixed(1); return; }
+      var q = pts[i - 1], cx = (X(q.h) + X(p.h)) / 2;
+      d += " C" + cx.toFixed(1) + "," + Y(q.v).toFixed(1) + " " + cx.toFixed(1) + "," + Y(p.v).toFixed(1) + " " + X(p.h).toFixed(1) + "," + Y(p.v).toFixed(1);
+    });
+    var area = d + " L" + X(last.h).toFixed(1) + "," + (H - pad) + " L" + X(pts[0].h).toFixed(1) + "," + (H - pad) + " Z";
+    svg.innerHTML = '<defs><linearGradient id="spg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3c36a" stop-opacity=".38"/><stop offset="1" stop-color="#e3c36a" stop-opacity="0"/></linearGradient></defs>' +
+      '<path d="' + area + '" fill="url(#spg)"' + (_sparkDrawn ? "" : ' class="sp-in"') + '/><path d="' + d + '" fill="none" stroke="#e3c36a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"' + (_sparkDrawn ? "" : ' class="sp-line"') + '/>' +
+      '<circle cx="' + X(last.h).toFixed(1) + '" cy="' + Y(last.v).toFixed(1) + '" r="3.2" fill="#fff6d6"/><circle class="sp-pulse" cx="' + X(last.h).toFixed(1) + '" cy="' + Y(last.v).toFixed(1) + '" r="3.2" fill="none" stroke="#e3c36a"/>';
+    _sparkDrawn = true;
+  }
   refreshHint();
   if (hasSession()) unlock(); else showLogin("");
 })();

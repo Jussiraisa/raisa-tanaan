@@ -338,7 +338,7 @@ body.locked #login{display:grid}
       <button class="chip t svgonly" id="cTop" aria-pressed="false"><span class="ic" aria-hidden="true">🔝</span><span class="tx">Ylhäältä</span><span class="st"></span></button>
       <button class="chip t act svgonly" id="cRot"><span class="ic" aria-hidden="true">↻</span><span class="tx">Käännä</span></button>
     </div>
-    <p class="n3d" id="n3d">3D-malli on vain katselua: se näyttää mökin valojen oikean tilan, mutta ei ohjaa niitä. Valot ohjataan listasta ja tilannekorteista.</p>
+    <p class="n3d" id="n3d">Napauta mallissa valoa tai alapalkin painiketta (Ulkovalot, Rappuset, Ranta, Olohuone), niin se kytkeytyy päälle tai pois – malli näyttää valojen oikean tilan. Katto-painike näyttää sisätilat. Sauna ja sähköauton lataus eivät ole ohjattavissa täältä.</p>
   </div>
   <div class="side">
     <div class="card"><h2>Lämpötilat ja sähkö</h2><div id="clim"><p class="note">Ladataan…</p></div></div>
@@ -1884,8 +1884,31 @@ else if (sessRead()) startLive();
 else { lock(""); parseStatus(demoPayload()); paintAll(); }
 
 /* ================= 3D-malli (mokki-3d.html) – näyttää oikeat valotilat, EI lähetä komentoja ================= */
-var M3D = false, F3D = null, F3D_READY = false, F3D_T = 0, LAST3 = "", V3_CUR = "Yleiskuva", SNOW_PREF = lsGet("mokkiPohjaLumi");   // SNOW_PREF: "1" | "0" | null = auto (talvi)
-var V3_NAMES = ["Yleiskuva", "Järveltä", "Terassi", "Sisäänkäynti", "Yläkuva"], M3D_VER = "3d1";
+var M3D = false, F3D = null, F3D_READY = false, F3D_T = 0, LAST3 = "", V3_CUR = "Yleiskuva", SNOW_PREF = lsGet("mokkiPohjaLumi"), ROOF3 = lsGet("mokkiPohjaKatto3d") !== "0", TOG3 = 0;   // SNOW_PREF: "1" | "0" | null = auto (talvi)
+var V3_NAMES = ["Yleiskuva", "Järveltä", "Terassi", "Sisäänkäynti", "Yläkuva"], M3D_VER = "3d2";
+// 3D-mallin napautukset → samat valot ja sama send()-reitti kuin listassa. Vain nämä neljä ryhmää (ei EV-releitä, ei saunan kiuasta).
+var M3G = { Ulkovalot: ["ulko", "piha"], Rappuset: ["rappu"], Ranta: ["ranta"], Olohuone: ["keittio", "ruoka", "olohuone"] };
+function m3dPend() { var o = {}; Object.keys(M3G).forEach(function (n) { if (M3G[n].some(function (k) { return PEND[k]; })) o[n] = true; }); return o; }
+function toggle3d(name) {
+  var keys = Object.prototype.hasOwnProperty.call(M3G, name) ? M3G[name] : null; if (!keys) return;
+  function resync() { LAST3 = ""; sync3d(); }
+  if (MODE === "locked") { toast("Kirjaudu ensin", "err"); resync(); return; }
+  var list = keys.map(function (k) { return BYK[k]; }).filter(function (L) { return L && !roNow(L); });
+  if (!list.length) { toast(name + ": ohjaus tulossa (palvelin ei vielä palauta tilaa)", "warn"); resync(); return; }
+  if (list.some(function (L) { return PEND[L.k]; })) { resync(); return; }
+  var turnOn = !list.some(function (L) { return ST[L.k].on; }), errs = [];
+  hap(10);
+  var jobs = list.map(function (L) {
+    var s = ST[L.k], prev = { on: s.on, b: s.b }; s.on = turnOn; PEND[L.k] = true; delete CONF[L.k];
+    return send(L, turnOn).then(function () { delete PEND[L.k]; expect(L.k, { on: turnOn }, "", true); })
+      .catch(function (e) { delete PEND[L.k]; s.on = prev.on; s.b = prev.b; errs.push((e && e.message) || "virhe"); });
+  });
+  paintAll();
+  Promise.all(jobs).then(function () {
+    paintAll(); resync();
+    if (errs.length) { hap([18, 50, 18]); toast("Ei onnistunut: " + errs[0], "err"); } else toast(name + (turnOn ? " päälle" : " pois"));
+  });
+}
 function m3dLevels() {
   function lv(ks) { var m = 0; ks.forEach(function (k) { var s = ST[k]; if (s && s.on) m = Math.max(m, level(k)); }); return Math.round(m * 100) / 100; }
   // vain luku: Ulkovalot = ulko + piha, Rappuset, Ranta, Olohuone = keittiö / ruokapöytä / olohuone
@@ -1895,13 +1918,14 @@ function m3dSnow() { return SNOW_PREF === "1" ? true : SNOW_PREF === "0" ? false
 function post3d(m) { try { if (F3D && F3D.contentWindow) F3D.contentWindow.postMessage(m, "*"); } catch (e) {} }
 function sync3d() {
   if (!M3D || !F3D || !F3D_READY) return;
-  var night = !calcDay(), snow = m3dSnow(), lv = m3dLevels(), key = JSON.stringify([night, snow, lv]);
+  var night = !calcDay(), snow = m3dSnow(), lv = m3dLevels(), pd = m3dPend(), key = JSON.stringify([night, snow, lv, pd, TOG3]);
   if (key === LAST3) return; LAST3 = key;
-  post3d({ type: "setNight", on: night }); post3d({ type: "setSnow", on: snow }); post3d({ type: "setLights", lights: lv });
+  post3d({ type: "setNight", on: night }); post3d({ type: "setSnow", on: snow }); post3d({ type: "setLights", lights: lv }); post3d({ type: "setPending", pend: pd, seen: TOG3 });
 }
 function paint3dChips() {
   var c = document.getElementById("c3d"); c.classList.toggle("on", M3D); c.setAttribute("aria-pressed", M3D ? "true" : "false"); c.querySelector(".st").textContent = M3D ? "Päällä" : "Pois";
   document.querySelectorAll("#bar .v3[data-v]").forEach(function (b) { var on = b.getAttribute("data-v") === V3_CUR; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+  var rc = document.getElementById("c3Roof"); if (rc) { rc.querySelector(".tx").textContent = "Katto: " + (ROOF3 ? "päällä" : "pois"); rc.classList.toggle("on", !ROOF3); rc.setAttribute("aria-pressed", ROOF3 ? "false" : "true"); }
   var sc = document.getElementById("cSnow"); if (sc) { sc.querySelector(".tx").textContent = "Lumi: " + (SNOW_PREF === "1" ? "päällä" : SNOW_PREF === "0" ? "pois" : "auto (" + (m3dSnow() ? "on" : "ei") + ")"); sc.classList.toggle("on", m3dSnow()); }
 }
 function hasWebGL() { try { var c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } }
@@ -1910,8 +1934,8 @@ function load3d() {
   if (!hasWebGL()) { set3d(false, false); return; }
   var lv = m3dLevels(), off = Object.keys(lv).filter(function (k) { return lv[k] <= 0; }).join(",");
   var zoom = window.self === window.top && window.matchMedia && matchMedia("(pointer:fine)").matches ? "&zoom=1" : "";
-  F3D = document.createElement("iframe"); F3D.className = "f3d"; F3D.title = "Mökin 3D-malli (vain katselu)"; F3D.setAttribute("allowfullscreen", "");
-  F3D.src = "mokki-3d.html?ui=0&v=" + M3D_VER + "&night=" + (calcDay() ? 0 : 1) + "&snow=" + (m3dSnow() ? 1 : 0) + (off ? "&off=" + off : "") + zoom;
+  F3D = document.createElement("iframe"); F3D.className = "f3d"; F3D.title = "Mökin 3D-malli: napauta valoa ohjataksesi"; F3D.setAttribute("allowfullscreen", "");
+  F3D.src = "mokki-3d.html?ui=0&ctl=1&roof=" + (ROOF3 ? 1 : 0) + "&v=" + M3D_VER + "&night=" + (calcDay() ? 0 : 1) + "&snow=" + (m3dSnow() ? 1 : 0) + (off ? "&off=" + off : "") + zoom;
   stage.insertBefore(F3D, svg);
   F3D_T = setTimeout(function () { if (!F3D_READY) { set3d(false, false); toast("3D-malli ei latautunut – näytetään pohjakuva", "err"); } }, 60000);
 }
@@ -1932,13 +1956,21 @@ function set3d(on, save) {
   var sn = document.createElement("button"); sn.className = "chip t c3only"; sn.id = "cSnow"; sn.innerHTML = '<span class="ic" aria-hidden="true">❄️</span><span class="tx">Lumi</span>';
   sn.addEventListener("click", function () { SNOW_PREF = SNOW_PREF === null ? "1" : SNOW_PREF === "1" ? "0" : null; if (SNOW_PREF === null) lsSet("mokkiPohjaLumi", ""); else lsSet("mokkiPohjaLumi", SNOW_PREF); if (SNOW_PREF === "") SNOW_PREF = null; hap(6); sync3d(); paint3dChips(); });
   bar.appendChild(sn);
+  var rf = document.createElement("button"); rf.className = "chip t c3only"; rf.id = "c3Roof"; rf.setAttribute("aria-pressed", "false"); rf.innerHTML = '<span class="ic" aria-hidden="true">🏠</span><span class="tx">Katto: päällä</span>';
+  rf.addEventListener("click", function () { ROOF3 = !ROOF3; lsSet("mokkiPohjaKatto3d", ROOF3 ? "1" : "0"); post3d({ type: "setRoof", on: ROOF3 }); hap(6); paint3dChips(); });
+  bar.appendChild(rf);
   if (SNOW_PREF === "") SNOW_PREF = null;
   document.getElementById("c3d").addEventListener("click", function () { set3d(!M3D, true); hap(6); });
   window.addEventListener("message", function (e) {
     if (!F3D || e.source !== F3D.contentWindow) return;
     var d = e.data; if (!d || typeof d !== "object") return;
     if (d.type === "cabin:ready") { F3D_READY = true; clearTimeout(F3D_T); LAST3 = ""; if (d.view) V3_CUR = d.view; sync3d(); paint3dChips(); }
-    else if (d.type === "cabin:state" && d.view) { V3_CUR = d.view; paint3dChips(); }
+    else if (d.type === "cabin:state") {
+      if (d.view) V3_CUR = d.view;
+      if (typeof d.roof === "boolean" && d.roof !== ROOF3) { ROOF3 = d.roof; lsSet("mokkiPohjaKatto3d", ROOF3 ? "1" : "0"); }
+      paint3dChips();
+    }
+    else if (d.type === "cabin:toggle") { if (typeof d.id === "number" && d.id > TOG3) TOG3 = d.id; toggle3d(String(d.name)); LAST3 = ""; sync3d(); }
   });
   setInterval(sync3d, 60000);
   var q3 = QS.get("3d"), ls3 = lsGet("mokkiPoh3d");

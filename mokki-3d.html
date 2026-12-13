@@ -30,6 +30,7 @@ button,input{font:inherit;color:inherit}
 </style>
 <canvas id="c" tabindex="0" aria-label="Mökin 3D-malli: vedä kääntääksesi, rulla zoomaa"></canvas>
 <header id="hd"><h1>Mökin 3D-malli</h1><p id="hint">Vedä kääntääksesi · rulla tai nipistys zoomaa</p></header>
+<div id="ep" role="group" aria-label="Valojen ja katon ohjaus"></div><div id="tt" role="status" aria-live="polite"></div>
 <div id="load"><p id="lt">Rakennetaan mökkiä…</p></div>
 
 <style>
@@ -52,6 +53,25 @@ button,input{font:inherit;color:inherit}
 .chips button[aria-pressed=true]{background:var(--sel);color:var(--selink);border-color:transparent}
 #pt{display:none}
 body.embed #pn,body.embed #hd{display:none}
+#ep{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));width:min(calc(100% - 16px),620px);z-index:4;grid-template-columns:.85fr repeat(4,1fr);gap:6px;padding:6px;border-radius:18px;background:rgba(14,15,17,.78);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 28px rgba(0,0,0,.35);color:#f3f1ec}
+body.ctl #ep{display:grid}
+#ep button.eb{appearance:none;-webkit-appearance:none;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:56px;padding:6px 2px;border-radius:13px;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#f3f1ec;cursor:pointer;font-weight:700;font-size:12.5px;line-height:1.15;text-align:center;touch-action:manipulation;transition:background .2s,border-color .2s,color .2s,transform .1s}
+#ep button.eb:active{transform:scale(.96)}
+#ep button.eb .st{font-size:11px;font-weight:600;opacity:.85;display:flex;align-items:center;gap:5px}
+#ep button.eb .dot{width:9px;height:9px}
+#ep button.eb.on{background:#ffc982;border-color:#ffe2b4;color:#1b1204;box-shadow:0 0 16px 1px rgba(255,190,110,.55)}
+#ep button.eb.on .dot{background:#b25a00;box-shadow:none}
+#ep button.eb.pend{opacity:.78;border-style:dashed}
+#ep button.eb.pend .st::after{content:"…"}
+#ep button.eb:focus-visible{outline:2px solid #ffc982;outline-offset:2px}
+#ep button.eb.roof{border-color:rgba(255,255,255,.34)}
+#ep button.eb.roof.off{background:rgba(120,170,255,.28);border-color:rgba(150,190,255,.8)}
+#ep .ic{font-size:16px;line-height:1}
+#tt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(10px,env(safe-area-inset-bottom)) + 84px);z-index:4;max-width:calc(100% - 24px);padding:8px 14px;border-radius:14px;background:rgba(14,15,17,.88);color:#fff;font-weight:700;font-size:13.5px;pointer-events:none;opacity:0;transition:opacity .25s;text-align:center}
+#tt.show{opacity:1}
+.rip{position:fixed;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:3px solid #ffc982;pointer-events:none;z-index:4;animation:rip .7s ease-out forwards;box-shadow:0 0 14px rgba(255,190,110,.8)}
+@keyframes rip{from{transform:scale(.3);opacity:1}to{transform:scale(1.5);opacity:0}}
+@media (max-width:420px){#ep{gap:4px;padding:5px}#ep button.eb{font-size:11.5px;min-height:54px}#ep button.eb .st{font-size:10.5px}}
 @media (max-width:640px){
  #pn{left:10px;right:10px;width:auto;bottom:max(10px,env(safe-area-inset-bottom));padding:8px 12px 12px}
  #pt{display:flex;width:100%;height:44px;align-items:center;justify-content:space-between;border:0;background:none;font-weight:700;font-size:15px;cursor:pointer;padding:0 2px}
@@ -68,6 +88,7 @@ body.embed #pn,body.embed #hd{display:none}
    <button id="bDay" aria-pressed="true">Päivä</button><button id="bNight" aria-pressed="false">Yö</button>
   </div>
   <label class="row" for="sSnow"><span>Lumi</span><input type="checkbox" id="sSnow" class="sw"></label>
+  <label class="row" for="sRoof"><span>Katto</span><input type="checkbox" id="sRoof" class="sw" checked></label>
   <h2>Valot</h2>
   <div id="ll"></div>
   <h2>Näkymä</h2>
@@ -148,7 +169,7 @@ const NAMES = ['Ulkovalot', 'Rappuset', 'Ranta', 'Olohuone'];
 const GKEY = { Ulkovalot: 'U', Rappuset: 'R', Ranta: 'S', Olohuone: 'O' };
 const ALIAS = { ulko: 'Ulkovalot', outdoor: 'Ulkovalot', seinavalot: 'Ulkovalot', portaat: 'Rappuset', rappu: 'Rappuset', stairs: 'Rappuset', shore: 'Ranta', laituri: 'Ranta', living: 'Olohuone', sisavalot: 'Olohuone', sisa: 'Olohuone', interior: 'Olohuone' };
 const qs = new URLSearchParams(location.search), hs = location.hash.slice(1).toLowerCase().split(/[-+,&]/);
-const S = { night: qs.get('night') === '1' || hs.includes('yo') || hs.includes('night'), snow: qs.get('snow') === '1' || hs.includes('lumi') || hs.includes('snow'), lights: { Ulkovalot: 1, Rappuset: 1, Ranta: 1, Olohuone: 1 }, view: 'Yleiskuva' };
+const S = { night: qs.get('night') === '1' || hs.includes('yo') || hs.includes('night'), snow: qs.get('snow') === '1' || hs.includes('lumi') || hs.includes('snow'), lights: { Ulkovalot: 1, Rappuset: 1, Ranta: 1, Olohuone: 1 }, view: 'Yleiskuva', roof: qs.get('roof') !== '0' && !hs.includes('eikattoa') && !hs.includes('noroof'), pend: {} };
 for (const n of (qs.get('off') || '').split(',')) { const k = resolveName(n); if (k) S.lights[k] = 0; }
 const STILL = qs.has('still');
 let READY = false;
@@ -171,10 +192,18 @@ function setLight(name, on) {
 function getLights() { const o = {}; for (const n of NAMES) o[n] = S.lights[n] > 0; return o; }
 function setNight(on = true) { S.night = !!on; changed(); return S.night; }
 function setSnow(on = true) { S.snow = !!on; changed(); return S.snow; }
-function setView(name) { if (!VIEWS[name]) return false; S.view = name; flyTo(name); changed(); return true; }
-function getState() { return { lights: getLights(), levels: { ...S.lights }, night: S.night, snow: S.snow, view: S.view }; }
-Object.assign(window, { setLight, getLights, setNight, setSnow, setView });
-window.cabin = { setLight, getLights, setNight, setSnow, setView, getState, lights: NAMES.slice(), frame: (dt = 1 / 60) => frame(dt), get ready() { return READY; }, get scene() { return scene; }, get camera() { return camera; }, get controls() { return controls; }, get renderer() { return renderer; } };
+function setView(name) { if (name === 'Yläkuva' || name === 'Ylhäältä') name = 'Ylhäältä'; if (!VIEWS[name] && !EXTRA_VIEWS[name]) return false; S.view = name; flyTo(name); changed(); return true; }
+function setRoof(on) {
+  const v = on === undefined || on === 'toggle' ? !S.roof : (typeof on === 'string' ? /^(on|1|true|paalla|päällä)$/i.test(on.trim()) : !!on);
+  if (v === S.roof) return S.roof;
+  S.roof = v; applyRoof();
+  if (!v && (S.view === 'Yleiskuva' || S.view === 'Järveltä' || S.view === 'Sisäänkäynti')) { S.view = 'Leikkaus'; flyTo('Leikkaus'); }   // katto pois: nosta kamera sisätilojen yläpuolelle
+  else if (v && S.view === 'Leikkaus') { S.view = 'Yleiskuva'; flyTo('Yleiskuva'); }
+  changed(); return S.roof;
+}
+function getState() { return { lights: getLights(), levels: { ...S.lights }, night: S.night, snow: S.snow, view: S.view, roof: S.roof }; }
+Object.assign(window, { setLight, getLights, setNight, setSnow, setView, setRoof });
+window.cabin = { setLight, getLights, setNight, setSnow, setView, setRoof, getState, toggleFromUI: (n) => requestToggle(n), pickAt: (x, y) => pickLight(x, y), lightPoints: (n) => lightPoints(n), lights: NAMES.slice(), frame: (dt = 1 / 60) => frame(dt), get ready() { return READY; }, get scene() { return scene; }, get camera() { return camera; }, get controls() { return controls; }, get renderer() { return renderer; } };
 window.addEventListener('message', (e) => {
   if (EMBED && e.source !== window.parent) return;   // upotettuna vain isäntäsivu ohjaa mallia (malli ei lähetä komentoja mihinkään)
   const d = e.data; if (!d || typeof d !== 'object') return;
@@ -183,6 +212,8 @@ window.addEventListener('message', (e) => {
   else if (t === 'setLights' && d.lights && typeof d.lights === 'object') { for (const k in d.lights) setLight(k, d.lights[k]); }
   else if (t === 'setNight') setNight(d.on);
   else if (t === 'setSnow') setSnow(d.on);
+  else if (t === 'setRoof') setRoof(d.on);
+  else if (t === 'setPending') setPending(d.pend, d.seen);
   else if (t === 'setView') setView(d.name);
   else if (t !== 'getState') return;
   try { e.source && e.source.postMessage({ type: 'cabin:state', ...getState() }, '*'); } catch (err) { /* ignore */ }
@@ -616,7 +647,7 @@ function terrainH(x, z) {
 
 /* ---------- 10) talo ---------- */
 const world = new THREE.Group(); scene.add(world);
-const B = new Batch(), GB = new Batch(), BI = new Batch();
+const B = new Batch(), GB = new Batch(), BI = new Batch(), BR = new Batch();
 const WALLS = [
   { o: new V3(0, 0, Z1), u: new V3(1, 0, 0), n: new V3(0, 0, 1), len: PX, top0: HL, top1: HL, in0: WT, in1: WT,
     holes: [[0.12, 2.02, 0, 2.55, 'win'], [2.92, 3.82, 0, 2.2, 'gdoor'], [4.37, 6.37, 0, 2.55, 'win'], [8.7, 9.3, 1.45, 2.05, 'win']] },
@@ -686,14 +717,14 @@ const snowRoof = (() => {
 })();
 // savupiippu, tuuletusputket, antenni
 { const cx = 4.1, cz = Z1 - WT - 0.6, y0 = roofTop(cx, cz) - 0.1;
-  B.add(M.metalD, new THREE.CylinderGeometry(0.115, 0.115, 1.35, 20), MT(cx, y0 + 0.675, cz));
-  B.add(M.metalD, new THREE.CylinderGeometry(0.2, 0.13, 0.1, 20), MT(cx, y0 + 1.45, cz));
-  B.add(M.metalD, new THREE.CylinderGeometry(0.03, 0.03, 0.12, 8), MT(cx, y0 + 1.37, cz));
-  for (const [vx, vz, r] of [[8.6, -0.8, 0.07], [9.05, -1.1, 0.06]]) B.add(M.metalD, new THREE.CylinderGeometry(r, r, 0.6, 14), MT(vx, roofTop(vx, vz) + 0.2, vz));
+  BR.add(M.metalD, new THREE.CylinderGeometry(0.115, 0.115, 1.35, 20), MT(cx, y0 + 0.675, cz));
+  BR.add(M.metalD, new THREE.CylinderGeometry(0.2, 0.13, 0.1, 20), MT(cx, y0 + 1.45, cz));
+  BR.add(M.metalD, new THREE.CylinderGeometry(0.03, 0.03, 0.12, 8), MT(cx, y0 + 1.37, cz));
+  for (const [vx, vz, r] of [[8.6, -0.8, 0.07], [9.05, -1.1, 0.06]]) BR.add(M.metalD, new THREE.CylinderGeometry(r, r, 0.6, 14), MT(vx, roofTop(vx, vz) + 0.2, vz));
   const ax = 0.9, az = Z0 + 0.3, ay = roofTop(ax, az);
-  B.add(M.metalD, new THREE.CylinderGeometry(0.022, 0.022, 1.7, 8), MT(ax, ay + 0.85, az));
-  B.box(M.metalD, 0.03, 0.03, 1.1, MT(ax, ay + 1.6, az + 0.25));
-  for (let i = 0; i < 8; i++) B.box(M.metalD, 0.42 - i * 0.02, 0.012, 0.012, MT(ax, ay + 1.6, az - 0.25 + i * 0.13));
+  BR.add(M.metalD, new THREE.CylinderGeometry(0.022, 0.022, 1.7, 8), MT(ax, ay + 0.85, az));
+  BR.box(M.metalD, 0.03, 0.03, 1.1, MT(ax, ay + 1.6, az + 0.25));
+  for (let i = 0; i < 8; i++) BR.box(M.metalD, 0.42 - i * 0.02, 0.012, 0.012, MT(ax, ay + 1.6, az - 0.25 + i * 0.13));
 }
 // kuistin pilari ja palkit
 B.box(M.black, 0.12, yU(Z1) - DY, 0.12, MT(L - 0.06, (yU(Z1) + DY) / 2, Z1 - 0.06));
@@ -1009,6 +1040,7 @@ const leafMat = (k, o = {}) => patch(std({ map: TEX[k], alphaTest: 0.42, alphaTo
 const MT_CROWN = { pine: leafMat('pine'), spruce: leafMat('spruce'), birch: leafMat('birch', { leaf: 1, snow: 0.5 }) };
 const depthOf = (k) => new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: TEX[k], alphaTest: 0.42 });
 const VAR = { pine: [makePine(17.5, 3), makePine(20.5, 5), makePine(23.5, 7)], spruce: [makeSpruce(13, 9), makeSpruce(17, 11)], birch: [makeBirch(14, 13), makeBirch(17, 15)] };
+const EXTRA_VIEWS = { 'Leikkaus': [[-5.5, 12.5, 13.5], [6.3, 0.2, 0.0]] };   // ei VIEWS-listassa: puiden sijoittelu ei muutu
 const VIEWS = {
   'Yleiskuva': [[-9.8, 0.9, 15.8], [4.8, 1.2, 2.0]],
   'Järveltä': [[-6.5, -6.7, 40.5], [2.0, -0.8, 3.5]],
@@ -1100,7 +1132,15 @@ for (const [x, z] of [[-10.4, 19.6], [-0.9, 20.7], [6.9, 20.1]]) {
   }
 }
 
-B.build(world); BI.build(world, false, true); GB.build(world, false, false);
+B.build(world); const biMeshes = BI.build(world, false, true); GB.build(world, false, false); BR.build(roofGroup);
+const ceilMesh = biMeshes.find((m) => m.material === MI.ceil);
+const ROOF_R_ON = U.roofR.value.clone();
+function applyRoof() {
+  roofGroup.visible = S.roof; if (ceilMesh) ceilMesh.visible = S.roof;
+  if (S.roof) U.roofR.value.copy(ROOF_R_ON); else U.roofR.value.set(1e4, 1e4 + 1, 1e4, 1e4 + 1);   // ei kattoa → ei "katon alla" -varjostusta
+  renderer.shadowMap.needsUpdate = true;
+}
+applyRoof();
 
 /* ---------- 16) järvi (heijastava), jää lumella ---------- */
 const waterN = texWater();
@@ -1207,7 +1247,7 @@ const controls = new OrbitControls(camera, canvas);
 Object.assign(controls, { enableDamping: true, dampingFactor: 0.07, minDistance: 2.5, maxDistance: 140, maxPolarAngle: 1.85, rotateSpeed: 0.7, zoomSpeed: 0.9 });
 camera.position.fromArray(VIEWS['Yleiskuva'][0]); controls.target.fromArray(VIEWS['Yleiskuva'][1]); controls.update();
 let flight = null;
-function flyTo(name) { const v = VIEWS[name]; if (!v) return; flight = { t: 0, p0: camera.position.clone(), t0: controls.target.clone(), p1: new V3(...v[0]), t1: new V3(...v[1]) }; }
+function flyTo(name) { const v = VIEWS[name] || EXTRA_VIEWS[name]; if (!v) return; flight = { t: 0, p0: camera.position.clone(), t0: controls.target.clone(), p1: new V3(...v[0]), t1: new V3(...v[1]) }; }
 controls.addEventListener('start', () => { flight = null; const h = $('hint'); if (h) h.style.opacity = '0'; wake(); });
 controls.addEventListener('change', wake);
 function resize() {
@@ -1270,13 +1310,99 @@ $('vw').innerHTML = Object.keys(VIEWS).map((v, i) => `<button id="vw${i}" aria-p
 Object.keys(VIEWS).forEach((v, i) => $(`vw${i}`).addEventListener('click', () => setView(v)));
 $('bDay').addEventListener('click', () => setNight(false)); $('bNight').addEventListener('click', () => setNight(true));
 $('sSnow').addEventListener('change', (e) => setSnow(e.target.checked));
+$('sRoof').addEventListener('change', (e) => setRoof(e.target.checked));
 $('pt').addEventListener('click', () => { const p = $('pn'), min = p.classList.toggle('min'); $('pt').setAttribute('aria-expanded', String(!min)); });
 if (window.innerWidth <= 640) { $('pn').classList.add('min'); $('pt').setAttribute('aria-expanded', 'false'); }
 const EMBED = qs.get('ui') === '0' || hs.includes('upotus') || hs.includes('embed');
-if (EMBED) { document.body.classList.add('embed'); canvas.style.touchAction = 'pan-y'; controls.enableZoom = qs.get('zoom') === '1'; }   // upotus: sivu vierii sormella, vain katselu
+if (EMBED) { document.body.classList.add('embed'); canvas.style.touchAction = 'pan-y'; controls.enableZoom = qs.get('zoom') === '1'; }   // upotus: sivu vierii sormella
+/* Ohjaus (vain upotettuna ja kun isäntäsivu pyytää: ?ctl=1): malli EI itse lähetä komentoja laitteille.
+   Napautus → postMessage {type:'cabin:toggle', name} isäntäsivulle, joka kutsuu samaa ohjausreittiä kuin valolista (sama kirjautuminen). */
+const CTL = EMBED && qs.get('ctl') === '1' && window.parent !== window;
+if (CTL) document.body.classList.add('ctl');
+const ICON = { Ulkovalot: '🌲', Rappuset: '🪜', Ranta: '🌊', Olohuone: '🛋️' };
+const REQ = {};
+let reqId = 0;
+let ttT = 0;
+function tip(msg) { const t = $('tt'); t.textContent = msg; t.classList.add('show'); clearTimeout(ttT); ttT = setTimeout(() => t.classList.remove('show'), 2200); }
+function paintEP() {
+  if (!CTL) return;
+  NAMES.forEach((n, i) => {
+    const b = $('eb' + i); if (!b) return; const on = S.lights[n] > 0, pend = !!S.pend[n];
+    b.classList.toggle('on', on); b.classList.toggle('pend', pend); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-busy', String(pend));
+    b.querySelector('.st').firstChild.nodeValue = on ? 'Päällä' : 'Pois';
+  });
+  const r = $('ebR'); if (r) { r.classList.toggle('off', !S.roof); r.setAttribute('aria-pressed', String(S.roof)); r.querySelector('.st').textContent = S.roof ? 'päällä' : 'pois'; }
+}
+if (CTL) {
+  $('ep').innerHTML = '<button class="eb roof" id="ebR" aria-pressed="true" aria-label="Katto päällä tai pois"><span class="ic" aria-hidden="true">🏠</span><span>Katto</span><span class="st">päällä</span></button>' +
+    NAMES.map((n, i) => '<button class="eb" id="eb' + i + '" data-n="' + n + '" aria-pressed="false"><span class="ic" aria-hidden="true">' + ICON[n] + '</span><span>' + n + '</span><span class="st">Pois</span></button>').join('');
+  $('ebR').addEventListener('click', () => setRoof('toggle'));
+  NAMES.forEach((n, i) => $('eb' + i).addEventListener('click', () => requestToggle(n)));
+}
+function requestToggle(name) {
+  const n = resolveName(name); if (!CTL || !n) return false;
+  if (S.pend[n]) { tip(n + ': odota hetki…'); return false; }
+  const next = S.lights[n] > 0 ? 0 : 1, id = ++reqId;
+  S.lights[n] = next; S.pend[n] = id; REQ[n] = next; changed();   // näkyy heti; isäntäsivu vahvistaa tai palauttaa
+  tip(n + (next ? ' päälle…' : ' pois…'));
+  setTimeout(() => { if (S.pend[n] === id) { delete S.pend[n]; delete REQ[n]; changed(); } }, 25000);
+  try { window.parent.postMessage({ type: 'cabin:toggle', name: n, on: !!next, id }, '*'); } catch (err) { delete S.pend[n]; changed(); return false; }
+  return true;
+}
+function setPending(p, seen) {
+  if (!p || typeof p !== 'object') p = {};
+  seen = Number(seen) || 0;
+  for (const n of NAMES) {
+    const was = S.pend[n], now = !!p[n];
+    if (now && was === undefined) S.pend[n] = -1;
+    else if (!now && was !== undefined && seen >= was) { delete S.pend[n]; if (REQ[n] != null) { const ok = (S.lights[n] > 0 ? 1 : 0) === REQ[n]; tip(ok ? n + (REQ[n] ? ' päällä ✓' : ' pois ✓') : n + ': ei onnistunut'); delete REQ[n]; } }
+  }
+  changed();
+}
+/* napautus mallissa: lähin valo (≤ 40 px) tai osuma hehkuvaan pintaan → sama kuin painike */
+const rc = new THREE.Raycaster(), ndc = new THREE.Vector2();
+const G2N = {}; for (const n of NAMES) G2N[GKEY[n]] = n;
+const MAT2G = new Map(); for (const g in GLOW) for (const e of GLOW[g]) MAT2G.set(e.m, g);
+function pickables() { const a = []; scene.traverse((o) => { if (o.isMesh && o.visible && o !== sky && o.material && !o.material.transparent && !(o.material.isShaderMaterial && o.material === sky.material) && o.parent !== null) { let v = true; for (let p = o; p; p = p.parent) if (!p.visible) { v = false; break; } if (v && !o.isReflector) a.push(o); } }); return a; }
+function pickLight(cx, cy) {
+  const r = canvas.getBoundingClientRect(), px = cx - r.left, py = cy - r.top; camera.updateMatrixWorld();
+  let best = null, bd = 1e9, bp = null;
+  for (const l of FL) {
+    const name = G2N[l.g]; if (!name) continue;
+    const w = world.localToWorld(l.pos.clone()), v = w.clone().project(camera); if (v.z > 1 || v.z < -1) continue;
+    const sx = (v.x * 0.5 + 0.5) * r.width, sy = (-v.y * 0.5 + 0.5) * r.height, d = Math.hypot(sx - px, sy - py);
+    if (d < bd) { bd = d; best = { name, w, sx, sy }; }
+  }
+  if (best && bd <= 40) {
+    const objs = pickables(), dir = best.w.clone().sub(camera.position), dist = dir.length(); rc.set(camera.position, dir.normalize()); rc.far = dist;
+    const hit = rc.intersectObjects(objs, false).find((h) => h.distance < dist - 0.9);
+    if (!hit) return { name: best.name, how: 'valo', d: Math.round(bd) };
+  }
+  ndc.set((px / r.width) * 2 - 1, -(py / r.height) * 2 + 1); rc.setFromCamera(ndc, camera); rc.far = 150;
+  const h = rc.intersectObjects(pickables(), false)[0];
+  if (h) { const g = MAT2G.get(Array.isArray(h.object.material) ? h.object.material[0] : h.object.material); if (g) return { name: G2N[g], how: 'pinta' }; }
+  return null;
+}
+function lightPoints(name) {   // testikäyttö: valojen paikat ruudulla (client-px)
+  const r = canvas.getBoundingClientRect(); camera.updateMatrixWorld(); const out = [];
+  for (const l of FL) { if (G2N[l.g] !== name) continue; const v = world.localToWorld(l.pos.clone()).project(camera); if (v.z > 1 || v.z < -1) continue; out.push({ x: r.left + (v.x * 0.5 + 0.5) * r.width, y: r.top + (-v.y * 0.5 + 0.5) * r.height }); }
+  return out;
+}
+if (CTL) {
+  let dn = null;
+  canvas.addEventListener('pointerdown', (e) => { dn = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId }; });
+  canvas.addEventListener('pointercancel', () => { dn = null; });
+  canvas.addEventListener('pointerup', (e) => {
+    if (!dn || e.pointerId !== dn.id) return; const d = dn; dn = null;
+    if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 9 || performance.now() - d.t > 600) return;
+    const hit = pickLight(e.clientX, e.clientY); if (!hit) return;
+    const rp = document.createElement('div'); rp.className = 'rip'; rp.style.left = e.clientX + 'px'; rp.style.top = e.clientY + 'px'; document.body.appendChild(rp); setTimeout(() => rp.remove(), 800);
+    requestToggle(hit.name);
+  });
+}
 function syncUI() {
   document.documentElement.classList.toggle('day', !S.night);
-  $('bDay').setAttribute('aria-pressed', String(!S.night)); $('bNight').setAttribute('aria-pressed', String(S.night)); $('sSnow').checked = S.snow;
+  $('bDay').setAttribute('aria-pressed', String(!S.night)); $('bNight').setAttribute('aria-pressed', String(S.night)); $('sSnow').checked = S.snow; $('sRoof').checked = S.roof; paintEP();
   NAMES.forEach((n, i) => { const on = S.lights[n] > 0, c = $(`lg${i}`); c.checked = on; c.closest('.row').classList.toggle('on', on); });
   Object.keys(VIEWS).forEach((v, i) => $(`vw${i}`).setAttribute('aria-pressed', String(v === S.view)));
 }

@@ -2620,7 +2620,7 @@
     }
   })();
 
-  // ---------- Sammuta kaikki valot (sivulla; palvelimella ei ole omaa all-off-reittiä) ----------
+  // ---------- Sammuta kaikki valot: POST /scene "Valot pois" (palvelin hoitaa rinnakkain; varalla vanha laite kerrallaan -reitti) ----------
   // Kaikki valot + Rappuset + Ranta pois. Kotona-tilassa klo 22–07 (Helsinki) WC peili jää 10 %:iin yövaloksi, jos se on päällä.
   // Sähköauton latausreleitä (841fe8817aac) EI koskaan ohjata.
   var ALLOFF_EXTRA = [
@@ -2638,6 +2638,28 @@
     h.textContent = wcOn ? "🌙 WC:n yövalo jää päälle (10 %)" : "🌙 Yöllä WC:n yövalo jäisi päälle (10 %), nyt se on jo pois";
   }
   function allLightsOff() {
+    if (_allOffBusy) return;
+    var btn = gid("allOffBtn");
+    _allOffBusy = true; btn.disabled = true; btn.classList.add("run");
+    var t0 = Date.now();
+    toast("Sammutetaan valot…", null, 4000);
+    // optimistinen: lista näyttää heti valot pois (WC:n yövalo yöllä jää), oikea tila luetaan vastauksen jälkeen
+    try { if (DATA && DATA.lightsOn) { var keepWc = wcNightRule() && DATA.lightsOn.indexOf("WC peili") >= 0; DATA.lightsOn = keepWc ? ["WC peili"] : []; if (typeof heroPaint === "function") heroPaint(); paintAllOffHint(); } } catch (e0) {}
+    api("/scene", { name: "Valot pois" }).then(function (r) {
+      var bad = (r.results || []).filter(function (x) { return x.ok === false; }).map(function (x) { return x.name; });
+      var secs = Math.round((Date.now() - t0) / 100) / 10;
+      toast(bad.length ? "⚠ Ei sammunut: " + bad.join(", ") : "✓ Valot sammutettu · " + secs + " s" + (wcNightRule() && (r.notes || []).join(" ").indexOf("yövalo") >= 0 ? " · WC:n yövalo 10 %" : ""), bad.length ? "err" : "ok", 5000);
+      _allOffBusy = false; btn.disabled = false; btn.classList.remove("run");
+      setTimeout(pull, bad.length ? 300 : 2500);
+    }).catch(function (e) {
+      var m = String((e && e.message) || e || "");
+      if (/bad scene/i.test(m)) { _allOffBusy = false; btn.classList.remove("run"); btn.disabled = false; return allLightsOffLegacy(); }
+      toast("⚠ Valojen sammutus epäonnistui: " + (m === "429" ? "Shelly-rajoitus, odota hetki" : m), "err", 5000);
+      _allOffBusy = false; btn.disabled = false; btn.classList.remove("run");
+      setTimeout(pull, 300);
+    });
+  }
+  function allLightsOffLegacy() {
     if (_allOffBusy) return;
     var btn = gid("allOffBtn");
     var night = wcNightRule();

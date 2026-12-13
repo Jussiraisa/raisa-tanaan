@@ -1,5 +1,5 @@
 /* Mökki – valotilanteet (tilannekortit). Käytössä: mokki-ohjaus.html (Valot-osio) ja mokki-pohjakuva.html (Valot huoneittain -kortti).
-   Kortti → POST /scene {name}. Jos palvelimella ei vielä ole tilannetta (vanha julkaisu), sama taulukko ajetaan laite kerrallaan POST /shelly/set.
+   Kortti → POST /scene {name}; aktiivista korttia painettaessa uudelleen → POST /scene {name, off:true} (sammuttaa vain tilanteen omat valot). Kortti vaihtaa tilaa heti (optimistinen), palvelin vahvistaa. Jos palvelimella ei vielä ole tilannetta (vanha julkaisu), sama taulukko ajetaan laite kerrallaan POST /shelly/set.
    Sähköauton latausreleitä (841fe8817aac) ei koskaan ohjata. Aktiivinen tilanne päätellään laitteiden nykytilasta. */
 (function () {
   "use strict";
@@ -40,8 +40,8 @@
     { key: "Sauna", scene: "Sauna", name: "Sauna", desc: "Sauna ja pukuhuone pehmeästi, polku rantaan", img: "sauna",
       want: { "2) sauna": 40, "2)pukuhuone": 30, "WC peili": 25, "Eteinen": 20, "Ulkovalot": { b: 30, dark: true }, "Rappuset": { on: true, dark: true }, "Ranta": { on: true, dark: true } },
       keep: ["Keittiö", "Ruokapöytä", "Olohuone valo", "Seinävalot", "Iltavalot", "Makuusoppi", "Varastosoppi", "Parvi valot", "Parvi oikea"] },
-    { key: "Yö", scene: "Yö", name: "Yö", desc: "Kaikki pois, WC:n yövalo 10 % ja himmeä polku", img: "yo",
-      want: { "WC peili": 10, "Ulkovalot": { b: 15, dark: true } } },
+    { key: "Yö", scene: "Yö", name: "Yö", desc: "Kaikki pois, myös ulkovalot. WC:n yövalo 10 %", img: "yo",
+      want: { "WC peili": 10 } },
     { key: "Ulkona", scene: "Ulkona", name: "Ulkona", desc: "Terassi, piha, rappuset ja ranta", img: "ulkona",
       want: { "Ulkovalot": { b: 70, dark: true }, "Pihavalot": { on: true, dark: true }, "Rappuset": { on: true, dark: true }, "Ranta": { on: true, dark: true } }, keep: INDOOR },
     { key: "Pois", scene: "Valot pois", name: "Kaikki pois", desc: "Sammuttaa kaikki valot", img: "pois", want: {}, allOff: true }
@@ -193,12 +193,12 @@
       b.innerHTML = '<span class="vt-img"><img src="' + IMG + s.img + '.webp" alt="" loading="lazy" decoding="async" width="600" height="375"></span>' +
         '<span class="vt-shade"></span>' +
         '<span class="vt-txt"><span class="vt-name">' + esc(s.name) + '</span><span class="vt-desc">' + esc(s.desc) + '</span></span>' +
-        '<span class="vt-badge" aria-hidden="true">✓</span><span class="vt-prog" aria-hidden="true"><i></i></span>';
+        '<span class="vt-badge" aria-hidden="true">✓</span><span class="vt-offhint" aria-hidden="true">Päällä · sammuta</span><span class="vt-prog" aria-hidden="true"><i></i></span>';
       b.addEventListener("click", function () { run(s); });
       grid.appendChild(b);
     });
     root.appendChild(grid);
-    var status = el("div", "vt-status", "Valitse tilanne. Aktiivinen tilanne tunnistetaan valojen tilasta.");
+    var status = el("div", "vt-status", "Valitse tilanne. Aktiivisen tilanteen sammutat napauttamalla sitä uudelleen.");
     status.setAttribute("aria-live", "polite");
     root.appendChild(status);
     roots.push({ root: root, status: status, active: head.querySelector(".vt-active") });
@@ -265,43 +265,60 @@
     });
   }
 
+  function snapshot() { return STATE ? JSON.parse(JSON.stringify(STATE)) : null; }
+  // optimistinen tila: kortti vaihtuu heti; palvelin vahvistaa (epäonnistuessa palautetaan oikea tila luvusta)
+  function applyOptimistic(s, turnOff, dark) {
+    if (!STATE) return;
+    var tg = target(s, STATE, dark).t;
+    Object.keys(tg).forEach(function (n) {
+      var d = STATE.devs[n]; if (!d || !d.known) return;
+      if (turnOff) { if (tg[n].on) d.on = false; return; }
+      d.on = !!tg[n].on;
+      if (tg[n].on && tg[n].b != null && !d.uncal) d.b = tg[n].b;
+    });
+  }
+
   function run(s) {
     if (busy) return;
     if (isDemo()) { setStatus(s.name + ": esittelytila – komentoja ei lähetetä."); return; }
     if (!sess()) { setStatus("Kirjaudu ensin, niin voit valita tilanteen.", "err"); return; }
-    busy = s.key; pendingKey = s.key; lastRun = null; paint();
+    var det0 = detect(STATE);
+    var turnOff = !!(det0 && det0.exact && det0.key === s.key && !s.allOff);
+    busy = s.key; pendingKey = s.key; lastRun = null;
+    var prev = snapshot(), dark = isDark();
+    applyOptimistic(s, turnOff, dark);
+    paint();
     var t0 = Date.now();
-    setStatus(s.name + ": ohjataan valoja…");
+    setStatus(s.name + (turnOff ? ": sammutetaan…" : ": ohjataan valoja…"));
     var tick = setInterval(function () {
-      setStatus(s.name + ": ohjataan valoja… " + Math.round((Date.now() - t0) / 1000) + " s");
-      roots.forEach(function (r) { var p = r.root.querySelector('.vt-card[data-vt="' + s.key + '"] .vt-prog i'); if (p) p.style.width = Math.min(92, (Date.now() - t0) / 140) + "%"; });
-    }, 500);
-    var known = workerScenes ? Promise.resolve(workerScenes) : loadScenes().then(function () { return workerScenes; });
-    known.then(function (list) {
-      if (list && list.indexOf(s.scene) < 0) return runFallback(s);
-      return api("/scene", { name: s.scene }).then(function (r) {
-        var bad = (r.results || []).filter(function (x) { return x.ok === false; }).map(function (x) { return x.name; });
-        return { sent: r.sent || 0, skipped: r.skipped || 0, failed: r.failed || bad.length, bad: bad, notes: r.notes || [] };
-      }).catch(function (e) {
-        if (/bad scene/i.test(String(e.message || ""))) return runFallback(s);
-        throw e;
-      });
+      setStatus(s.name + (turnOff ? ": sammutetaan… " : ": ohjataan valoja… ") + Math.round((Date.now() - t0) / 1000) + " s");
+      roots.forEach(function (r) { var p = r.root.querySelector('.vt-card[data-vt="' + s.key + '"] .vt-prog i'); if (p) p.style.width = Math.min(92, (Date.now() - t0) / 60) + "%"; });
+    }, 400);
+    var body = { name: s.scene }; if (turnOff) body.off = true;
+    api("/scene", body).then(function (r) {
+      if (turnOff && r.off !== true) { var e0 = new Error("palvelin ei tue sammutusta"); e0.status = 501; throw e0; }
+      var bad = (r.results || []).filter(function (x) { return x.ok === false; }).map(function (x) { return x.name; });
+      return { sent: r.sent || 0, skipped: r.skipped || 0, failed: r.failed || bad.length, bad: bad, notes: r.notes || [], ms: r.ms };
+    }).catch(function (e) {
+      if (!turnOff && /bad scene/i.test(String(e.message || ""))) return runFallback(s);
+      throw e;
     }).then(function (r) {
-      var msg = s.name + ": " + (r.failed ? "⚠ " + r.failed + " ei onnistunut (" + r.bad.join(", ") + ")" : "✓ valmis") +
-        " · " + r.sent + " muutettu" + (r.skipped != null ? ", " + r.skipped + " jo valmiina" : "");
+      var secs = Math.round((Date.now() - t0) / 100) / 10;
+      var msg = s.name + (turnOff ? " sammutettu" : "") + ": " + (r.failed ? "⚠ " + r.failed + " ei onnistunut (" + r.bad.join(", ") + ")" : "✓ valmis") +
+        " · " + r.sent + " muutettu" + (r.skipped != null ? ", " + r.skipped + " jo valmiina" : "") + " · " + secs + " s";
       if (r.notYet && r.notYet.length) msg += " · " + r.notYet.join(" ja ") + " ei vielä käytössä palvelimella";
       if (r.notes && r.notes.length) msg += " · " + r.notes.join(" · ");
       lastRun = { key: s.key, fail: !!r.failed };
-      // vahvistus tilasta: luetaan laitteet uudelleen ja katsotaan, vastaako tilanne
-      return new Promise(function (res) { setTimeout(res, 2500); }).then(refresh).then(function () {
-        var det = detect(STATE);
-        if (!r.failed && det && det.key === s.key) msg += det.exact ? " · tila vahvistettu" : " · tila lähes sama";
-        setStatus(msg, r.failed ? "err" : "ok");
-      });
+      setStatus(msg, r.failed ? "err" : "ok");
+      // palvelin on jo lukenut tilan takaisin: onnistuessa pidetään optimistinen tila ja luetaan oikea tila hetken päästä; virheessä heti
+      if (r.failed || r.fallback) return refresh();
+      setTimeout(function () { if (!busy) refresh(); }, 3000);
     }).catch(function (e) {
       var m = String((e && e.message) || e);
       lastRun = { key: s.key, fail: true };
+      if (prev) STATE = prev;
       setStatus(s.name + ": " + (m === "429" || /429/.test(m) ? "Shelly-pilven rajoitus, odota hetki" : m), "err");
+      return refresh();
     }).then(function () {
       clearInterval(tick);
       busy = null; pendingKey = null; paint();

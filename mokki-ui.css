@@ -254,6 +254,9 @@ a.icon-btn { text-decoration:none; }
 .vt-card.active { border-color: rgba(255,190,110,.85); box-shadow: 0 0 0 1px rgba(255,190,110,.55), 0 0 34px rgba(255,180,94,.28), 0 16px 36px rgba(0,0,0,.36); }
 .vt-card.active .vt-img img { filter: saturate(1.05) brightness(1); }
 .vt-card.active .vt-badge { opacity:1; transform: scale(1); }
+.vt-offhint { position:absolute; left:10px; top:10px; white-space:nowrap; padding:3px 9px; border-radius:99px; font-size:11px; font-weight:700; letter-spacing:.01em; color:#1a1206; background:rgba(255,205,140,.95); opacity:0; transform: translateY(-4px); transition: opacity .2s, transform .2s; pointer-events:none; }
+.vt-card.active .vt-offhint { opacity:1; transform:none; }
+.vt-card.pending .vt-offhint { opacity:0; }
 .vt-card.near { border-color: rgba(255,190,110,.45); border-style: dashed; }
 .vt-card.near .vt-badge { opacity:.75; transform: scale(1); }
 .vt-card.fail { border-color: rgba(255,122,122,.7); }

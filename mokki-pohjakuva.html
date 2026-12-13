@@ -258,6 +258,18 @@ body.locked #login{display:grid}
 .stage.day .lamp .lbl{color:#10161d;text-shadow:0 0 5px rgba(255,255,255,.9),0 0 2px rgba(255,255,255,.9)}
 .stage.day .hint{color:#3c4854}
 .chip[hidden]{display:none}
+/* ---- 3D-malli pääkuvana (vain katselu) ---- */
+.f3d{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:#0b0d10;touch-action:pan-y}
+.stage.m3d .f3d{display:block}
+.stage.m3d #scene,.stage.m3d .overlay,.stage.m3d .stars,.stage.m3d .zoomctl,.stage.m3d .hint{display:none!important}
+.stage.m3d{touch-action:pan-y}
+.bar .v3,.bar .c3only{display:none}
+.bar.m3d .v3,.bar.m3d .c3only{display:inline-flex}
+.bar.m3d .svgonly{display:none!important}
+.chip.v3.on{color:#04161a;background:linear-gradient(180deg,#8ff0e3,#4fd1c5);border-color:#b6f5ec}
+.n3d{display:none;margin:6px 4px 0;font-size:12px;color:var(--dim)}
+.n3d.show{display:block}
+
 
 /* ---- v3: selkeämmät painikkeet ---- */
 .bar{display:flex;flex-wrap:wrap;gap:8px;overflow:visible;padding:12px 2px 4px}
@@ -303,6 +315,7 @@ body.locked #login{display:grid}
   <div>
     <div class="stage" id="stage">
       <canvas class="stars" id="stars"></canvas>
+      <!-- 3D-iframe lisätään tähän (load3d) -->
       <svg id="scene" xmlns="http://www.w3.org/2000/svg" aria-label="Mökin pohjakuva ja valot"></svg>
       <div class="overlay" id="overlay"></div>
       <div class="hud"><span class="sum" id="tsum">—</span><span class="sum"><span id="sum">—</span> · <span id="clock">—</span></span></div>
@@ -315,15 +328,17 @@ body.locked #login{display:grid}
       </div>
     </div>
     <div class="bar" id="bar">
+      <button class="chip t" id="c3d" aria-pressed="false"><span class="ic" aria-hidden="true">🧊</span><span class="tx">3D-malli</span><span class="st"></span></button>
       <button class="chip" id="cOut" aria-pressed="false"><span class="ic" aria-hidden="true">🌳</span><span class="tx">Ulkoalue</span><span class="st"></span></button>
       <button class="chip" id="cIlta" aria-pressed="false"><span class="ic" aria-hidden="true">🌙</span><span class="tx">Iltavalot</span><span class="st"></span></button>
-      <button class="chip" id="cRoof" aria-pressed="false"><span class="ic" aria-hidden="true">🏠</span><span class="tx">Katto</span><span class="st"></span></button>
-      <button class="chip t" id="cLow" hidden aria-pressed="false"><span class="ic" aria-hidden="true">📐</span><span class="tx">Matala kulma</span><span class="st"></span></button>
+      <button class="chip svgonly" id="cRoof" aria-pressed="false"><span class="ic" aria-hidden="true">🏠</span><span class="tx">Katto</span><span class="st"></span></button>
+      <button class="chip t svgonly" id="cLow" hidden aria-pressed="false"><span class="ic" aria-hidden="true">📐</span><span class="tx">Matala kulma</span><span class="st"></span></button>
       <button class="chip t" id="cTheme"><span class="ic" aria-hidden="true">🌗</span><span class="tx">Päivä/yö: auto</span></button>
-      <button class="chip t" id="cLoft" aria-pressed="false"><span class="ic" aria-hidden="true">🪜</span><span class="tx">Parvi näkyviin</span><span class="st"></span></button>
-      <button class="chip t" id="cTop" aria-pressed="false"><span class="ic" aria-hidden="true">🔝</span><span class="tx">Ylhäältä</span><span class="st"></span></button>
-      <button class="chip t act" id="cRot"><span class="ic" aria-hidden="true">↻</span><span class="tx">Käännä</span></button>
+      <button class="chip t svgonly" id="cLoft" aria-pressed="false"><span class="ic" aria-hidden="true">🪜</span><span class="tx">Parvi näkyviin</span><span class="st"></span></button>
+      <button class="chip t svgonly" id="cTop" aria-pressed="false"><span class="ic" aria-hidden="true">🔝</span><span class="tx">Ylhäältä</span><span class="st"></span></button>
+      <button class="chip t act svgonly" id="cRot"><span class="ic" aria-hidden="true">↻</span><span class="tx">Käännä</span></button>
     </div>
+    <p class="n3d" id="n3d">3D-malli on vain katselua: se näyttää mökin valojen oikean tilan, mutta ei ohjaa niitä. Valot ohjataan listasta ja tilannekorteista.</p>
   </div>
   <div class="side">
     <div class="card"><h2>Lämpötilat ja sähkö</h2><div id="clim"><p class="note">Ladataan…</p></div></div>
@@ -1356,7 +1371,7 @@ function paintList() {
   });
 }
 function paintAll() {
-  paintLamps(); paintList(); updBig();
+  paintLamps(); paintList(); updBig(); if (typeof sync3d === "function") sync3d();
   var on = LIGHTS.filter(function (L) { return ST[L.k].on; });
   var w = 0; on.forEach(function (L) { if (ST[L.k].w != null) w += ST[L.k].w; });
   document.getElementById("sum").innerHTML = "<b>" + on.length + "</b> valoa päällä" + (w > 0 ? " · <b>" + Math.round(w) + "</b> W" : "");
@@ -1867,6 +1882,69 @@ buildLamps(); buildList(); stars(); tick(); setInterval(tick, 30000);
 if (QS.get("demo") === "1") startDemo();
 else if (sessRead()) startLive();
 else { lock(""); parseStatus(demoPayload()); paintAll(); }
+
+/* ================= 3D-malli (mokki-3d.html) – näyttää oikeat valotilat, EI lähetä komentoja ================= */
+var M3D = false, F3D = null, F3D_READY = false, F3D_T = 0, LAST3 = "", V3_CUR = "Yleiskuva", SNOW_PREF = lsGet("mokkiPohjaLumi");   // SNOW_PREF: "1" | "0" | null = auto (talvi)
+var V3_NAMES = ["Yleiskuva", "Järveltä", "Terassi", "Sisäänkäynti", "Yläkuva"], M3D_VER = "3d1";
+function m3dLevels() {
+  function lv(ks) { var m = 0; ks.forEach(function (k) { var s = ST[k]; if (s && s.on) m = Math.max(m, level(k)); }); return Math.round(m * 100) / 100; }
+  // vain luku: Ulkovalot = ulko + piha, Rappuset, Ranta, Olohuone = keittiö / ruokapöytä / olohuone
+  return { Ulkovalot: lv(["ulko", "piha"]), Rappuset: lv(["rappu"]), Ranta: lv(["ranta"]), Olohuone: lv(["keittio", "ruoka", "olohuone"]) };
+}
+function m3dSnow() { return SNOW_PREF === "1" ? true : SNOW_PREF === "0" ? false : isWinter(); }
+function post3d(m) { try { if (F3D && F3D.contentWindow) F3D.contentWindow.postMessage(m, "*"); } catch (e) {} }
+function sync3d() {
+  if (!M3D || !F3D || !F3D_READY) return;
+  var night = !calcDay(), snow = m3dSnow(), lv = m3dLevels(), key = JSON.stringify([night, snow, lv]);
+  if (key === LAST3) return; LAST3 = key;
+  post3d({ type: "setNight", on: night }); post3d({ type: "setSnow", on: snow }); post3d({ type: "setLights", lights: lv });
+}
+function paint3dChips() {
+  var c = document.getElementById("c3d"); c.classList.toggle("on", M3D); c.setAttribute("aria-pressed", M3D ? "true" : "false"); c.querySelector(".st").textContent = M3D ? "Päällä" : "Pois";
+  document.querySelectorAll("#bar .v3[data-v]").forEach(function (b) { var on = b.getAttribute("data-v") === V3_CUR; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+  var sc = document.getElementById("cSnow"); if (sc) { sc.querySelector(".tx").textContent = "Lumi: " + (SNOW_PREF === "1" ? "päällä" : SNOW_PREF === "0" ? "pois" : "auto (" + (m3dSnow() ? "on" : "ei") + ")"); sc.classList.toggle("on", m3dSnow()); }
+}
+function hasWebGL() { try { var c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } }
+function load3d() {
+  if (F3D) return;
+  if (!hasWebGL()) { set3d(false, false); return; }
+  var lv = m3dLevels(), off = Object.keys(lv).filter(function (k) { return lv[k] <= 0; }).join(",");
+  var zoom = window.self === window.top && window.matchMedia && matchMedia("(pointer:fine)").matches ? "&zoom=1" : "";
+  F3D = document.createElement("iframe"); F3D.className = "f3d"; F3D.title = "Mökin 3D-malli (vain katselu)"; F3D.setAttribute("allowfullscreen", "");
+  F3D.src = "mokki-3d.html?ui=0&v=" + M3D_VER + "&night=" + (calcDay() ? 0 : 1) + "&snow=" + (m3dSnow() ? 1 : 0) + (off ? "&off=" + off : "") + zoom;
+  stage.insertBefore(F3D, svg);
+  F3D_T = setTimeout(function () { if (!F3D_READY) { set3d(false, false); toast("3D-malli ei latautunut – näytetään pohjakuva", "err"); } }, 60000);
+}
+function set3d(on, save) {
+  M3D = !!on; if (save) lsSet("mokkiPoh3d", on ? "1" : "0");
+  stage.classList.toggle("m3d", M3D); document.getElementById("bar").classList.toggle("m3d", M3D); document.getElementById("n3d").classList.toggle("show", M3D);
+  if (M3D) { load3d(); LAST3 = ""; sync3d(); } else { SCENE_DIRTY = true; kick(); }
+  paint3dChips(); if (typeof paintAll === "function") paintAll();
+}
+(function () {
+  var bar = document.getElementById("bar");
+  V3_NAMES.forEach(function (n, i) {
+    var b = document.createElement("button"); b.className = "chip t v3"; b.setAttribute("data-v", n); b.setAttribute("aria-pressed", "false");
+    b.innerHTML = '<span class="ic" aria-hidden="true">' + ["🏡", "🌊", "🪑", "🚪", "🛰️"][i] + '</span><span class="tx">' + n + '</span>';
+    b.addEventListener("click", function () { V3_CUR = n; post3d({ type: "setView", name: n }); hap(6); paint3dChips(); });
+    bar.insertBefore(b, document.getElementById("cOut"));
+  });
+  var sn = document.createElement("button"); sn.className = "chip t c3only"; sn.id = "cSnow"; sn.innerHTML = '<span class="ic" aria-hidden="true">❄️</span><span class="tx">Lumi</span>';
+  sn.addEventListener("click", function () { SNOW_PREF = SNOW_PREF === null ? "1" : SNOW_PREF === "1" ? "0" : null; if (SNOW_PREF === null) lsSet("mokkiPohjaLumi", ""); else lsSet("mokkiPohjaLumi", SNOW_PREF); if (SNOW_PREF === "") SNOW_PREF = null; hap(6); sync3d(); paint3dChips(); });
+  bar.appendChild(sn);
+  if (SNOW_PREF === "") SNOW_PREF = null;
+  document.getElementById("c3d").addEventListener("click", function () { set3d(!M3D, true); hap(6); });
+  window.addEventListener("message", function (e) {
+    if (!F3D || e.source !== F3D.contentWindow) return;
+    var d = e.data; if (!d || typeof d !== "object") return;
+    if (d.type === "cabin:ready") { F3D_READY = true; clearTimeout(F3D_T); LAST3 = ""; if (d.view) V3_CUR = d.view; sync3d(); paint3dChips(); }
+    else if (d.type === "cabin:state" && d.view) { V3_CUR = d.view; paint3dChips(); }
+  });
+  setInterval(sync3d, 60000);
+  var q3 = QS.get("3d"), ls3 = lsGet("mokkiPoh3d");
+  var want = q3 != null ? q3 !== "0" : (QS.get("katto") != null ? false : (ls3 != null ? ls3 === "1" : true));
+  set3d(want, false);
+})();
 svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
 render(); updateZoomUI();
 })();

@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797053262336,
+  "updated": 1797139362288,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -611,6 +611,14 @@
       "date": "2026-12-13",
       "start": "09:30",
       "end": "11:30",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-5n8d8bfvakll0k19uk05n31tt8",
+      "title": "Mea · Tunnit alkavat klo 8.15 (jouluelokuva)",
+      "date": "2026-12-14",
+      "start": "08:15",
+      "end": "08:45",
       "kind": "cal"
     },
     {

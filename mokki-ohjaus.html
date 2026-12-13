@@ -1230,10 +1230,24 @@
     _presBusy = mode; paintPresence();
     toast((mode === "away" ? "Poissa" : "Kotona") + ": ohjataan… (n. 20–40 s)", null, 40000);
     api("/presence", force ? { mode: mode, force: true } : { mode: mode }).then(function (r) {
-      PRESENCE = { mode: mode, at: r.at || new Date().toISOString() };
       var txt = presenceSummary(mode, r);
-      gid("presHint").textContent = txt.replace(/\n/g, " · ");
-      toast(txt, r.ok ? "ok" : "err", 9000);
+      var lbl = mode === "away" ? "Poissa" : "Kotona";
+      // 13.12.2026: never report success on the worker's say-so alone — read the saved mode back and show a visible error if it is not stored.
+      var saveBad = r.saved && (r.saved.mode === false || r.saved.automation === false);
+      api("/presence").then(function (p) {
+        if (!saveBad && p && p.mode === mode) {
+          PRESENCE = p; paintPresence();
+          gid("presHint").textContent = txt.replace(/\n/g, " · ");
+          toast(txt + (r.logged === false ? "\n(Lokimerkintää ei saatu tallennettua)" : ""), r.ok ? "ok" : "err", 9000);
+        } else {
+          PRESENCE = p || { mode: null }; paintPresence();
+          var m1 = "⚠ " + lbl + "-TILAA EI TALLENNETTU (tallennettu tila: " + ((p && p.mode) || "ei mitään") + "). Laitteet saattoivat silti reagoida. Yritä uudelleen tai kerro Jussille.";
+          gid("presHint").textContent = m1; toast(m1, "err", 20000);
+        }
+      }, function () {
+        var m2 = "⚠ " + lbl + ": ohjaus meni läpi, mutta tallennusta ei voitu varmistaa (tilan luku epäonnistui). Tarkista tila ennen kuin luotat siihen.";
+        gid("presHint").textContent = m2; toast(m2, "err", 20000);
+      });
       setTimeout(pull, 1500);
       if (typeof climPull === "function") setTimeout(function () { climPull(true); }, 2500);
     }).catch(function (e) {
@@ -1242,7 +1256,10 @@
         if (window.confirm("🔥 " + e.message.replace(/^takka:\s*/, "") + "\n\nLähdetäänkö silti?")) runPresence(mode, true);
         return;
       }
-      toast((mode === "away" ? "Poissa" : "Kotona") + ": " + (e && e.message ? e.message : "virhe"), "err", 5000);
+      var em = (mode === "away" ? "Poissa" : "Kotona") + ": " + (e && e.message ? e.message : "virhe");
+      if (e && e.status === 503) em = "⚠ " + em; // 503 = tila ei tallentunut (worker ei ohjannut laitteita)
+      gid("presHint").textContent = em;
+      toast(em, "err", 15000);
     }).finally(function () { _presBusy = false; paintPresence(); });
   }
 

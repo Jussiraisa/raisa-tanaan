@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797170339453,
+  "updated": 1797194130822,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -577,6 +577,18 @@
       "status": "",
       "ride": "vie+hakee",
       "note": "To-oletus: kyyti meidän (Fiilis 28.9.). Jussin Google-kalenterissa to 10.12. ei työmatkaa. Outlookissa Jussilla Teams-kokous to 10.12. klo 17.00–17.30 (Savroc funding round status update) → Jussi ei ehdi 17.00 vientiin. Riikkaa ei ole merkitty poissaolevaksi 10.12. (Oulu vain 2.–4.12.). Ehdotus: Riikka vie n. 16.30 ja Jussi hakee 18.30, varmistamatta. Muilla lapsilla ei torstai-illan treenejä."
+    },
+    "info-mea-treenit-2026-12-16": {
+      "driver": "auki",
+      "status": "",
+      "ride": "vie+hakee",
+      "note": "Kyyti auki, kuskia ei arvattu. Mean viikkosuunnitelma (Jussi 13.12.2026)"
+    },
+    "info-mea-paattarit-2026-12-18": {
+      "driver": "auki",
+      "status": "",
+      "ride": "vie+hakee",
+      "note": "Kyyti auki, kuskia ei arvattu. Mean viikkosuunnitelma (Jussi 13.12.2026)"
     }
   },
   "cooks": {
@@ -600,12 +612,6 @@
   "note": "Tee: maksa Welhot 20544 100 € · Milla TTNV-bussi 8.30 Kuopio-Halli (kotona n. 22) · ilmoita Samuel joukkuekuvaukseen ti 3.11 (koodi JRAPCSE4FD) · Riikka lähtee ma 15.00 → alkuviikon kyydit Jussilla.",
   "extras": [
     {
-      "id": "cal-3s8fv09e9s6lvbvbksllmq67s4",
-      "title": "Samuel · DL: varaa arviointikeskusteluaika",
-      "date": "2026-12-13",
-      "kind": "cal"
-    },
-    {
       "id": "cal-5n8d8bfvakll0k19uk05n31tt8",
       "title": "Mea · Tunnit alkavat klo 8.15 (jouluelokuva)",
       "date": "2026-12-14",
@@ -621,7 +627,8 @@
       "place": "Kuopio Luola",
       "kind": "info",
       "driver": "",
-      "status": ""
+      "status": "",
+      "note": "Perhe-kalenteri 8.00–17.00; nimenhuuto 9.00 alkaen. Kyyti auki."
     },
     {
       "id": "info-wilma-ellen-nerf-kerho-2027-01-11",
@@ -714,14 +721,6 @@
       "start": "09:00",
       "kind": "info",
       "note": "Wilma 23.11. Loppuaika ei tiedossa."
-    },
-    {
-      "id": "info-wilma-samuel-arviointikeskustelu-varaus-2026-12-13",
-      "who": "samuel",
-      "title": "DL: varaa arviointikeskusteluaika",
-      "date": "2026-12-13",
-      "kind": "info",
-      "note": "Wilma 24.11. Satu Pesonen-Kokko · ajat viikoille 49–51 · varaus päättyy 13.12. klo 14"
     },
     {
       "id": "info-wilma-samuel-painotettu-opetus-2027-01-07",
@@ -873,7 +872,7 @@
       "date": "2026-12-14",
       "start": "08:15",
       "kind": "info",
-      "note": "Wilma 10.12. klo 11.07 Perttu Kosonen: aloitamme tunnit maanantaina 14.12. kello 8.15 ja katsomme jouluelokuvaa, voit tuoda mukanasi leffaherkkuja. Kertaluontoinen poikkeus, ei pysyvä lukkarimuutos."
+      "note": "Wilma 10.12. klo 11.07 Perttu Kosonen: aloitamme tunnit maanantaina 14.12. kello 8.15 ja katsomme jouluelokuvaa, voit tuoda mukanasi leffaherkkuja. Kertaluontoinen poikkeus, ei pysyvä lukkarimuutos. Viikkosuunnitelma (Jussi 13.12.): Mea koulussa 8.15–10.45 (tai 11.15)."
     },
     {
       "id": "info-wilma-milla-ena01-aantamistehtava-2026-12-17",
@@ -901,6 +900,133 @@
       "kind": "info",
       "place": "Espoo",
       "dateEnd": "2027-06-13"
+    },
+    {
+      "id": "info-mea-koulu-2026-12-15",
+      "who": "mea",
+      "title": "Mea koulu 8.50 tai 10–12.40",
+      "date": "2026-12-15",
+      "kind": "info",
+      "note": "Aloitus 8.50 tai 10, lopetus 12.40 (vaihtoehto auki). Mean viikkosuunnitelma (Jussi 13.12.2026)"
+    },
+    {
+      "id": "info-mea-terapia-2026-12-15",
+      "who": "mea",
+      "title": "Mea terapia (aika ei tiedossa)",
+      "date": "2026-12-15",
+      "kind": "info",
+      "note": "Mean viikkosuunnitelma (Jussi 13.12.2026)"
+    },
+    {
+      "id": "info-mea-aiti-kivaa-2026-12-15",
+      "who": "mea",
+      "title": "Mea + äiti: jotain kivaa yhdessä ❤️",
+      "date": "2026-12-15",
+      "kind": "info",
+      "note": "Kellonaika ei tiedossa. Mean viikkosuunnitelma (Jussi 13.12.2026)"
+    },
+    {
+      "id": "info-mea-koulu-2026-12-16",
+      "who": "mea",
+      "title": "Mea koulu 10–13 tai 12–15",
+      "date": "2026-12-16",
+      "kind": "info",
+      "note": "Vaihtoehto auki: 10–13 tai 12–15. Mean viikkosuunnitelma (Jussi 13.12.2026)"
+    },
+    {
+      "id": "info-mea-treenit-2026-12-16",
+      "who": "mea",
+      "title": "Mea treenit 18–20.30 (Nocco mukaan) · kyyti auki",
+      "date": "2026-12-16",
+      "start": "18:00",
+      "end": "20:30",
+      "kind": "info",
+      "place": "BellaCenter",
+      "driver": "auki",
+      "note": "Lianna treeni 18–20.30 BellaCenter (voimistelukalenteri). Nocco mukaan. Kyyti auki. Mean viikkosuunnitelma (Jussi 13.12.2026)"
+    },
+    {
+      "id": "info-mea-koulu-2026-12-17",
+      "who": "mea",
+      "title": "Mea koulu 8–12 (MA3-koe 11.15)",
+      "date": "2026-12-17",
+      "start": "08:00",
+      "end": "12:00",
+      "kind": "info",
+      "note": "Mean viikkosuunnitelma (Jussi 13.12.2026)"
+    },
+    {
+      "id": "info-mea-koulu-2026-12-18",
+      "who": "mea",
+      "title": "Mea koulu 8– (ainakin 10–11.45)",
+      "date": "2026-12-18",
+      "kind": "info",
+      "note": "Alkaa 8, loppuaika epävarma; ainakin 10–11.45. Riikka siirtää asiakasta. Mean viikkosuunnitelma (Jussi 13.12.2026)"
+    },
+    {
+      "id": "info-riikka-asiakas-2026-12-18",
+      "who": "riikka",
+      "title": "Riikka siirtää asiakasta",
+      "date": "2026-12-18",
+      "kind": "info",
+      "note": "Kellonaika ei tiedossa. Mean viikkosuunnitelma (Jussi 13.12.2026)"
+    },
+    {
+      "id": "info-riikka-pikkujoulut-2026-12-18",
+      "who": "riikka",
+      "title": "Riikka pikkujoulut 16.30–21.30",
+      "date": "2026-12-18",
+      "start": "16:30",
+      "end": "21:30",
+      "kind": "info",
+      "note": "Riikka ei kuskiksi illalla. Mean viikkosuunnitelma (Jussi 13.12.2026)"
+    },
+    {
+      "id": "info-mea-paattarit-2026-12-18",
+      "who": "mea",
+      "title": "Mea päättärit 18–20.30 · kyyti auki",
+      "date": "2026-12-18",
+      "start": "18:00",
+      "end": "20:30",
+      "kind": "info",
+      "driver": "auki",
+      "note": "Kyyti auki (Riikka pikkujouluissa 16.30–21.30). Voimistelukalenterissa pe 18.12. klo 18–20.30 on 'Lianna Liiton testit' (BellaCenter), ja 'Lianna päättärit' on merkitty su 20.12. Mean viikkosuunnitelma (Jussi 13.12.2026)"
+    },
+    {
+      "id": "info-riikka-padel-2026-12-19",
+      "who": "riikka",
+      "title": "Riikka padel 10.30–12",
+      "date": "2026-12-19",
+      "start": "10:30",
+      "end": "12:00",
+      "kind": "info",
+      "note": "Mean viikkosuunnitelma (Jussi 13.12.2026)"
+    },
+    {
+      "id": "info-riikka-padel-kisat-2026-12-20",
+      "who": "riikka",
+      "title": "Riikka padel-kisat 9.30–16",
+      "date": "2026-12-20",
+      "start": "09:30",
+      "end": "16:00",
+      "kind": "info",
+      "note": "Mean viikkosuunnitelma (Jussi 13.12.2026)"
+    },
+    {
+      "id": "info-mummi-meilla-2026-12-20",
+      "who": "perhe",
+      "title": "Mummi meillä",
+      "date": "2026-12-20",
+      "kind": "info",
+      "note": "Mean viikkosuunnitelma (Jussi 13.12.2026)"
+    },
+    {
+      "id": "info-aida-piparit-kysymys-2026-12-20",
+      "who": "perhe",
+      "title": "Kysymys: tulisiko Aida meille leipomaan pipareita?",
+      "date": "2026-12-20",
+      "kind": "info",
+      "note": "Muistiinpano, ei sovittu. Mean viikkosuunnitelma (Jussi 13.12.2026)"
     }
   ],
   "schoolLunch": {

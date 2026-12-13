@@ -1,6 +1,6 @@
 {
   "timezone": "Europe/Helsinki",
-  "updated": "2026-12-12T05:58:00+02:00",
+  "updated": "2026-12-13T22:35:30+02:00",
   "schoolStarts": [
     {
       "who": "Ellen",
@@ -315,10 +315,10 @@
       "who": "Mea",
       "label": "Koulu",
       "time": "08:15",
-      "end": "13:00",
+      "end": "10:45",
       "date": "2026-12-14",
       "source": "wilma:perhe",
-      "note": "Wilma 10.12. klo 11.07: tunnit alkavat ma 14.12. klo 8.15 (jouluelokuva). Loppuaika ei tiedossa, maanantain oletus 13.00."
+      "note": "Wilma 10.12. klo 11.07: tunnit alkavat ma 14.12. klo 8.15 (jouluelokuva). Viikkosuunnitelma (Jussi 13.12.): Mea koulussa 8.15–10.45 (tai 11.15)."
     },
     {
       "who": "Mea",
@@ -337,6 +337,42 @@
       "date": "2026-12-22",
       "source": "wilma:perhe",
       "note": "Wilma 9.12. iltapäivä: ti 22.12. lukukauden päätöspäivä, aloitus lukkarin mukaisesti, koulu päättyy 14.00."
+    },
+    {
+      "who": "Mea",
+      "label": "Koulu 8.50 tai 10–12.40",
+      "time": "08:50 tai 10:00",
+      "end": "12:40",
+      "date": "2026-12-15",
+      "source": "perhe-ohitus",
+      "note": "Mean viikkosuunnitelma (Jussi 13.12.2026)"
+    },
+    {
+      "who": "Mea",
+      "label": "Koulu 10–13 tai 12–15",
+      "time": "10:00–13:00 tai 12:00",
+      "end": "15:00",
+      "date": "2026-12-16",
+      "source": "perhe-ohitus",
+      "note": "Mean viikkosuunnitelma (Jussi 13.12.2026)"
+    },
+    {
+      "who": "Mea",
+      "label": "Koulu",
+      "time": "08:00",
+      "end": "12:00",
+      "date": "2026-12-17",
+      "source": "perhe-ohitus",
+      "note": "Mean viikkosuunnitelma (Jussi 13.12.2026)"
+    },
+    {
+      "who": "Mea",
+      "label": "Koulu 8– (ainakin 10–11.45)",
+      "time": "08:00– (ainakin 10:00",
+      "end": "11:45)",
+      "date": "2026-12-18",
+      "source": "perhe-ohitus",
+      "note": "Mean viikkosuunnitelma (Jussi 13.12.2026)"
     }
   ],
   "note": "Lukkarimuutos: Milla 3. jakso (30.11.2026–25.1.2027) kurssit: ma FY01/MAA02/ENA01/GE01, ti BI01/ENA01/RUB11, ke BI01/GE01/FY01, to FY01/MAA02/RUB11/GE01/ENA01, pe BI01/MAA02/RUB11; kellonajat ennallaan (Wilma 1.12.). Lukkarimuutos: Mea ke 10–14.50, to 8–14.45 (sKU.2 to 8.00–9.45) (Wilma 12.11. viikkonäkymä, vko 46–47). Mean viikko 2.–8.11. käyttäjän ohitus Wilman lukujärjestykselle 2.11.2026 (koulu päiväkohtaisina schoolStarts date -riveinä, source perhe-ohitus). Milla vko 48 (23.–27.11.) 9.00–13.15 joka arkipäivä (Wilma 15.11.). Milla vko 49 (30.11.–4.12., jakso 3): ma 9.40–15.50, ti ja ke 9.40–14.20, to 8.10–15.50, pe 9.40–14.20 (Wilma 25.11.).",
@@ -3343,7 +3379,8 @@
       "title": "Lianna treeni",
       "place": "Bella Center",
       "kind": "treeni",
-      "source": "gcal:voimistelu"
+      "source": "gcal:voimistelu",
+      "note": "Nocco mukaan (viikkosuunnitelma 13.12.) · kyyti auki"
     },
     {
       "date": "2026-12-16",
@@ -3420,12 +3457,13 @@
     },
     {
       "date": "2026-12-18",
-      "time": "16:00",
+      "time": "16:30",
       "who": "Riikka",
       "title": "Pikkujoulut",
       "kind": "muu",
       "source": "gcal:jussi",
-      "note": "Riikka pikkujoulut alkaen 16.00 — älä ehdota Riikkaa illan kuskiksi"
+      "note": "Riikka pikkujoulut 16.30–21.30 (viikkosuunnitelma 13.12.; Jussin kalenterissa alku 16.00) — älä ehdota Riikkaa illan kuskiksi",
+      "end": "21:30"
     },
     {
       "who": "Milla",
@@ -3765,6 +3803,72 @@
       "title": "Juhannuspäivä",
       "kind": "juhla",
       "source": "gcal:juhlapyhat"
+    },
+    {
+      "date": "2026-12-15",
+      "who": "Mea",
+      "title": "Terapia (aika ei tiedossa)",
+      "kind": "muu",
+      "source": "perhe:suunnitelma"
+    },
+    {
+      "date": "2026-12-15",
+      "who": "Mea",
+      "title": "Mea + äiti: jotain kivaa yhdessä ❤️",
+      "kind": "muu",
+      "source": "perhe:suunnitelma"
+    },
+    {
+      "date": "2026-12-18",
+      "who": "Riikka",
+      "title": "Siirtää asiakasta",
+      "kind": "muu",
+      "source": "perhe:suunnitelma",
+      "note": "kellonaika ei tiedossa"
+    },
+    {
+      "date": "2026-12-18",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Päättärit",
+      "kind": "juhla",
+      "source": "perhe:suunnitelma",
+      "note": "kyyti auki (Riikka pikkujouluissa) · voimistelukalenterissa pe 'Lianna Liiton testit', päättärit merkitty su 20.12."
+    },
+    {
+      "date": "2026-12-19",
+      "time": "10:30",
+      "end": "12:00",
+      "who": "Riikka",
+      "title": "Padel",
+      "kind": "harrastus",
+      "source": "perhe:suunnitelma"
+    },
+    {
+      "date": "2026-12-20",
+      "time": "09:30",
+      "end": "16:00",
+      "who": "Riikka",
+      "title": "Padel-kisat",
+      "kind": "kisa",
+      "source": "perhe:suunnitelma"
+    },
+    {
+      "date": "2026-12-20",
+      "who": "perhe",
+      "title": "Mummi meillä",
+      "place": "Koti",
+      "kind": "muu",
+      "source": "perhe:suunnitelma"
+    },
+    {
+      "date": "2026-12-20",
+      "who": "perhe",
+      "title": "Kysymys: tulisiko Aida meille leipomaan pipareita?",
+      "kind": "muu",
+      "source": "perhe:suunnitelma",
+      "note": "muistiinpano, ei sovittu"
     }
   ],
   "schoolLunch": {

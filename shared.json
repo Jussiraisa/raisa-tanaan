@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797139362288,
+  "updated": 1797160963179,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -603,14 +603,6 @@
       "id": "cal-3s8fv09e9s6lvbvbksllmq67s4",
       "title": "Samuel · DL: varaa arviointikeskusteluaika",
       "date": "2026-12-13",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-ge7khu7jcr1k4kannsp6p3oufc_20261213T073000Z",
-      "title": "Milla · valmennus",
-      "date": "2026-12-13",
-      "start": "09:30",
-      "end": "11:30",
       "kind": "cal"
     },
     {

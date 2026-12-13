@@ -126,6 +126,10 @@
     .costs3 { margin-bottom:12px; }
     .cst { transition: transform .3s var(--ease), border-color .3s; }
     .cst:hover { border-color: var(--line2); }
+    .cst .sp { font-size:12px; color:var(--muted); margin-top:5px; line-height:1.35; font-variant-numeric:tabular-nums; } .cst .sp b { color:var(--text); font-weight:650; } .cst .sp i { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; background:var(--dim); } .cst .sp i.ev { background:#7eb8e0; }
+    .ev-note { font-size:12px; color:var(--dim); margin:8px 4px 0; line-height:1.4; }
+    .pchip.ev { color:#7eb8e0; border-color:rgba(126,184,224,.35); background:rgba(126,184,224,.09); }
+    .chart .bar.evp { fill:#7eb8e0; opacity:.95; }
     .cst .dl { font-size:12px; color:var(--dim); margin-top:6px; line-height:1.35; min-height:16px; }
     .dl .up { color: var(--warm); font-weight:700; } .dl .down { color: var(--ok); font-weight:700; }
     .ch-read { min-height:22px; margin:2px 2px 6px; font-size:13px; font-weight:600; color:var(--muted); font-variant-numeric:tabular-nums; }
@@ -253,14 +257,16 @@
         <span class="pchip" id="pPrice"><span class="skel">Pörssi —</span></span>
         <span class="pchip" id="pHour"><span class="skel">≈ — €/h</span></span>
         <span class="pchip" id="pLevel" hidden></span>
+        <span class="pchip ev" id="pEv" hidden></span>
       </div>
     </section>
 
     <div class="costs3" id="costs3">
-      <div class="cst"><div class="lbl">Tänään</div><div class="eur skel" id="eDay">—</div><div class="kwh" id="kDay">&nbsp;</div><div class="dl" id="dDay">&nbsp;</div></div>
-      <div class="cst"><div class="lbl">7 vrk</div><div class="eur skel" id="eWeek">—</div><div class="kwh" id="kWeek">&nbsp;</div><div class="dl" id="dWeek">&nbsp;</div></div>
-      <div class="cst"><div class="lbl">Kuukausi</div><div class="eur skel" id="eMonth">—</div><div class="kwh" id="kMonth">&nbsp;</div><div class="dl" id="dMonth">&nbsp;</div></div>
+      <div class="cst"><div class="lbl">Tänään</div><div class="eur skel" id="eDay">—</div><div class="kwh" id="kDay">&nbsp;</div><div class="dl" id="dDay">&nbsp;</div><div class="sp" id="sDay" hidden></div></div>
+      <div class="cst"><div class="lbl">7 vrk</div><div class="eur skel" id="eWeek">—</div><div class="kwh" id="kWeek">&nbsp;</div><div class="dl" id="dWeek">&nbsp;</div><div class="sp" id="sWeek" hidden></div></div>
+      <div class="cst"><div class="lbl">Kuukausi</div><div class="eur skel" id="eMonth">—</div><div class="kwh" id="kMonth">&nbsp;</div><div class="dl" id="dMonth">&nbsp;</div><div class="sp" id="sMonth" hidden></div></div>
     </div>
+    <div class="ev-note" id="evNote" hidden></div>
 
     <div class="card chart-card" id="chartCard">
       <div class="ch-head2">
@@ -272,7 +278,7 @@
       </div>
       <div class="ch-read" id="chRead" aria-live="polite">Kosketa tai vie hiiri käyrän päälle</div>
       <svg class="chart" id="chart" viewBox="0 0 640 260" preserveAspectRatio="none" role="img" aria-label="Kulutus ja pörssihinta"></svg>
-      <div class="ch-leg"><span><i class="lg-bar"></i><span id="lgBars">kW</span></span><span><i class="lg-spot"></i>Pörssihinta snt/kWh (sis. ALV, ilman siirtoa)</span><span id="lgGhost" hidden><i class="lg-ghost"></i>Eilen</span><span id="lgAvg" hidden><i class="lg-avg"></i>Keskiarvo</span></div>
+      <div class="ch-leg"><span><i class="lg-bar"></i><span id="lgBars">kW</span></span><span><i class="lg-spot"></i>Pörssihinta snt/kWh (sis. ALV, ilman siirtoa)</span><span id="lgGhost" hidden><i class="lg-ghost"></i>Eilen</span><span id="lgEv" hidden><i class="lg-bar" style="background:#7eb8e0"></i>Auto</span><span id="lgAvg" hidden><i class="lg-avg"></i>Keskiarvo</span></div>
     </div>
 
     <div class="sh"><span>Pörssihinta</span><div class="tabs tabs-s" role="tablist" aria-label="Hintapäivä"><button type="button" role="tab" aria-selected="true" data-ptab="0">Tänään</button><button type="button" role="tab" aria-selected="false" data-ptab="1">Huomenna</button></div></div>
@@ -281,7 +287,7 @@
     <div class="sh"><span>Vertailu</span><span class="sh-note">vain saatavilla oleva data</span></div>
     <div class="card cmp-card" id="cmpCard"><div class="empty-s">Ladataan vertailua…</div></div>
 
-    <div class="missing" id="missing"><b>Mitä luvut ovat.</b> Kokonaisteho ja kulutus (kWh, €) ovat <b>mitattuja</b> (Shelly EM-3p, tuntihinnoin: pörssi + Savon Voima siirto ja vero 8,12 snt/kWh, ei perusmaksua). Jako kuormiin on <b>hetkellinen arvio</b>: auton lataus päätellään latausreleen tilasta ja A-vaiheen kuormasta, kiuas tehon noususta (~6 kW, tasaisena vähintään 2 min), valot Shellyjen omista mittauksista. <b>Lämmitystä</b> (lämpöpumppu, lattia, patterit) ei mitata erikseen, joten se on osa ”Muu”-lukua. Päivä- ja kuukausitason jakoa kuormiin ei ole saatavilla – vain kokonaiskulutus. Tuntikäyrä on 15 min näytteiden tuntikeskiteho (≈ kWh/h).</div>
+    <div class="missing" id="missing"><b>Mitä luvut ovat.</b> Kokonaisteho ja kulutus (kWh, €) ovat <b>mitattuja</b> (Shelly EM-3p, tuntihinnoin: pörssi + Savon Voima siirto ja vero 8,12 snt/kWh, ei perusmaksua). Jako kuormiin on <b>hetkellinen arvio</b>: auton lataus päätellään vaihevirroista (Pro 3EM: kaikilla kolmella vaiheella yhtä aikaa ≥ 9,6 A; auto lataa ~10 A / vaihe ≈ 6,9 kW; vain tieto, latausta ei ohjata), kiuas tehon noususta (~6 kW, tasaisena vähintään 2 min), valot Shellyjen omista mittauksista. <b>Lämmitystä</b> (lämpöpumppu, lattia, patterit) ei mitata erikseen, joten se on osa ”Muu”-lukua. Päivä- ja kuukausitasolla eritellään vain auton lataus (kertyy vaihevirtamittauksesta, ~5 min tarkkuus, nimellisteholla 10 A; 3-vaiheinen kiuas voi joskus näyttää lataukselta) ja muu kulutus; muuta jakoa ei ole. Tuntikäyrä on 15 min näytteiden tuntikeskiteho (≈ kWh/h).</div>
 
     <footer class="foot">
       <span id="foot">Hinnat: pörssi + Savon Voima siirto ja vero 8,12 snt/kWh, ei perusmaksua.</span>
@@ -328,9 +334,21 @@
 
   // ---- Kiuasarvio: sama logiikka kuin mokki-ohjaus.html / mokki-pohjakuva.html ----
   var SA = { hist: [], on: false, since: null, bandSince: null, bandN: 0, lastHigh: 0, est: null };
-  function saunaInfer(P, emA, evOn, lightsW) {
+  // ---- Auton lataus: VAIN TIETO (ei ohjausta). Pro 3EM (a4f00fcc6468) vaihevirrat: lataa, kun kaikilla kolmella vaiheella yhtä aikaa >= 9,6 A (auto ~10 A / vaihe, ~6,9 kW). ----
+  var EV_MIN_A = 9.6, EVS = { n: 0, up: 0, dn: 0, on: false, known: false, a: null, b: null, c: null, w: 0 };
+  function nz(v) { return v == null || v === "" || !isFinite(Number(v)) ? null : Number(v); }
+  function evFrom(em) {
+    var a = nz(em.a_current), b = nz(em.b_current), c = nz(em.c_current);
+    EVS.known = a != null && b != null && c != null; EVS.a = a; EVS.b = b; EVS.c = c;
+    var raw = EVS.known && Math.min(a, b, c) >= EV_MIN_A; EVS.n++;
+    if (raw) { EVS.up++; EVS.dn = 0; if (EVS.up >= 2 || EVS.n === 1) EVS.on = true; } else { EVS.dn++; EVS.up = 0; if (EVS.dn >= 2 || EVS.n === 1) EVS.on = false; }
+    var vs = ["a_voltage", "b_voltage", "c_voltage"].map(function (k) { var x = nz(em[k]); return x != null && x > 150 && x < 280 ? x : 230; });
+    EVS.w = EVS.known && EVS.on ? 10 * (vs[0] + vs[1] + vs[2]) : 0;
+    return EVS;
+  }
+  function saunaInfer(P, evW, lightsW) {
     var now = Date.now(); if (P == null) return SA;
-    var ev = (evOn && emA != null && emA >= 2000) ? Math.max(0, emA - 300) : 0, rem = P - ev - lightsW;
+    var ev = evW || 0, rem = P - ev - lightsW;
     SA.hist.push({ t: now, r: rem }); while (SA.hist.length && now - SA.hist[0].t > 30 * 60000) SA.hist.shift();
     var span = now - SA.hist[0].t, mn = Math.min.apply(null, SA.hist.map(function (h) { return h.r; }));
     var base = (span < 180000 || mn > 4500) ? 600 : Math.max(150, Math.min(1200, mn)), k = rem - base;
@@ -350,12 +368,12 @@
       if (b && b.output) { on.push(d.name); if (b.apower > 0) lightsW += Number(b.apower); }
     });
     var emR = map[EM] || {}, em = emR["em:0"] || {};
-    var P = em.total_act_power != null ? Number(em.total_act_power) : null, emA = em.a_act_power != null ? Number(em.a_act_power) : null;
-    var evSw = comp(map[EV] || {}, "switch:0"), evOn = !!(evSw && evSw.output);
+    var P = em.total_act_power != null ? Number(em.total_act_power) : null;
+    var evS = evFrom(em), evOn = evS.on;
     var tin = comp(map[INDOOR] || {}, "temperature:0"), tout = comp(map[TEMP] || {}, "temperature:100");
-    var sa = saunaInfer(P, emA, evOn, lightsW);
-    var ev = evOn && emA != null && emA >= 2000 ? Math.max(0, emA - 300) : 0;
-    return { P: P, on: on, lightsW: lightsW, ev: ev, evOn: evOn, sauna: sa.on, saunaW: sa.on ? Math.max(0, sa.est) : 0, saunaSince: sa.since,
+    var sa = saunaInfer(P, evS.w, lightsW);
+    var ev = evS.w;
+    return { P: P, on: on, lightsW: lightsW, ev: ev, evOn: evOn, evKnown: evS.known, evA: [evS.a, evS.b, evS.c], sauna: sa.on, saunaW: sa.on ? Math.max(0, sa.est) : 0, saunaSince: sa.since,
       tin: tin && tin.tC != null ? Number(tin.tC) : null, tout: tout && tout.tC != null ? Number(tout.tC) : null, online: Object.keys(map).length > 0 };
   }
   function kW(w) { return w == null ? "—" : w >= 100 ? num(w / 1000, w >= 10000 ? 1 : 2) + " kW" : Math.round(w) + " W"; }
@@ -405,6 +423,15 @@
     $("dDay").innerHTML = y && y.eur != null ? "eilen <b>" + num(y.eur, 2) + " €</b> · " + num(y.kwh, 1) + " kWh" : "eilisen tietoa ei ole";
     $("dWeek").innerHTML = wk && e.week && e.week.length ? "keskim. <b>" + num(wk.kwh / e.week.length, 1) + " kWh</b> / vrk" : "";
     $("dMonth").innerHTML = prev && prev.eur != null ? "viime kk <b>" + num(prev.eur, 0) + " €</b> · " + num(prev.kwh, 0) + " kWh" : "";
+    function split(id, b) {
+      var el = $(id); if (!el) return;
+      if (!b || b.evKwh == null || b.kwh == null) { el.hidden = true; return; }
+      el.hidden = false;
+      el.innerHTML = '<div><i class="ev"></i>Auto <b>' + num(b.evKwh, b.evKwh >= 100 ? 0 : 1) + ' kWh</b> · <b>' + num(b.evEur, 2) + ' €</b></div><div><i></i>Muu <b>' + num(b.restKwh, b.restKwh >= 100 ? 0 : 1) + ' kWh</b> · <b>' + num(b.restEur, 2) + ' €</b></div>';
+    }
+    split("sDay", e.today); split("sWeek", e.weekTotal); split("sMonth", e.monthTotal);
+    var en = $("evNote"), sinceT = e.ev && e.ev.since ? new Date(e.ev.since) : null;
+    if (en) { en.hidden = !e.ev; if (e.ev) en.textContent = "Auton osuus mitataan vaihevirroista (kaikilla vaiheilla yht.aikaa ≥ 9,6 A, ~6,9 kW)" + (sinceT && !isNaN(sinceT) ? " " + sinceT.toLocaleString("fi-FI", { timeZone: "Europe/Helsinki", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) + " alkaen; sitä ennen kulutusta ei voi eritellä" : "") + ". Arvio, vain tieto."; }
     if (e.spotNow != null) $("foot").textContent = "Pörssi nyt " + num(e.spotNow, 1) + " snt/kWh · hinnat: pörssi + Savon Voima siirto ja vero 8,12 snt/kWh, ei perusmaksua.";
     paintCmp(); drawChart(false); paintHero();
   }
@@ -428,7 +455,7 @@
   // ===== Mittari + virtauskaavio =====
   var GC = 2 * Math.PI * 76, GARC = GC * 0.75, _gv = null, _flowBuilt = false;
   var LOADS = [
-    { k: "ev", n: "Auton lataus", tag: "arvio", c: "#7eb8e0", y: 32 },
+    { k: "ev", n: "Auton lataus", tag: "vaihevirrat", c: "#7eb8e0", y: 32 },
     { k: "sauna", n: "Kiuas", tag: "arvio", c: "#ff8a4c", y: 94 },
     { k: "light", n: "Valot", tag: "mitattu", c: "#ffd84d", y: 156 },
     { k: "other", n: "Muu (lämmitys ym.)", tag: "jäännös", c: "#4ecdc4", y: 218 }
@@ -484,11 +511,13 @@
       var w = parts[o.k], share = w / tot, on = w > 20;
       o.base.setAttribute("stroke-width", on ? (2 + 11 * Math.sqrt(share)).toFixed(1) : 1.5);
       o.run.setAttribute("stroke-width", on ? (1.5 + 8 * Math.sqrt(share)).toFixed(1) : 1); o.run.setAttribute("opacity", on ? 1 : 0);
-      var txt = o.k === "ev" ? (w > 20 ? kW(w) : (d.evOn ? "ei lataa" : "estetty")) : o.k === "sauna" ? (w > 20 ? kW(w) : "ei päällä") : kW(w);
+      var txt = o.k === "ev" ? (w > 20 ? "Lataa nyt, ~" + num(w / 1000, 1) + " kW" : "Ei lataa") : o.k === "sauna" ? (w > 20 ? kW(w) : "ei päällä") : kW(w);
       o.val.innerHTML = '<tspan class="fl-vb" style="fill:' + (on ? "#f4f1ea" : "#98a1ae") + ';font-weight:700">' + esc(txt) + "</tspan>";
     });
     $("pNote").textContent = "arviot merkitty";
     var hr = sp != null ? (P / 1000) * (sp + 8.12) / 100 : null;
+    var pe = $("pEv"); pe.hidden = !d.evKnown;
+    if (d.evKnown) pe.innerHTML = d.evOn ? "🚗 <b>Lataa nyt</b> · ~" + num(d.ev / 1000, 1) + " kW · " + d.evA.map(function (x) { return num(x, 1); }).join(" / ") + " A" : "🚗 Ei lataa";
     $("pHour").innerHTML = hr != null ? "≈ <b>" + num(hr, hr < 0.1 ? 3 : 2) + "</b> € / h nykyteholla" : "€/h: hintaa ei saatu";
   }
 
@@ -572,7 +601,7 @@
   function monthRows() {
     var e = S.en; if (!e || !e.month) return null; var t = dh(Date.now()).d, ym = t.slice(0, 7), n = new Date(Date.UTC(Number(ym.slice(0, 4)), Number(ym.slice(5, 7)), 0)).getUTCDate(), by = {};
     e.month.forEach(function (m) { by[m.date] = m; });
-    var rows = []; for (var i = 1; i <= n; i++) { var d = ym + "-" + pad2(i), m = by[d]; rows.push({ lbl: String(i), full: dLbl(d), v: m && m.kwh != null ? m.kwh : null, eur: m ? m.eur : null, sp: m && m.spotAvg != null ? m.spotAvg : null, est: m && m.est, now: d === t, partial: m && m.partial }); }
+    var rows = []; for (var i = 1; i <= n; i++) { var d = ym + "-" + pad2(i), m = by[d]; rows.push({ lbl: String(i), full: dLbl(d), v: m && m.kwh != null ? m.kwh : null, eur: m ? m.eur : null, sp: m && m.spotAvg != null ? m.spotAvg : null, est: m && m.est, now: d === t, partial: m && m.partial, ev: m && m.evKwh > 0 ? m.evKwh : null, evEur: m && m.evEur }); }
     return rows;
   }
   function drawChart(animate) {
@@ -595,6 +624,7 @@
     rows.forEach(function (r, i) {
       var x = L + i * cw, bw = Math.max(2, cw * 0.66);
       if (r.v != null) g += '<rect class="bar' + (r.now ? " now" : "") + '" style="--i:' + i + '" x="' + (x + (cw - bw) / 2).toFixed(1) + '" y="' + y(r.v).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, H - B - y(r.v)).toFixed(1) + '" rx="3"' + (r.est ? ' opacity=".6"' : "") + "/>";
+      if (r.v != null && r.ev) { var eh = Math.min(r.ev, r.v); g += '<rect class="bar evp" style="--i:' + i + '" x="' + (x + (cw - bw) / 2).toFixed(1) + '" y="' + y(eh).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, H - B - y(eh)).toFixed(1) + '" rx="3"/>'; }
       if (i % step === 0 || i === n - 1 && _tab === "month") g += '<text x="' + (x + cw / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + r.lbl + "</text>";
       if (r.sp != null) sp.push((x + cw / 2).toFixed(1) + "," + ys(r.sp).toFixed(1));
       if (r.g != null) gh.push((x + cw / 2).toFixed(1) + "," + y(r.g).toFixed(1));
@@ -604,7 +634,7 @@
     if (sp.length > 1) g += '<polyline class="spot" pathLength="1" points="' + sp.join(" ") + '"/>';
     g += '<line class="cur" id="chCur" x1="0" x2="0" y1="' + T + '" y2="' + (H - B) + '" style="display:none"/>';
     svg.innerHTML = g; _geo = { L: L, cw: cw, W: W, n: n };
-    $("lgGhost").hidden = !(gh.length > 5 && _tab === "day"); $("lgAvg").hidden = avgV == null; $("lgAvg").lastChild.textContent = avgV != null ? "Keskiarvo " + num(avgV, 1) + " kWh/pv" : "";
+    $("lgGhost").hidden = !(gh.length > 5 && _tab === "day"); $("lgEv").hidden = !(_tab === "month" && rows.some(function (r) { return r.ev; })); $("lgAvg").hidden = avgV == null; $("lgAvg").lastChild.textContent = avgV != null ? "Keskiarvo " + num(avgV, 1) + " kWh/pv" : "";
     $("chNote").textContent = _tab === "day" ? "Shelly EM-3p · 15 min näytteet · mitattu" : (rows.some(function (r) { return r.est; }) ? "himmeä = hinta arvioitu päivän keskihinnalla" : "tunti × tunti -hinnoittelu · mitattu");
   }
   function niceCeil(v) { var p = Math.pow(10, Math.floor(Math.log10(v))), f = v / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; }
@@ -612,7 +642,7 @@
     var r = _rows && _rows[i], el = $("chRead"); if (!r) { el.textContent = "Kosketa tai vie hiiri käyrän päälle"; return; }
     var cur = $("chCur"), x = _geo.L + (i + 0.5) * _geo.cw; if (cur) { cur.setAttribute("x1", x); cur.setAttribute("x2", x); cur.style.display = ""; }
     if (_tab === "day") el.innerHTML = "<b>" + r.full + "</b> · " + (r.v != null ? "<b>" + num(r.v, 2) + " kW</b>" : "ei vielä dataa") + (r.sp != null ? " · pörssi <b>" + num(r.sp, 1) + "</b> snt" : "") + (r.g != null ? " · eilen " + num(r.g, 2) + " kW" : "");
-    else el.innerHTML = "<b>" + r.full + "</b> · " + (r.v != null ? "<b>" + num(r.v, 1) + " kWh</b>" + (r.eur != null ? " · <b>" + num(r.eur, 2) + " €</b>" : "") + (r.sp != null ? " · pörssi ka " + num(r.sp, 1) + " snt" : "") + (r.est ? " (hinta arvio)" : "") + (r.partial ? " · kesken" : "") : "ei tietoa");
+    else el.innerHTML = "<b>" + r.full + "</b> · " + (r.v != null ? "<b>" + num(r.v, 1) + " kWh</b>" + (r.eur != null ? " · <b>" + num(r.eur, 2) + " €</b>" : "") + (r.ev ? " · auto " + num(r.ev, 1) + " kWh / " + num(r.evEur, 2) + " €" : "") + (r.sp != null ? " · pörssi ka " + num(r.sp, 1) + " snt" : "") + (r.est ? " (hinta arvio)" : "") + (r.partial ? " · kesken" : "") : "ei tietoa");
   }
   (function () {
     var svg = $("chart");

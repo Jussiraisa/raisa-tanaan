@@ -747,9 +747,9 @@
       <div class="chart-panel" data-chart-panel="outdoor" hidden></div>
       <div class="hx-stats">
         <a class="hs" id="hsLights" href="#pohjakuva"><span class="hs-l">Valot</span><b class="skel" id="hLights">—</b><small id="hLightsSub">&nbsp;</small></a>
-        <a class="hs" id="hsPower" href="mokki.html"><span class="hs-l">Teho nyt</span><b class="skel" id="hPower">—</b><small id="hPowerSub">&nbsp;</small></a>
-        <a class="hs" id="hsToday" href="mokki.html"><span class="hs-l">Tänään</span><b class="skel" id="hToday">—</b><small id="hTodaySub">&nbsp;</small></a>
-        <a class="hs" id="hsSauna" href="mokki.html"><span class="hs-l">Sauna</span><b class="skel" id="hSauna">—</b><small id="hSaunaSub">arvio tehosta</small></a>
+        <a class="hs" id="hsPower" href="mokki.html?v=ev1"><span class="hs-l">Teho nyt</span><b class="skel" id="hPower">—</b><small id="hPowerSub">&nbsp;</small></a>
+        <a class="hs" id="hsToday" href="mokki.html?v=ev1"><span class="hs-l">Tänään</span><b class="skel" id="hToday">—</b><small id="hTodaySub">&nbsp;</small></a>
+        <a class="hs" id="hsSauna" href="mokki.html?v=ev1"><span class="hs-l">Sauna</span><b class="skel" id="hSauna">—</b><small id="hSaunaSub">arvio tehosta</small></a>
       </div>
     </div>
   </section>
@@ -757,11 +757,11 @@
   <!-- Pohjakuva: mökin interaktiivinen keskiö (sama istunto, oma sivu toimii myös erikseen) -->
   <section class="plan-sec" id="pohjakuva" aria-label="Pohjakuva">
     <div class="sh"><span>Pohjakuva ja valot</span>
-      <a class="sh-link" id="pohjaLink" href="mokki-pohjakuva.html?v=pk3" aria-label="Avaa pohjakuva koko näytölle">Koko näyttö ›</a>
+      <a class="sh-link" id="pohjaLink" href="mokki-pohjakuva.html?v=pk4" aria-label="Avaa pohjakuva koko näytölle">Koko näyttö ›</a>
     </div>
     <div class="plan-frame" id="planFrameWrap">
       <div class="plan-ph" id="planPh"><span class="cam-ic" aria-hidden="true">⌂</span><b>Ladataan pohjakuvaa…</b></div>
-      <iframe id="planFrame" title="Mökin pohjakuva: valot ja lämpötilat" data-src="mokki-pohjakuva.html?v=pk3"></iframe>
+      <iframe id="planFrame" title="Mökin pohjakuva: valot ja lämpötilat" data-src="mokki-pohjakuva.html?v=pk4"></iframe>
     </div>
   </section>
 
@@ -870,7 +870,7 @@
         </div>
       </section>
 
-      <a class="en-card" id="hero" href="mokki.html" aria-label="Avaa Mökkitilanne: sähkö ja kulutus">
+      <a class="en-card" id="hero" href="mokki.html?v=ev1" aria-label="Avaa Mökkitilanne: sähkö ja kulutus">
         <div class="en-top"><span class="eyebrow" id="heroLbl">Sähköä nyt</span><span class="en-go">Mökkitilanne ›</span></div>
         <div class="en-main">
           <div class="hero-kw" id="heroKw">—<span>kW</span></div>
@@ -1403,8 +1403,9 @@
     if (indoorDev._updated) { var _t = Date.parse(String(indoorDev._updated).replace(" ", "T") + "Z"); if (isFinite(_t)) indoorAt = _t; }
     var outdoorC = outdoor && outdoor.tC != null ? Math.round(Number(outdoor.tC) * 10) / 10 : null;
     var evSw = component(map[SENSOR.ev] || {}, "switch", SENSOR.evCh);
-    // EV-rele on vain pääsulakkeiden kuormanvartija → "lataa" vain kun rele sallii JA A-vaiheella on iso kuorma
-    var evCharge = !!(evSw && evSw.output && em.a_act_power != null && Number(em.a_act_power) >= 2000);
+    // Auton lataus: vain tieto. Pro 3EM vaihevirrat: kaikilla kolmella vaiheella yhtä aikaa >= 9,6 A (auto ~10 A / vaihe)
+    var evI = evFromEm(em);
+    var evCharge = evI.on;
     var saunaDev = findDev("2) sauna");
     var saunaLight = false;
     if (saunaDev) {
@@ -1415,7 +1416,7 @@
     // Kiuas: arvio tehosta (EV-lataus ja valot vähennetty). EV-releestä vain luku.
     var lightsW = 0; lightsOn.forEach(function (n) { if (lightWatts[n] > 0) lightsW += lightWatts[n]; });
     var evRelay = evSw && evSw.output != null ? !!evSw.output : null;
-    var saI = saunaInfer(powerW, em.a_act_power != null ? Number(em.a_act_power) : null, evRelay === true, lightsW);
+    var saI = saunaInfer(powerW, evI.w, lightsW);
     var sauna = !!saI.on;
     var sbRoot = map[SENSOR.setback] || {};
     var floorSw = component(sbRoot, "switch", SENSOR.floorCh);
@@ -1435,6 +1436,8 @@
       lightEnergy: lightEnergy,
       lightWatts: lightWatts,
       evCharge: evCharge,
+      evKnown: evI.known,
+      evW: evI.w,
       sauna: sauna,
       saunaEst: saI.est,
       saunaSince: saI.since,
@@ -1467,10 +1470,21 @@
   var SA_LO = 5300, SA_HI = 6900, SA_HOLD = 6 * 60000, SA_SUSTAIN = 120000;
   var SA = { hist: [], on: false, since: null, bandSince: null, bandN: 0, lastHigh: 0, est: null, ev: 0 };
   var _presLoaded = false;
-  function saunaInfer(powerW, emA, evRelayOn, lightsW) {
+  var EV_MIN_A = 9.6, EVS = { n: 0, up: 0, dn: 0, on: false, known: false, w: 0 };
+  function evFromEm(em) {
+    function nz(v) { return v == null || v === "" || !isFinite(Number(v)) ? null : Number(v); }
+    var a = nz(em.a_current), b = nz(em.b_current), c = nz(em.c_current);
+    EVS.known = a != null && b != null && c != null; EVS.n++;
+    var raw = EVS.known && Math.min(a, b, c) >= EV_MIN_A;
+    if (raw) { EVS.up++; EVS.dn = 0; if (EVS.up >= 2 || EVS.n === 1) EVS.on = true; } else { EVS.dn++; EVS.up = 0; if (EVS.dn >= 2 || EVS.n === 1) EVS.on = false; }
+    var vs = ["a_voltage", "b_voltage", "c_voltage"].map(function (k) { var x = nz(em[k]); return x != null && x > 150 && x < 280 ? x : 230; });
+    EVS.w = EVS.known && EVS.on ? 10 * (vs[0] + vs[1] + vs[2]) : 0;
+    return EVS;
+  }
+  function saunaInfer(powerW, evW, lightsW) {
     var now = Date.now();
     if (powerW == null || isNaN(powerW)) { SA.est = null; return SA; }
-    var ev = (evRelayOn && emA != null && Number(emA) >= 2000) ? Math.max(0, Number(emA) - 300) : 0;
+    var ev = evW || 0;
     var rem = powerW - ev - (lightsW || 0);
     SA.hist.push({ t: now, r: rem });
     while (SA.hist.length && now - SA.hist[0].t > 30 * 60000) SA.hist.shift();
@@ -1512,8 +1526,8 @@
     var fe = el("flagEv");
     if (fe) {
       fe.className = "flag" + (d.evCharge ? " on" : "");
-      el("evState").textContent = !has ? "—" : d.evCharge ? "Lataa" : d.evRelay === false ? "Rajoitettu" : d.evRelay ? "Ei lataa" : "—";
-      el("evSub").textContent = !has ? "vain tila" : d.evCharge ? "arvio A-vaiheen kuormasta" : d.evRelay === false ? "kuormanvartija rajoittaa" : d.evRelay ? "rele sallii · ei kuormaa" : "rele ei vastaa";
+      el("evState").textContent = !has ? "—" : d.evCharge ? "Lataa nyt" : d.evKnown ? "Ei lataa" : "—";
+      el("evSub").textContent = !has ? "vain tila" : d.evCharge ? "~" + kwTxt(d.evW) + " · 3 vaihetta ~10 A · vain tieto" : d.evKnown ? "ei kuormaa kolmella vaiheella · vain tieto" : "vaihevirtaa ei saatu";
     }
     var age = el("hAge"), stale = has && Date.now() - Number(d.updated) > 45000;
     if (!has) { age.textContent = _liveOk ? "Ladataan…" : "Yhdistetään…"; age.className = "age-chip stale"; }

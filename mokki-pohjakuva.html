@@ -525,9 +525,13 @@ function parseStatus(payload) {
     CL.emW = num(em.total_act_power);
     if (CL.emW == null && [em.a_act_power, em.b_act_power, em.c_act_power].some(function (x) { return x != null; })) CL.emW = (num(em.a_act_power) || 0) + (num(em.b_act_power) || 0) + (num(em.c_act_power) || 0);
     CL.emA = num(em.a_act_power);
+    // Auton lataus (vain tieto): Pro 3EM vaihevirrat, kaikilla kolmella vaiheella yhtä aikaa >= 9,6 A (~10 A / vaihe, ~6,9 kW)
+    var ia = num(em.a_current), ib = num(em.b_current), ic = num(em.c_current);
+    CL.evKnown = ia != null && ib != null && ic != null;
+    CL.evOn = CL.evKnown && Math.min(ia, ib, ic) >= 9.6;
+    CL.evW = CL.evOn ? 10 * ((num(em.a_voltage) || 230) + (num(em.b_voltage) || 230) + (num(em.c_voltage) || 230)) : 0;
   }
   CL.emAt = updAt(emR);
-  var ev = component(map[EV_ID], "switch", 0); CL.evOn = ev && ev.output != null ? !!ev.output : null;   // vain luku
   var fl = map[FLOOD_ID];
   CL.floodSeen = !!fl;
   if (fl) {
@@ -544,9 +548,8 @@ var SA_LO = 5300, SA_HI = 6900, SA_HOLD = 6 * 60000, SA_SUSTAIN = 120000;
 var SA = { hist: [], on: false, since: null, bandSince: null, bandN: 0, lastHigh: 0, est: null, rem: null, base: null, ev: 0, demo: false };
 var SAUNA_DISP = 0;
 function evEstimate() {
-  // EV-releissä ei ole tehomittausta → sama päättely kuin pääsivun "lataa": rele sallii ja A-vaiheella ≥ 2 kW
-  if (!CL.evOn || CL.emA == null || CL.emA < 2000) return 0;
-  return Math.max(0, CL.emA - 300);
+  // Auton lataus päätellään Pro 3EM:n vaihevirroista (kaikilla vaiheilla >= 9,6 A) → nimellisteho 10 A x 3 vaihetta
+  return CL.evOn ? CL.evW : 0;
 }
 function saunaUpdate(now) {
   if (SA.demo) return;
@@ -1747,7 +1750,7 @@ function paintClimate() {
   else sub = "arvio tehosta: talo " + kW(CL.emW) + (SA.ev > 0 ? " − sähköauto ~" + kW(SA.ev) : "") + " − valot " + Math.round(CL.lightsW) + " W − peruskuorma ~" + kW(SA.base);
   h += clRow("Sauna (kiuas 6 kW)", esc(sub) + (SA.on && SA.since ? " · lämmennyt noin " + sinceTxt(SA.since) : ""), SA.on ? 'Lämpiää <span class="u">~' + kW(SA.est) + "</span>" : "Ei lämpiä", false, SA.on ? "hot" : "");
   var el = document.getElementById("clim");
-  if (el) el.innerHTML = h + '<p class="note">Saunaa ei voi ohjata etänä. Kiuaksen tila on <b>arvio</b>: jos talon teho miinus sähköauton lataus, valot ja peruskuorma pysyy noin 6 kW:ssa vähintään 2 minuuttia, sauna lämpiää. Sähköauton latausta ei mitata erikseen, vaan se arvioidaan A-vaiheesta kuten pääsivulla.</p>';
+  if (el) el.innerHTML = h + '<p class="note">Saunaa ei voi ohjata etänä. Kiuaksen tila on <b>arvio</b>: jos talon teho miinus sähköauton lataus, valot ja peruskuorma pysyy noin 6 kW:ssa vähintään 2 minuuttia, sauna lämpiää. Sähköauton lataus päätellään vaihevirroista (kaikilla kolmella vaiheella yhtä aikaa ≥ 9,6 A, ~6,9 kW) kuten pääsivulla – vain tieto.</p>';
   var ts = document.getElementById("tsum");
   if (ts) ts.innerHTML = "<b" + (inOld ? ' class="o"' : "") + ">" + fmtC(CL.inC) + "</b> sisällä · <b" + (outOld ? ' class="o"' : "") + ">" + fmtC(CL.outC) + "</b> ulkona" + (SA.on ? ' · <b class="hot">sauna lämpiää</b>' : "");
   buildChips();

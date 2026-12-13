@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797160963179,
+  "updated": 1797170339453,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -624,15 +624,6 @@
       "status": ""
     },
     {
-      "id": "info-wilma-mea-ke3-koe-2026-12-11",
-      "who": "mea",
-      "title": "KE3-koe",
-      "date": "2026-12-11",
-      "start": "14:15",
-      "kind": "info",
-      "note": "Wilma 6.10."
-    },
-    {
       "id": "info-wilma-ellen-nerf-kerho-2027-01-11",
       "who": "ellen",
       "title": "Kevään nerf-kerho ma 14–15 (alkaen 11.1.2027)",
@@ -668,7 +659,7 @@
       "title": "RUB12 Delprov 3 (ruotsin koe)",
       "date": "2026-12-17",
       "kind": "info",
-      "note": "Wilma 19.11. Ei kellonaikaa."
+      "note": "Wilma 19.11. Ei kellonaikaa. Wilma 13.12.: kaverit ja vaatteet, substantiivit."
     },
     {
       "id": "info-wilma-milla-aanitiedosto-2027-01-14",
@@ -686,7 +677,7 @@
       "start": "11:15",
       "end": "12:00",
       "kind": "info",
-      "note": "Wilma 3.12. aamu: 11.15–12.00 (JenPu/KoEe). Aiemmin Wilma 23.11. ilman kellonaikaa."
+      "note": "Wilma 3.12. aamu: 11.15–12.00 (JenPu/KoEe). Aiemmin Wilma 23.11. ilman kellonaikaa. Wilma 13.12.: koealue s. 40–65."
     },
     {
       "id": "info-wilma-milla-ena01-valikoe-verbit-2026-12-15",
@@ -812,24 +803,6 @@
       "note": "Wilma 1.12. Ei kellonaikaa."
     },
     {
-      "id": "info-wilma-milla-pitka-uusinta-ilmo-2026-12-11",
-      "who": "milla",
-      "title": "DL: ilmoittaudu pitkän uusintaan (Forms, Klassikan sivut)",
-      "date": "2026-12-08",
-      "dateEnd": "2026-12-11",
-      "kind": "info",
-      "note": "Wilma 7.12. ilta. Ilmoittautuminen ke 9.12. klo 8 – pe 11.12. klo 14.30 Forms-lomakkeella Klassikan sivuilla. Näkyy taululla jo ti 8.12."
-    },
-    {
-      "id": "info-wilma-milla-maa02-valitesti-2026-12-11",
-      "who": "milla",
-      "title": "MAA02.5 välitesti",
-      "date": "2026-12-11",
-      "start": "11:30",
-      "kind": "info",
-      "note": "Wilma 7.12. ilta. Loppuaika ei tiedossa."
-    },
-    {
       "id": "info-wilma-milla-pikkujoulut-2026-12-17",
       "who": "milla",
       "title": "Pikkujoulut",
@@ -859,7 +832,7 @@
       "title": "ENA7 sanakoe (kpl 5 kuvasanasto)",
       "date": "2026-12-16",
       "kind": "info",
-      "note": "Wilma 7.12. ilta. TB s. 38, WB s. 62 rastitetut sanat. Ei kellonaikaa."
+      "note": "Wilma 7.12. ilta. TB s. 38, WB s. 62 rastitetut 7 sanaa. Ei kellonaikaa."
     },
     {
       "id": "info-wilma-samuel-liikunta-ulkona-2026-12-15",
@@ -892,17 +865,6 @@
       "date": "2026-12-22",
       "kind": "info",
       "note": "Wilma 9.12. iltapäivä: Jynkänlahden koulun joulutiedote 2026. Aloitus lukkarin mukaisesti; joulukirkko klo 8.15 Kallaveden kirkossa (jos koulu alkaa myöhemmin, tullaan lukujärjestyksen mukaan). Joulujuhla klo 10.00, ruokailu juhlan jälkeen. Välitodistusten jako 13.45 kotiluokassa. Kaikilla koulupäivä päättyy klo 14.00."
-    },
-    {
-      "id": "info-kyyti-ellen-ambrosia-2026-12-11",
-      "who": "ellen",
-      "title": "Kyytiehdotus Ellen Ambrosia 16.00 Luola: Jussi vie n. 15.40 (ehdotus, varmistamatta)",
-      "date": "2026-12-11",
-      "start": "16:00",
-      "end": "18:30",
-      "place": "Luola",
-      "kind": "info",
-      "note": "Pe-oletus: vienti aina meidän (Jussi 25.9./30.9.). Jussin Google- ja Outlook-kalenteri pe 11.12. tyhjä; Riikkaa ei merkitty poissaolevaksi. Haku ei osa oletusta, varmistamatta."
     },
     {
       "id": "info-wilma-mea-jouluelokuva-2026-12-14",
@@ -939,26 +901,6 @@
       "kind": "info",
       "place": "Espoo",
       "dateEnd": "2027-06-13"
-    },
-    {
-      "id": "sheet-mea-2026-12-11",
-      "who": "mea",
-      "title": "Lianna",
-      "date": "2026-12-11",
-      "start": "18:00",
-      "end": "20:30",
-      "place": "",
-      "kind": "treeni"
-    },
-    {
-      "id": "sheet-milla-2026-12-11",
-      "who": "milla",
-      "title": "Vivida",
-      "date": "2026-12-11",
-      "start": "18:00",
-      "end": "20:30",
-      "place": "BellaCenter",
-      "kind": "treeni"
     }
   ],
   "schoolLunch": {

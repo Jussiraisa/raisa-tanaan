@@ -258,6 +258,36 @@ body.locked #login{display:grid}
 .stage.day .lamp .lbl{color:#10161d;text-shadow:0 0 5px rgba(255,255,255,.9),0 0 2px rgba(255,255,255,.9)}
 .stage.day .hint{color:#3c4854}
 .chip[hidden]{display:none}
+
+/* ---- v3: selkeämmät painikkeet ---- */
+.bar{display:flex;flex-wrap:wrap;gap:8px;overflow:visible;padding:12px 2px 4px}
+.chip{min-height:48px;padding:8px 14px 8px 12px;gap:8px;font-size:14px;font-weight:700;border-width:1.5px;border-color:rgba(255,255,255,.22);color:#dfe5ec;background:#1c2430;touch-action:manipulation}
+.chip .ic{font-size:17px;line-height:1;display:inline-flex;align-items:center;justify-content:center;min-width:20px}
+.chip .st{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:rgba(255,255,255,.12);color:#c9d1db;margin-left:2px}
+.chip.on{color:#1a1206;background:linear-gradient(180deg,#ffd08a,#ffb45e);border-color:#ffd9a0;box-shadow:0 2px 10px rgba(255,180,94,.35)}
+.chip.on .st{background:rgba(26,18,6,.82);color:#ffe2b0}
+.chip.t{color:#dfe5ec}
+.chip.t.on{color:#04161a;background:linear-gradient(180deg,#8ff0e3,#4fd1c5);border-color:#b6f5ec;box-shadow:0 2px 10px rgba(79,209,197,.3)}
+.chip.t.on .st{background:rgba(4,22,26,.8);color:#bff7ef}
+.chip.act{border-style:dashed}
+.chip:focus-visible,.row:focus-visible,.lamp:focus-visible,.zoomctl button:focus-visible{outline:3px solid #8ff0e3;outline-offset:2px}
+.zoomctl button{width:48px;height:48px;border-radius:15px;font-size:24px;border:1.5px solid rgba(255,255,255,.25)}
+.zoomctl .zreset{font-size:20px}
+.row{min-height:56px;padding:10px 10px}
+.row .tg{width:70px;height:34px}
+.row .tg::after{width:26px;height:26px;top:4px;left:4px}
+.row.on .tg::after{left:40px}
+.row .tg::before{content:"POIS";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:8px;font-weight:800;letter-spacing:.02em;color:#c3cad3}
+.row.on .tg::before{content:"ON";left:9px;right:auto;color:#3a2408}
+.row{border:1px solid transparent}
+.row.on{background:rgba(255,180,94,.08);border-color:rgba(255,190,110,.22)}
+.lamp{width:48px;height:48px;margin:-24px 0 0 -24px}
+@media (max-width:560px){
+  .bar{gap:7px}
+  .chip{min-height:46px;font-size:13.5px;padding:7px 11px 7px 10px}
+  .hint{display:none}
+}
+
 </style>
 </head>
 <body class="wide">
@@ -285,14 +315,14 @@ body.locked #login{display:grid}
       </div>
     </div>
     <div class="bar" id="bar">
-      <button class="chip" id="cOut"><span class="sw"></span>Ulkoalue</button>
-      <button class="chip" id="cIlta"><span class="sw"></span>Iltavalot</button>
-      <button class="chip" id="cRoof"><span class="sw"></span>Katto</button>
-      <button class="chip t" id="cLow" hidden>Matala kulma</button>
-      <button class="chip t" id="cTheme">Päivä/yö: auto</button>
-      <button class="chip t" id="cLoft">Parvi näkyviin</button>
-      <button class="chip t" id="cTop">Ylhäältä</button>
-      <button class="chip t" id="cRot">↻ Käännä</button>
+      <button class="chip" id="cOut" aria-pressed="false"><span class="ic" aria-hidden="true">🌳</span><span class="tx">Ulkoalue</span><span class="st"></span></button>
+      <button class="chip" id="cIlta" aria-pressed="false"><span class="ic" aria-hidden="true">🌙</span><span class="tx">Iltavalot</span><span class="st"></span></button>
+      <button class="chip" id="cRoof" aria-pressed="false"><span class="ic" aria-hidden="true">🏠</span><span class="tx">Katto</span><span class="st"></span></button>
+      <button class="chip t" id="cLow" hidden aria-pressed="false"><span class="ic" aria-hidden="true">📐</span><span class="tx">Matala kulma</span><span class="st"></span></button>
+      <button class="chip t" id="cTheme"><span class="ic" aria-hidden="true">🌗</span><span class="tx">Päivä/yö: auto</span></button>
+      <button class="chip t" id="cLoft" aria-pressed="false"><span class="ic" aria-hidden="true">🪜</span><span class="tx">Parvi näkyviin</span><span class="st"></span></button>
+      <button class="chip t" id="cTop" aria-pressed="false"><span class="ic" aria-hidden="true">🔝</span><span class="tx">Ylhäältä</span><span class="st"></span></button>
+      <button class="chip t act" id="cRot"><span class="ic" aria-hidden="true">↻</span><span class="tx">Käännä</span></button>
     </div>
   </div>
   <div class="side">
@@ -619,10 +649,10 @@ function pal() {
     d: d,
     g0: d ? (w ? "#eef3f7" : "#6d8a52") : (w ? "#36424f" : "#16231f"), g1: d ? (w ? "#cbd8e2" : "#4b673b") : (w ? "#121a23" : "#0a110f"),
     l0: d ? (w ? "#d6e3ed" : "#79a6c4") : (w ? "#0d1c2a" : "#0f2233"), l1: d ? (w ? "#bccfdd" : "#4a7a9b") : "#050c14",
-    deck: d ? ["#a8885f", "#d2b280"] : ["#4a3a2c", "#74603f"], deckLn: d ? "rgba(70,48,24,.35)" : "rgba(10,6,3,.45)",
+    deck: d ? ["#a9865a", "#d6b584"] : ["#4d3d2e", "#7a6543"], deckLn: d ? "rgba(70,48,24,.35)" : "rgba(10,6,3,.45)",
     plinth: d ? "#3a3b3e" : "#131518", glow: d ? 0.28 : 1,
     clad: d ? "#2e3034" : "#202226", cladLn: d ? "rgba(255,255,255,.10)" : "rgba(255,255,255,.055)", inner: d ? "#8f6e4a" : "#6b5238",
-    roofTop: d ? (w ? "#e4ebf2" : "#4b5058") : (w ? "#8a97a5" : "#2b2f35"), fascia: d ? "#26282b" : "#18191b", soffit: d ? "#dcbf92" : "#9a7d58",
+    roofTop: d ? (w ? "#e9eff4" : "#3a3e45") : (w ? "#7f8c9a" : "#23262b"), fascia: d ? "#1f2124" : "#141517", fasciaTop: d ? "#55595f" : "#3a3d42", soffit: d ? "#e2c79c" : "#a8875f",
     treeA: d ? ["#2d5a3a", "#3f7a4c"] : ["#10241c", "#1d3a2c"], pine: d ? ["#245236", "#2a5e3d", "#33704a"] : ["#13271d", "#183022", "#1d3828"],
     floorMin: d ? 0.55 : 0, lbl: d ? "rgba(30,24,18,.55)" : "rgba(220,228,236,.28)"
   };
@@ -718,7 +748,7 @@ function extWallSolids() {
 }
 function roofSolids() {
   var out = [], topVis = se > RK * ca * ce;
-  if (topVis) ROOFS.forEach(function (R, i) { EXTDEFS += '<clipPath id="clroof' + i + '"><polygon points="' + pts(R.p.map(function (p) { return [p[0], p[1], roofAt(p[1], R.dz) + RT]; })) + '"/></clipPath>'; });
+  if (topVis) ROOFS.forEach(function (R, i) { EXTDEFS += '<linearGradient id="roofg' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + shade(PL.roofTop, WINTER ? 1.02 : 1.45) + '"/><stop offset="0.55" stop-color="' + PL.roofTop + '"/><stop offset="1" stop-color="' + shade(PL.roofTop, WINTER ? 0.9 : 0.72) + '"/></linearGradient><clipPath id="clroof' + i + '"><polygon points="' + pts(R.p.map(function (p) { return [p[0], p[1], roofAt(p[1], R.dz) + RT]; })) + '"/></clipPath>'; });
   // etureunat / paksuus
   var fs = "";
   FASC.forEach(function (f) {
@@ -729,24 +759,38 @@ function roofSolids() {
       fs += '<polygon points="' + pts([[f[0],f[1],za + RT],[f[2],f[3],zb + RT],[f[2],f[3],hb],[f[0],f[1],ha]]) + '" fill="' + shade(PL.fascia, lum) + '"/>';
     } else {
       fs += '<polygon points="' + pts([[f[0],f[1],za + 90],[f[2],f[3],zb + 90],[f[2],f[3],zb + RT],[f[0],f[1],za + RT]]) + '" fill="' + shade(PL.fascia, lum) + '"/>';
+      fs += '<polygon points="' + pts([[f[0],f[1],za + RT - 26],[f[2],f[3],zb + RT - 26],[f[2],f[3],zb + RT],[f[0],f[1],za + RT]]) + '" fill="' + PL.fasciaTop + '" fill-opacity=".8"/>';
       fs += '<polygon points="' + pts([[f[0],f[1],za],[f[2],f[3],zb],[f[2],f[3],zb + 90],[f[0],f[1],za + 90]]) + '" fill="' + shade(PL.soffit, lum * 1.05) + '"/>';
     }
   });
   var top = "";
   if (topVis) {
-    ROOFS.forEach(function (R) {
+    ROOFS.forEach(function (R, ri) {
       var q = R.p.map(function (p) { return [p[0], p[1], roofAt(p[1], R.dz) + RT]; });
-      top += '<polygon points="' + pts(q) + '" fill="' + PL.roofTop + '"/>';
-      if (!WINTER) {
-        var xs = R.p.map(function (p) { return p[0]; }), x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), d = "";
-        var ys = R.p.map(function (p) { return p[1]; }), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
-        for (var x = x0 + 450; x < x1; x += 600) {
-          var a = P(x, y0 + 40, roofAt(y0 + 40, R.dz) + RT), b = P(x, y1 - 40, roofAt(y1 - 40, R.dz) + RT);
-          d += "M" + a[0].toFixed(0) + "," + a[1].toFixed(0) + "L" + b[0].toFixed(0) + "," + b[1].toFixed(0);
-        }
-        top += '<path d="' + d + '" stroke="rgba(255,255,255,.07)" stroke-width="1" fill="none" vector-effect="non-scaling-stroke" clip-path="url(#clroof' + (R.dz ? 1 : 0) + ')"/>';
+      var base = PL.roofTop, snow = WINTER;
+      top += '<polygon points="' + pts(q) + '" fill="url(#roofg' + ri + ')"/>';
+      // saumat (kaltevuuden suuntaan) + varjot
+      var xs = R.p.map(function (p) { return p[0]; }), x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
+      var ys = R.p.map(function (p) { return p[1]; }), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+      var d = "", dl = "";
+      for (var x = x0 + 380; x < x1 - 60; x += 380) {
+        var a = P(x, y0 + 60, roofAt(y0 + 60, R.dz) + RT + 2), b = P(x, y1 - 60, roofAt(y1 - 60, R.dz) + RT + 2);
+        d += "M" + a[0].toFixed(0) + "," + a[1].toFixed(0) + "L" + b[0].toFixed(0) + "," + b[1].toFixed(0);
+        var a2 = P(x + 28, y0 + 60, roofAt(y0 + 60, R.dz) + RT + 2), b2 = P(x + 28, y1 - 60, roofAt(y1 - 60, R.dz) + RT + 2);
+        dl += "M" + a2[0].toFixed(0) + "," + a2[1].toFixed(0) + "L" + b2[0].toFixed(0) + "," + b2[1].toFixed(0);
       }
+      top += '<g clip-path="url(#clroof' + ri + ')"><path d="' + d + '" stroke="' + (snow ? "rgba(90,110,130,.30)" : "rgba(0,0,0,.42)") + '" stroke-width="1.3" fill="none" vector-effect="non-scaling-stroke"/><path d="' + dl + '" stroke="' + (snow ? "rgba(255,255,255,.55)" : "rgba(255,255,255,.13)") + '" stroke-width="1" fill="none" vector-effect="non-scaling-stroke"/>';
+      // kiilto: vaalea vyöhyke katon yläosassa (pohjoisreuna)
+      top += '</g>';
+      // räystään reunalista: tumma ohut viiva etureunassa
+      top += '<polygon points="' + pts(q) + '" fill="none" stroke="' + (snow ? "rgba(120,140,160,.55)" : "rgba(0,0,0,.6)") + '" stroke-width="1.4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>';
     });
+    // piippu (takka/kiuas) – pystysuora tumma putki katolla, likimääräinen paikka
+    (function () {
+      var cx = 6050, cy = 2500, dz = planeDz(cx, cy), zb = roofAt(cy, dz) + RT, zt = zb + 1150;
+      top += boxSvg([cx - 110, cx + 110, cy - 110, cy + 110, zb - 40, zt], "#2a2c30", "#55585e");
+      top += boxSvg([cx - 160, cx + 160, cy - 160, cy + 160, zt, zt + 70], "#1b1c1f", "#3c3f44");
+    })();
   }
   out.push({ d: P(5900, 3300, 0)[2] + 3200, s: top + fs });
   if (!topVis) {
@@ -1072,7 +1116,7 @@ function placeLamps(scale) {
     var z = L.room === "parvi" ? (WALL_H + 300) + (L.z - WALL_H - 300) * lo : L.z;
     var p = P(L.at[0], L.at[1], z);
     var x = (p[0] - VB.x) * scale, y = (p[1] - VB.y) * scale;
-    var off = x < -30 || y < -30 || x > W + 30 || y > H + 30;
+    var off = x < -30 || y < -30 || x > W + 30 || y > H + 30 || (EXT && !L.out);
     if (el._off !== off) { el.style.display = off ? "none" : ""; el._off = off; }
     el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)";
     var op = lo.toFixed(2);
@@ -1322,7 +1366,13 @@ function paintAll() {
   document.getElementById("cTop").classList.toggle("on", V.tEl > 70);
   document.getElementById("cRoof").classList.toggle("on", EXT);
   document.getElementById("cLow").hidden = !EXT; document.getElementById("cLow").classList.toggle("on", V.tEl < 12);
-  document.getElementById("cTheme").textContent = THEME === "auto" ? "Päivä/yö: auto (" + (DAYNOW ? "päivä" : "yö") + ")" : (THEME === "day" ? "☀ Päivä" : "☾ Yö");
+  ["cOut", "cIlta", "cRoof", "cLow", "cLoft", "cTop"].forEach(function (id) {
+    var c = document.getElementById(id), on = c.classList.contains("on");
+    c.setAttribute("aria-pressed", on ? "true" : "false");
+    var st = c.querySelector(".st"); if (st) st.textContent = on ? "Päällä" : "Pois";
+  });
+  var ct = document.getElementById("cTheme"); ct.querySelector(".ic").textContent = THEME === "auto" ? "🌗" : (THEME === "day" ? "☀️" : "🌙");
+  (document.querySelector("#cTheme .tx") || document.getElementById("cTheme")).textContent = THEME === "auto" ? "Päivä/yö: auto (" + (DAYNOW ? "päivä" : "yö") + ")" : (THEME === "day" ? "Päivä" : "Yö");
   VIEW_DIRTY = true; kick();
 }
 
@@ -1609,8 +1659,8 @@ document.getElementById("zOut").addEventListener("click", function () { zoomButt
 document.getElementById("zReset").addEventListener("click", resetView);
 document.getElementById("cRot").addEventListener("click", function () { V.tAz += 90; AZMODE = "spring"; hap(6); kick(); });
 document.getElementById("cTop").addEventListener("click", function () { V.tEl = V.tEl > 70 ? (EXT ? 22 : 52) : 82; hap(6); paintAll(); });
-function extAz() { return stage.clientWidth < 560 ? 46 : -26; }
-function setExt(on, save) { EXT = !!on; if (save) lsSet("mokkiPohjaKatto", on ? "1" : "0"); V.tEl = on ? 22 : 52; V.tAz = on ? extAz() : defaultAz(); AZMODE = "spring"; SCENE_DIRTY = true; hap(6); paintAll(); }
+function extAz() { return -26; }
+function setExt(on, save) { EXT = !!on; if (save) lsSet("mokkiPohjaKatto2", on ? "1" : "0"); V.tEl = on ? 22 : 52; V.tAz = on ? extAz() : defaultAz(); AZMODE = "spring"; SCENE_DIRTY = true; hap(6); paintAll(); }
 document.getElementById("cRoof").addEventListener("click", function () { setExt(!EXT, true); });
 document.getElementById("cLow").addEventListener("click", function () { V.tEl = V.tEl < 12 ? 22 : 7; hap(6); paintAll(); });
 document.getElementById("cTheme").addEventListener("click", function () { THEME = THEME === "auto" ? "day" : THEME === "day" ? "night" : "auto"; lsSet("mokkiPohjaTeema", THEME); SCENE_DIRTY = true; hap(6); paintAll(); });
@@ -1807,7 +1857,8 @@ V.az = V.tAz = defaultAz();
   var t = QS.get("paiva"); THEME = t === "1" ? "day" : t === "0" ? "night" : (lsGet("mokkiPohjaTeema") || "auto");
   if (THEME !== "day" && THEME !== "night") THEME = "auto";
   var k = QS.get("katto"), lv = lsGet("mokkiPohjaKatto");
-  EXT = k != null ? k === "1" : (lv != null ? lv === "1" : window.self === window.top);   // oletus: ulkoa kokosivulla, leikkauskuva upotuksessa
+  lv = lsGet("mokkiPohjaKatto2");   // uusi avain: vanha tallennettu valinta ei piilota uutta ulkoasua
+  EXT = k != null ? k === "1" : (lv != null ? lv === "1" : true);   // oletus: ulkoa (myös ohjaussivun upotuksessa)
   if (EXT) { V.az = V.tAz = extAz(); V.el = V.tEl = 22; }
   var lo = QS.get("matala"); if (EXT && lo === "1") { V.el = V.tEl = 7; }
   setInterval(function () { if (THEME === "auto" && calcDay() !== DAYNOW) { SCENE_DIRTY = true; paintAll(); } }, 60000);

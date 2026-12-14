@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797225818521,
+  "updated": 1797226641929,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -585,10 +585,40 @@
       "note": "Kyyti auki, kuskia ei arvattu. Mean viikkosuunnitelma (Jussi 13.12.2026)"
     },
     "info-mea-paattarit-2026-12-18": {
-      "driver": "auki",
+      "driver": "varmistamatta",
       "status": "",
       "ride": "vie+hakee",
-      "note": "Kyyti auki, kuskia ei arvattu. Mean viikkosuunnitelma (Jussi 13.12.2026)"
+      "note": "Kyyti varmistamatta, kuskia ei arvattu. Jussilla YKK 17–18; Riikka pikkujouluissa 16.30–21.30, Riikka ei kuskiksi illalla."
+    },
+    "info-kyyti-samuel-welhot-2026-12-15": {
+      "driver": "varmistamatta",
+      "status": "",
+      "ride": ""
+    },
+    "info-kyyti-mea-valmennus-2026-12-15": {
+      "driver": "varmistamatta",
+      "status": "",
+      "ride": ""
+    },
+    "info-kyyti-ellen-ambrosia-2026-12-15": {
+      "driver": "varmistamatta",
+      "status": "",
+      "ride": ""
+    },
+    "info-kyyti-ellen-ambrosia-haku-2026-12-16": {
+      "driver": "varmistamatta",
+      "status": "",
+      "ride": "hakee"
+    },
+    "info-kyyti-ellen-ambrosia-2026-12-18": {
+      "driver": "varmistamatta",
+      "status": "",
+      "ride": ""
+    },
+    "info-kyyti-milla-vivida-2026-12-18": {
+      "driver": "varmistamatta",
+      "status": "",
+      "ride": ""
     }
   },
   "cooks": {
@@ -1000,13 +1030,14 @@
     {
       "id": "info-mea-paattarit-2026-12-18",
       "who": "mea",
-      "title": "Mea päättärit 18–20.30 · kyyti auki",
+      "title": "Mea päättärit 18–20.30 · kyyti varmistamatta",
       "date": "2026-12-18",
       "start": "18:00",
       "end": "20:30",
       "kind": "info",
-      "driver": "auki",
-      "note": "Kyyti auki (Riikka pikkujouluissa 16.30–21.30). Voimistelukalenterissa pe 18.12. klo 18–20.30 on 'Lianna Liiton testit' (BellaCenter), ja 'Lianna päättärit' on merkitty su 20.12. Mean viikkosuunnitelma (Jussi 13.12.2026)"
+      "driver": "varmistamatta",
+      "note": "Kyyti varmistamatta (Chief of Staff 14.12.: Mea ja Milla 18.00 BellaCenter). Jussilla YKK 17–18; Riikka pikkujouluissa 16.30–21.30, Riikka ei kuskiksi illalla. Voimistelukalenterissa pe 18.12. klo 18–20.30 on 'Lianna Liiton testit' (BellaCenter), ja 'Lianna päättärit' on merkitty su 20.12. Mean viikkosuunnitelma (Jussi 13.12.2026)",
+      "status": ""
     },
     {
       "id": "info-riikka-padel-2026-12-19",
@@ -1061,6 +1092,84 @@
       "kind": "info",
       "place": "Espoo",
       "dateEnd": "2027-06-13"
+    },
+    {
+      "id": "info-kyyti-samuel-welhot-2026-12-15",
+      "who": "samuel",
+      "title": "Kyyti Samuel Welhot 16.30–18.00 Lippumäki: kyyti varmistamatta",
+      "date": "2026-12-15",
+      "start": "16:30",
+      "end": "18:00",
+      "place": "Lippumäki",
+      "kind": "info",
+      "driver": "varmistamatta",
+      "status": "",
+      "note": "Kyyti varmistamatta, kuskia ei arvattu. Jussi Finnveran palaverissa 16–17, Jussi ei kuskiksi vientiin. (Chief of Staff 14.12.)"
+    },
+    {
+      "id": "info-kyyti-mea-valmennus-2026-12-15",
+      "who": "mea",
+      "title": "Kyyti Mea valmennus 17.00–17.45 Kuopiohalli: kyyti varmistamatta",
+      "date": "2026-12-15",
+      "start": "17:00",
+      "end": "17:45",
+      "place": "Kuopiohalli",
+      "kind": "info",
+      "driver": "varmistamatta",
+      "status": "",
+      "note": "Kyyti varmistamatta, kuskia ei arvattu. Jussi Finnveran palaverissa 16–17, Jussi ei kuskiksi vientiin. (Chief of Staff 14.12.)"
+    },
+    {
+      "id": "info-kyyti-ellen-ambrosia-2026-12-15",
+      "who": "ellen",
+      "title": "Kyyti Ellen Ambrosia 17.00–18.30 Kuopiohalli: kyyti varmistamatta",
+      "date": "2026-12-15",
+      "start": "17:00",
+      "end": "18:30",
+      "place": "Kuopiohalli",
+      "kind": "info",
+      "driver": "varmistamatta",
+      "status": "",
+      "note": "Kyyti varmistamatta, kuskia ei arvattu. Jussi Finnveran palaverissa 16–17, Jussi ei kuskiksi vientiin. (Chief of Staff 14.12.)"
+    },
+    {
+      "id": "info-kyyti-ellen-ambrosia-haku-2026-12-16",
+      "who": "ellen",
+      "title": "Kyyti Ellen haku 20.30 Kuopiohallista: kyyti varmistamatta",
+      "date": "2026-12-16",
+      "start": "20:30",
+      "place": "Kuopiohalli",
+      "kind": "info",
+      "driver": "varmistamatta",
+      "status": "",
+      "ride": "hakee",
+      "note": "Haku varmistamatta, kuskia ei arvattu. Jussi illallisella 19–20. (Chief of Staff 14.12.)"
+    },
+    {
+      "id": "info-kyyti-ellen-ambrosia-2026-12-18",
+      "who": "ellen",
+      "title": "Kyyti Ellen Ambrosia 16.00–18.30 Luola: kyyti varmistamatta",
+      "date": "2026-12-18",
+      "start": "16:00",
+      "end": "18:30",
+      "place": "Luola",
+      "kind": "info",
+      "driver": "varmistamatta",
+      "status": "",
+      "note": "Kyyti varmistamatta, kuskia ei arvattu. Jussilla YKK 17–18; Riikalla pikkujoulut (taululla 16.30–21.30), Riikka ei kuskiksi illalla. (Chief of Staff 14.12.)"
+    },
+    {
+      "id": "info-kyyti-milla-vivida-2026-12-18",
+      "who": "milla",
+      "title": "Kyyti Milla Vivida 18.00–20.30 BellaCenter: kyyti varmistamatta",
+      "date": "2026-12-18",
+      "start": "18:00",
+      "end": "20:30",
+      "place": "BellaCenter",
+      "kind": "info",
+      "driver": "varmistamatta",
+      "status": "",
+      "note": "Kyyti varmistamatta, kuskia ei arvattu. Jussilla YKK 17–18; Riikka pikkujouluissa 16.30–21.30, Riikka ei kuskiksi illalla. (Chief of Staff 14.12.)"
     }
   ],
   "schoolLunch": {

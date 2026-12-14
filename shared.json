@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797226641929,
+  "updated": 1797243357257,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -642,14 +642,6 @@
   "note": "Tee: maksa Welhot 20544 100 € · Milla TTNV-bussi 8.30 Kuopio-Halli (kotona n. 22) · ilmoita Samuel joukkuekuvaukseen ti 3.11 (koodi JRAPCSE4FD) · Riikka lähtee ma 15.00 → alkuviikon kyydit Jussilla.",
   "extras": [
     {
-      "id": "cal-5n8d8bfvakll0k19uk05n31tt8",
-      "title": "Mea · Tunnit alkavat klo 8.15 (jouluelokuva)",
-      "date": "2026-12-14",
-      "start": "08:15",
-      "end": "08:45",
-      "kind": "cal"
-    },
-    {
       "id": "cal-h8n4s3e23g3sj3ri2vtrnujah4",
       "title": "Mea + äiti: jotain kivaa yhdessä ❤️",
       "date": "2026-12-15",
@@ -1076,24 +1068,6 @@
       "note": "Muistiinpano, ei sovittu. Mean viikkosuunnitelma (Jussi 13.12.2026)"
     },
     {
-      "id": "info-ambrosia-2027-03-19",
-      "who": "ellen",
-      "title": "Ambrosia leiri · Vierumäki",
-      "date": "2027-03-19",
-      "kind": "info",
-      "place": "Vierumäki",
-      "dateEnd": "2027-03-21"
-    },
-    {
-      "id": "info-ambrosia-2027-06-11",
-      "who": "ellen",
-      "title": "Ambrosia voimistelupäivät · Espoo",
-      "date": "2027-06-11",
-      "kind": "info",
-      "place": "Espoo",
-      "dateEnd": "2027-06-13"
-    },
-    {
       "id": "info-kyyti-samuel-welhot-2026-12-15",
       "who": "samuel",
       "title": "Kyyti Samuel Welhot 16.30–18.00 Lippumäki: kyyti varmistamatta",
@@ -1170,6 +1144,24 @@
       "driver": "varmistamatta",
       "status": "",
       "note": "Kyyti varmistamatta, kuskia ei arvattu. Jussilla YKK 17–18; Riikka pikkujouluissa 16.30–21.30, Riikka ei kuskiksi illalla. (Chief of Staff 14.12.)"
+    },
+    {
+      "id": "info-ambrosia-2027-03-19",
+      "who": "ellen",
+      "title": "Ambrosia leiri · Vierumäki",
+      "date": "2027-03-19",
+      "kind": "info",
+      "place": "Vierumäki",
+      "dateEnd": "2027-03-21"
+    },
+    {
+      "id": "info-ambrosia-2027-06-11",
+      "who": "ellen",
+      "title": "Ambrosia voimistelupäivät · Espoo",
+      "date": "2027-06-11",
+      "kind": "info",
+      "place": "Espoo",
+      "dateEnd": "2027-06-13"
     }
   ],
   "schoolLunch": {

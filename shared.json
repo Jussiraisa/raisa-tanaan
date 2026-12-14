@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797243357257,
+  "updated": 1797261818008,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -1146,6 +1146,16 @@
       "note": "Kyyti varmistamatta, kuskia ei arvattu. Jussilla YKK 17–18; Riikka pikkujouluissa 16.30–21.30, Riikka ei kuskiksi illalla. (Chief of Staff 14.12.)"
     },
     {
+      "id": "info-wilma-samuel-joulujuhla-2026-12-17",
+      "who": "samuel",
+      "title": "Joulujuhla: koulu 8.45–13, oppilaiden juhla 12.00, vanhempien iltajuhla 17.30",
+      "date": "2026-12-17",
+      "start": "08:45",
+      "end": "13:00",
+      "kind": "info",
+      "note": "Wilma 14.12. klo 14.04 Satu Pesonen-Kokko (Viikko 51): koko koulun joulujuhla oppilaille klo 12.00 ja iltajuhla vanhemmille klo 17.30. 2B poikkeava päivä 8.45–13.00. Ma 21.12. ja ti 22.12. normaaleja koulupäiviä."
+    },
+    {
       "id": "info-ambrosia-2027-03-19",
       "who": "ellen",
       "title": "Ambrosia leiri · Vierumäki",
@@ -1162,16 +1172,6 @@
       "kind": "info",
       "place": "Espoo",
       "dateEnd": "2027-06-13"
-    },
-    {
-      "id": "info-wilma-samuel-joulujuhla-2026-12-17",
-      "who": "samuel",
-      "title": "Joulujuhla: koulu 8.45–13, oppilaiden juhla 12.00, vanhempien iltajuhla 17.30",
-      "date": "2026-12-17",
-      "start": "08:45",
-      "end": "13:00",
-      "kind": "info",
-      "note": "Wilma 14.12. klo 14.04 Satu Pesonen-Kokko (Viikko 51): koko koulun joulujuhla oppilaille klo 12.00 ja iltajuhla vanhemmille klo 17.30. 2B poikkeava päivä 8.45–13.00. Ma 21.12. ja ti 22.12. normaaleja koulupäiviä."
     }
   ],
   "schoolLunch": {

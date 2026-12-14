@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797225626408,
+  "updated": 1797225818521,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -617,6 +617,40 @@
       "date": "2026-12-14",
       "start": "08:15",
       "end": "08:45",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-h8n4s3e23g3sj3ri2vtrnujah4",
+      "title": "Mea + äiti: jotain kivaa yhdessä ❤️",
+      "date": "2026-12-15",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-m8rioj88k5c14mg3v7474643ds",
+      "title": "Mea · koulu 8.50 tai 10–12.40",
+      "date": "2026-12-15",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-0tq3qeg0qhibmsjrf6bdsfoho8",
+      "title": "Mea · terapia (aika ei tiedossa)",
+      "date": "2026-12-15",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-eoudiqcagdeth3hh6mdt0kq338",
+      "title": "Milla · ENA01.6 välikoe (epäsäännölliset verbit)",
+      "date": "2026-12-15",
+      "start": "11:30",
+      "end": "12:15",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-_710k8gi28cqjgb9n71330b9k89330b9o852jgb9j88p38chn6osk6ha36g_20261215T150000Z",
+      "title": "Mea valmennus",
+      "date": "2026-12-15",
+      "start": "17:00",
+      "end": "17:45",
       "kind": "cal"
     },
     {

@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797223785483,
+  "updated": 1797225626408,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -884,24 +884,6 @@
       "note": "Wilma 10.12. klo 16.10 Anna Koskutvuori: ääntämistehtävä, jonka opiskelija videoi kotona, löytyy Teamsin Tehtävät-osiosta; tehtävä sulkeutuu to 17.12. klo 21.00. Opettaja virkavapaalla viikon 51 ja pyytää huoltajia varmistamaan, että opiskelijat muistavat tehtävät."
     },
     {
-      "id": "info-ambrosia-2027-03-19",
-      "who": "ellen",
-      "title": "Ambrosia leiri · Vierumäki",
-      "date": "2027-03-19",
-      "kind": "info",
-      "place": "Vierumäki",
-      "dateEnd": "2027-03-21"
-    },
-    {
-      "id": "info-ambrosia-2027-06-11",
-      "who": "ellen",
-      "title": "Ambrosia voimistelupäivät · Espoo",
-      "date": "2027-06-11",
-      "kind": "info",
-      "place": "Espoo",
-      "dateEnd": "2027-06-13"
-    },
-    {
       "id": "info-mea-koulu-2026-12-15",
       "who": "mea",
       "title": "Mea koulu 8.50 tai 10–12.40",
@@ -1027,6 +1009,24 @@
       "date": "2026-12-20",
       "kind": "info",
       "note": "Muistiinpano, ei sovittu. Mean viikkosuunnitelma (Jussi 13.12.2026)"
+    },
+    {
+      "id": "info-ambrosia-2027-03-19",
+      "who": "ellen",
+      "title": "Ambrosia leiri · Vierumäki",
+      "date": "2027-03-19",
+      "kind": "info",
+      "place": "Vierumäki",
+      "dateEnd": "2027-03-21"
+    },
+    {
+      "id": "info-ambrosia-2027-06-11",
+      "who": "ellen",
+      "title": "Ambrosia voimistelupäivät · Espoo",
+      "date": "2027-06-11",
+      "kind": "info",
+      "place": "Espoo",
+      "dateEnd": "2027-06-13"
     }
   ],
   "schoolLunch": {

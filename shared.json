@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797261818008,
+  "updated": 1797312270142,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -922,15 +922,6 @@
       "note": "Wilma 9.12. iltapäivä: Jynkänlahden koulun joulutiedote 2026. Aloitus lukkarin mukaisesti; joulukirkko klo 8.15 Kallaveden kirkossa (jos koulu alkaa myöhemmin, tullaan lukujärjestyksen mukaan). Joulujuhla klo 10.00, ruokailu juhlan jälkeen. Välitodistusten jako 13.45 kotiluokassa. Kaikilla koulupäivä päättyy klo 14.00."
     },
     {
-      "id": "info-wilma-mea-jouluelokuva-2026-12-14",
-      "who": "mea",
-      "title": "Tunnit alkavat klo 8.15 (jouluelokuva; leffaherkkuja saa tuoda)",
-      "date": "2026-12-14",
-      "start": "08:15",
-      "kind": "info",
-      "note": "Wilma 10.12. klo 11.07 Perttu Kosonen: aloitamme tunnit maanantaina 14.12. kello 8.15 ja katsomme jouluelokuvaa, voit tuoda mukanasi leffaherkkuja. Kertaluontoinen poikkeus, ei pysyvä lukkarimuutos. Viikkosuunnitelma (Jussi 13.12.): Mea koulussa 8.15–10.45 (tai 11.15)."
-    },
-    {
       "id": "info-wilma-milla-ena01-aantamistehtava-2026-12-17",
       "who": "milla",
       "title": "ENA01 ääntämistehtävä (video, Teams) DL klo 21.00",
@@ -1156,24 +1147,6 @@
       "note": "Wilma 14.12. klo 14.04 Satu Pesonen-Kokko (Viikko 51): koko koulun joulujuhla oppilaille klo 12.00 ja iltajuhla vanhemmille klo 17.30. 2B poikkeava päivä 8.45–13.00. Ma 21.12. ja ti 22.12. normaaleja koulupäiviä."
     },
     {
-      "id": "info-ambrosia-2027-03-19",
-      "who": "ellen",
-      "title": "Ambrosia leiri · Vierumäki",
-      "date": "2027-03-19",
-      "kind": "info",
-      "place": "Vierumäki",
-      "dateEnd": "2027-03-21"
-    },
-    {
-      "id": "info-ambrosia-2027-06-11",
-      "who": "ellen",
-      "title": "Ambrosia voimistelupäivät · Espoo",
-      "date": "2027-06-11",
-      "kind": "info",
-      "place": "Espoo",
-      "dateEnd": "2027-06-13"
-    },
-    {
       "id": "info-wilma-ellen-pulkkailu-2026-12-15",
       "who": "ellen",
       "title": "Liikunta: pulkkamäki (koulun pulkat, omia ei tarvita)",
@@ -1193,6 +1166,44 @@
       "place": "Lippumäki",
       "kind": "info",
       "note": "Wilma 14.12. Olli Laukkanen: viestissä 'To 17.2.', todennäköisesti to 17.12. (lukkarissa liikunta 13.15–15). Ti 22.12. 12–13 sisäliikunta. Tammikuussa ulkoliikunta: hiihto- ja luisteluviikot, lainavälineitä saa."
+    },
+    {
+      "id": "info-ambrosia-2027-03-19",
+      "who": "ellen",
+      "title": "Ambrosia leiri · Vierumäki",
+      "date": "2027-03-19",
+      "kind": "info",
+      "place": "Vierumäki",
+      "dateEnd": "2027-03-21"
+    },
+    {
+      "id": "info-ambrosia-2027-06-11",
+      "who": "ellen",
+      "title": "Ambrosia voimistelupäivät · Espoo",
+      "date": "2027-06-11",
+      "kind": "info",
+      "place": "Espoo",
+      "dateEnd": "2027-06-13"
+    },
+    {
+      "id": "sheet-mea-2026-12-16",
+      "who": "mea",
+      "title": "Lianna",
+      "date": "2026-12-16",
+      "start": "18:00",
+      "end": "20:30",
+      "place": "",
+      "kind": "treeni"
+    },
+    {
+      "id": "sheet-milla-2026-12-16",
+      "who": "milla",
+      "title": "Vivida",
+      "date": "2026-12-16",
+      "start": "18:00",
+      "end": "20:30",
+      "place": "BellaCenter",
+      "kind": "treeni"
     }
   ],
   "schoolLunch": {

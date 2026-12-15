@@ -1217,6 +1217,17 @@
       "end": "20:30",
       "place": "BellaCenter",
       "kind": "treeni"
+    },
+    {
+      "id": "info-wilma-milla-vanhempainilta-2026-12-16",
+      "who": "Milla",
+      "title": "2. vuoden vanhempainilta 18–19.30 (myös Teams)",
+      "date": "2026-12-16",
+      "start": "18:00",
+      "end": "19:30",
+      "place": "Klassillinen lukio / Teams",
+      "kind": "info",
+      "note": "Wilma 14.12. ro-asialista"
     }
   ],
   "schoolLunch": {

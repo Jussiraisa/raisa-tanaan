@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797312270142,
+  "updated": 1797312454802,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -668,12 +668,41 @@
       "kind": "cal"
     },
     {
+      "id": "cal-c8gs1j6oujdprjlpaf4hvrcnho",
+      "title": "Ellen · liikunta: pulkkamäki (koulun pulkat)",
+      "date": "2026-12-15",
+      "start": "12:00",
+      "end": "13:00",
+      "kind": "cal"
+    },
+    {
       "id": "cal-_710k8gi28cqjgb9n71330b9k89330b9o852jgb9j88p38chn6osk6ha36g_20261215T150000Z",
       "title": "Mea valmennus",
       "date": "2026-12-15",
       "start": "17:00",
       "end": "17:45",
       "kind": "cal"
+    },
+    {
+      "id": "cal-m63grj894qmd7r0k1eaf8lke00",
+      "title": "Ellen · ENA7 sanakoe (kpl 5 kuvasanasto)",
+      "date": "2026-12-16",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-buo5sqee0mp0oogpqamqol1a8c",
+      "title": "Mea · koulu 10–13 tai 12–15",
+      "date": "2026-12-16",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-gbd4lfneqephrna4qe518nkl1o",
+      "title": "Huoltajat: digiriskit-keskustelu (Teams, Samuel & Ellen)",
+      "date": "2026-12-16",
+      "start": "18:00",
+      "end": "19:00",
+      "kind": "cal",
+      "place": "Teams"
     },
     {
       "id": "info-samuel-turnaus-2026-12-19",

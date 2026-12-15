@@ -1865,11 +1865,12 @@
     }
     if (bar) bar.className = "action-bar has-items";
     var html = "";
-    var max = Math.min(items.length, 6);
+    items.sort(function(a,b){ return (a.due||"").localeCompare(b.due||""); });
+    var max = Math.min(items.length, 12);
     for (var k = 0; k < max; k++) {
       var it = items[k];
       var label = (it.who ? it.who + " · " : "") + it.title;
-      if (it.due) label += " · " + it.due;
+      if (it.due) { var _p = it.due.split("-"); var _dd = new Date(+_p[0], +_p[1]-1, +_p[2]); label += " · " + ["su","ma","ti","ke","to","pe","la"][_dd.getDay()] + " " + (+_p[2]) + "." + (+_p[1]) + "."; }
       html += "<div class=\"action-pill " + it.cls + "\"><span class=\"src\">" + esc(it.src)
         + "</span>" + esc(label) + "</div>";
     }

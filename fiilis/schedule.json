@@ -4513,6 +4513,48 @@
       "who": "Mea",
       "needAction": false,
       "source": "wilma:perhe"
+    },
+    {
+      "due": "2026-12-15",
+      "who": "Milla",
+      "title": "ENA01.6 välikoe (verbit) 11.30",
+      "needAction": false
+    },
+    {
+      "due": "2026-12-16",
+      "who": "Ellen",
+      "title": "ENA7 sanakoe (kpl 5 kuvasanasto)",
+      "needAction": false
+    },
+    {
+      "due": "2026-12-17",
+      "who": "Mea",
+      "title": "MA3-koe 11.15 (s. 40–65)",
+      "needAction": false
+    },
+    {
+      "due": "2026-12-17",
+      "who": "Milla",
+      "title": "RUB12 Delprov 3 (ruotsin koe)",
+      "needAction": false
+    },
+    {
+      "due": "2026-12-17",
+      "who": "Milla",
+      "title": "GE01.4 arvioitava tehtävä (osio 2)",
+      "needAction": false
+    },
+    {
+      "due": "2026-12-17",
+      "who": "Milla",
+      "title": "ENA01 ääntämistehtävä DL klo 21 (Teams)",
+      "needAction": false
+    },
+    {
+      "due": "2026-12-21",
+      "who": "Milla",
+      "title": "FY Pistari 2 (fysiikka) 9.40",
+      "needAction": false
     }
   ],
   "whatsappAlerts": [],

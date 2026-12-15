@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797329823343,
+  "updated": 1797334007226,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -657,14 +657,6 @@
       "id": "cal-0tq3qeg0qhibmsjrf6bdsfoho8",
       "title": "Mea · terapia (aika ei tiedossa)",
       "date": "2026-12-15",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-c8gs1j6oujdprjlpaf4hvrcnho",
-      "title": "Ellen · liikunta: pulkkamäki (koulun pulkat)",
-      "date": "2026-12-15",
-      "start": "12:00",
-      "end": "13:00",
       "kind": "cal"
     },
     {

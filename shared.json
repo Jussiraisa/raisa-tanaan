@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797348140741,
+  "updated": 1797355623328,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -660,14 +660,6 @@
       "kind": "cal"
     },
     {
-      "id": "cal-_710k8gi28cqjgb9n71330b9k89330b9o852jgb9j88p38chn6osk6ha36g_20261215T150000Z",
-      "title": "Mea valmennus",
-      "date": "2026-12-15",
-      "start": "17:00",
-      "end": "17:45",
-      "kind": "cal"
-    },
-    {
       "id": "cal-m63grj894qmd7r0k1eaf8lke00",
       "title": "Ellen · ENA7 sanakoe (kpl 5 kuvasanasto)",
       "date": "2026-12-16",
@@ -687,6 +679,15 @@
       "end": "19:00",
       "kind": "cal",
       "place": "Teams"
+    },
+    {
+      "id": "cal-2hh2ct428cjv14mmm78b6v630g",
+      "title": "Milla · 2. vuosikurssin vanhempainilta (myös Teams)",
+      "date": "2026-12-16",
+      "start": "18:00",
+      "end": "19:30",
+      "kind": "cal",
+      "place": "Kuopion klassillinen lukio / Teams"
     },
     {
       "id": "info-samuel-turnaus-2026-12-19",

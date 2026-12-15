@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797334007226,
+  "updated": 1797346689628,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -1228,6 +1228,32 @@
       "place": "Klassillinen lukio / Teams",
       "kind": "info",
       "note": "Wilma 14.12. ro-asialista"
+    },
+    {
+      "id": "info-kyyti-mea-lianna-vienti-2026-12-16",
+      "who": "mea",
+      "title": "Kyyti Mea vienti treeneihin 18.00 BellaCenter: kuski avoin · varmistamatta",
+      "date": "2026-12-16",
+      "start": "18:00",
+      "place": "BellaCenter",
+      "kind": "info",
+      "driver": "kuski avoin · varmistamatta",
+      "status": "",
+      "ride": "vie",
+      "note": "Vienti Lianna-treeneihin 18.00–20.30 BellaCenter (voimistelukalenteri). Kuski avoin, kuskia ei arvattu, varmistamatta. Klo 18 samaan aikaan Millan vanhempainilta 18–19.30 ja digiriskit-keskustelu 18–19 (Teams). (Chief of Staff 15.12.)"
+    },
+    {
+      "id": "info-kyyti-ellen-ambrosia-vienti-2026-12-16",
+      "who": "ellen",
+      "title": "Kyyti Ellen vienti Ambrosiaan 18.00 Kuopiohalli: kuski avoin · varmistamatta",
+      "date": "2026-12-16",
+      "start": "18:00",
+      "place": "Kuopiohalli",
+      "kind": "info",
+      "driver": "kuski avoin · varmistamatta",
+      "status": "",
+      "ride": "vie",
+      "note": "Vienti Ambrosia-treeneihin 18.00–20.30 Kuopiohalli (voimistelukalenteri). Kuski avoin, kuskia ei arvattu, varmistamatta. Klo 18 samaan aikaan Millan vanhempainilta 18–19.30 ja digiriskit-keskustelu 18–19 (Teams). (Chief of Staff 15.12.)"
     }
   ],
   "schoolLunch": {

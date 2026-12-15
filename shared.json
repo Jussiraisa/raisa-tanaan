@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797312454802,
+  "updated": 1797329823343,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -657,14 +657,6 @@
       "id": "cal-0tq3qeg0qhibmsjrf6bdsfoho8",
       "title": "Mea · terapia (aika ei tiedossa)",
       "date": "2026-12-15",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-eoudiqcagdeth3hh6mdt0kq338",
-      "title": "Milla · ENA01.6 välikoe (epäsäännölliset verbit)",
-      "date": "2026-12-15",
-      "start": "11:30",
-      "end": "12:15",
       "kind": "cal"
     },
     {

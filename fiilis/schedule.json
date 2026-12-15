@@ -1,6 +1,6 @@
 {
   "timezone": "Europe/Helsinki",
-  "updated": "2026-12-13T22:35:30+02:00",
+  "updated": "2026-12-15T05:55:00+02:00",
   "schoolStarts": [
     {
       "who": "Ellen",
@@ -450,6 +450,14 @@
     },
     {
       "date": "2026-09-22",
+      "time": "",
+      "who": "perhe",
+      "title": "Pentutreffit Ella kotona",
+      "kind": "muu",
+      "place": "Koti"
+    },
+    {
+      "date": "2026-09-22",
       "time": "14:00",
       "end": "15:00",
       "who": "Mea",
@@ -497,12 +505,11 @@
       "source": "manual:jussi"
     },
     {
-      "date": "2026-09-22",
-      "time": "",
-      "who": "perhe",
-      "title": "Pentutreffit Ella kotona",
+      "date": "2026-09-23",
+      "who": "Milla",
+      "title": "Vapaapäivä koulusta",
       "kind": "muu",
-      "place": "Koti"
+      "source": "perhe"
     },
     {
       "date": "2026-09-23",
@@ -539,11 +546,13 @@
       "kind": "treeni"
     },
     {
-      "date": "2026-09-23",
-      "who": "Milla",
-      "title": "Vapaapäivä koulusta",
+      "date": "2026-09-24",
+      "who": "Riikka",
+      "title": "Synttärit · porkkanakakku (to–pe)",
+      "place": "Koti",
       "kind": "muu",
-      "source": "perhe"
+      "source": "perhe",
+      "note": "Porkkanakakku Mea synttäreihin · jatkuu pe"
     },
     {
       "date": "2026-09-24",
@@ -568,15 +577,6 @@
       "place": "",
       "note": "Paikka auki (WA)",
       "source": "perhe:wa"
-    },
-    {
-      "date": "2026-09-24",
-      "who": "Riikka",
-      "title": "Synttärit · porkkanakakku (to–pe)",
-      "place": "Koti",
-      "kind": "muu",
-      "source": "perhe",
-      "note": "Porkkanakakku Mea synttäreihin · jatkuu pe"
     },
     {
       "date": "2026-09-25",
@@ -705,6 +705,34 @@
     },
     {
       "date": "2026-09-28",
+      "who": "Ellen",
+      "title": "Koulukuvausvaatteet valmiiksi",
+      "kind": "muu",
+      "source": "fiilis"
+    },
+    {
+      "date": "2026-09-28",
+      "who": "Ellen",
+      "title": "Poistumisharjoitus",
+      "kind": "muu",
+      "source": "wilma:perhe"
+    },
+    {
+      "date": "2026-09-28",
+      "who": "Samuel",
+      "title": "Koulukuvausvaatteet valmiiksi",
+      "kind": "muu",
+      "source": "fiilis"
+    },
+    {
+      "date": "2026-09-28",
+      "who": "Samuel",
+      "title": "Poistumisharjoitus",
+      "kind": "muu",
+      "source": "wilma:perhe"
+    },
+    {
+      "date": "2026-09-28",
       "time": "10:00",
       "end": "13:00",
       "who": "Milla",
@@ -764,34 +792,6 @@
       "title": "Padel",
       "kind": "harrastus",
       "source": "gcal:perhe"
-    },
-    {
-      "date": "2026-09-28",
-      "who": "Ellen",
-      "title": "Koulukuvausvaatteet valmiiksi",
-      "kind": "muu",
-      "source": "fiilis"
-    },
-    {
-      "date": "2026-09-28",
-      "who": "Ellen",
-      "title": "Poistumisharjoitus",
-      "kind": "muu",
-      "source": "wilma:perhe"
-    },
-    {
-      "date": "2026-09-28",
-      "who": "Samuel",
-      "title": "Koulukuvausvaatteet valmiiksi",
-      "kind": "muu",
-      "source": "fiilis"
-    },
-    {
-      "date": "2026-09-28",
-      "who": "Samuel",
-      "title": "Poistumisharjoitus",
-      "kind": "muu",
-      "source": "wilma:perhe"
     },
     {
       "date": "2026-09-29",
@@ -867,6 +867,23 @@
     },
     {
       "date": "2026-09-30",
+      "who": "Ellen",
+      "title": "EN sanakoe",
+      "kind": "muu",
+      "source": "wilma:perhe",
+      "place": "Aurinkorinteen koulu",
+      "note": "koe"
+    },
+    {
+      "date": "2026-09-30",
+      "who": "Milla",
+      "title": "RUB12 ruotsi",
+      "kind": "muu",
+      "source": "wilma:perhe",
+      "note": "koe (ei kellonaikaa)"
+    },
+    {
+      "date": "2026-09-30",
       "time": "18:00",
       "end": "20:30",
       "place": "Kuopiohalli",
@@ -901,21 +918,29 @@
       "source": "gcal:voimistelu"
     },
     {
-      "date": "2026-09-30",
-      "who": "Ellen",
-      "title": "EN sanakoe",
+      "date": "2026-10-01",
+      "who": "Milla",
+      "title": "Ainon kakku · aineksien osto",
       "kind": "muu",
-      "source": "wilma:perhe",
-      "place": "Aurinkorinteen koulu",
-      "note": "koe"
+      "note": "Valkosuklaa-suklaakakku",
+      "source": "fiilis"
     },
     {
-      "date": "2026-09-30",
+      "date": "2026-10-01",
       "who": "Milla",
-      "title": "RUB12 ruotsi",
+      "title": "Ainon kakku · kakkupohja",
+      "kind": "muu",
+      "note": "Valkosuklaa-suklaakakku",
+      "source": "fiilis"
+    },
+    {
+      "date": "2026-10-01",
+      "time": "",
+      "who": "Samuel",
+      "title": "Pelipassi hankittava",
       "kind": "muu",
       "source": "wilma:perhe",
-      "note": "koe (ei kellonaikaa)"
+      "note": "deadline"
     },
     {
       "date": "2026-10-01",
@@ -978,29 +1003,21 @@
       "source": "gcal:perhe"
     },
     {
-      "date": "2026-10-01",
-      "who": "Milla",
-      "title": "Ainon kakku · aineksien osto",
-      "kind": "muu",
-      "note": "Valkosuklaa-suklaakakku",
-      "source": "fiilis"
-    },
-    {
-      "date": "2026-10-01",
-      "who": "Milla",
-      "title": "Ainon kakku · kakkupohja",
-      "kind": "muu",
-      "note": "Valkosuklaa-suklaakakku",
-      "source": "fiilis"
-    },
-    {
-      "date": "2026-10-01",
-      "time": "",
-      "who": "Samuel",
-      "title": "Pelipassi hankittava",
+      "date": "2026-10-02",
+      "who": "Ellen",
+      "title": "UE-koe",
       "kind": "muu",
       "source": "wilma:perhe",
-      "note": "deadline"
+      "place": "Aurinkorinteen koulu",
+      "note": "koe"
+    },
+    {
+      "date": "2026-10-02",
+      "who": "Milla",
+      "title": "Ainon kakku · täyttö",
+      "kind": "muu",
+      "note": "Valkosuklaa-suklaakakku",
+      "source": "fiilis"
     },
     {
       "date": "2026-10-02",
@@ -1096,21 +1113,10 @@
       "note": "deadline · omavastuu 200 €"
     },
     {
-      "date": "2026-10-02",
-      "who": "Ellen",
-      "title": "UE-koe",
-      "kind": "muu",
-      "source": "wilma:perhe",
-      "place": "Aurinkorinteen koulu",
-      "note": "koe"
-    },
-    {
-      "date": "2026-10-02",
-      "who": "Milla",
-      "title": "Ainon kakku · täyttö",
-      "kind": "muu",
-      "note": "Valkosuklaa-suklaakakku",
-      "source": "fiilis"
+      "date": "2026-10-03",
+      "who": "Aino",
+      "title": "Ainon juhlat",
+      "kind": "juhla"
     },
     {
       "date": "2026-10-03",
@@ -1166,12 +1172,6 @@
       "kind": "treeni"
     },
     {
-      "date": "2026-10-03",
-      "who": "Aino",
-      "title": "Ainon juhlat",
-      "kind": "juhla"
-    },
-    {
       "date": "2026-10-04",
       "time": "09:00",
       "end": "11:00",
@@ -1212,6 +1212,14 @@
       "pickup": "Riikka",
       "source": "gcal:voimistelu",
       "note": "WA Lianna · Mea molemmat (Räisä)"
+    },
+    {
+      "date": "2026-10-05",
+      "who": "Milla",
+      "title": "OP05-tehtävät Teamsiin",
+      "kind": "muu",
+      "source": "gcal:perhe",
+      "note": "luku 7 PPT + posteri, luku 8 tehtävä 3"
     },
     {
       "date": "2026-10-05",
@@ -1266,12 +1274,19 @@
       "pickup": "Enni"
     },
     {
-      "date": "2026-10-05",
-      "who": "Milla",
-      "title": "OP05-tehtävät Teamsiin",
+      "date": "2026-10-06",
+      "who": "Ellen",
+      "title": "Äidinkielen koe",
       "kind": "muu",
-      "source": "gcal:perhe",
-      "note": "luku 7 PPT + posteri, luku 8 tehtävä 3"
+      "place": "Aurinkorinteen koulu",
+      "source": "wilma:perhe",
+      "note": "koe"
+    },
+    {
+      "date": "2026-10-06",
+      "who": "Riikka",
+      "title": "Oulu",
+      "kind": "muu"
     },
     {
       "date": "2026-10-06",
@@ -1349,16 +1364,7 @@
       "note": "Riikka Oulussa — ei kuskiksi"
     },
     {
-      "date": "2026-10-06",
-      "who": "Ellen",
-      "title": "Äidinkielen koe",
-      "kind": "muu",
-      "place": "Aurinkorinteen koulu",
-      "source": "wilma:perhe",
-      "note": "koe"
-    },
-    {
-      "date": "2026-10-06",
+      "date": "2026-10-07",
       "who": "Riikka",
       "title": "Oulu",
       "kind": "muu"
@@ -1415,10 +1421,25 @@
       "end": "00:00"
     },
     {
-      "date": "2026-10-07",
+      "date": "2026-10-08",
+      "who": "Mea",
+      "title": "MA3-koe",
+      "kind": "muu",
+      "source": "gcal:perhe",
+      "note": "koe · kpl 14–21, 23"
+    },
+    {
+      "date": "2026-10-08",
       "who": "Riikka",
       "title": "Oulu",
       "kind": "muu"
+    },
+    {
+      "date": "2026-10-08",
+      "who": "Samuel",
+      "title": "UNICEF-kävely",
+      "kind": "muu",
+      "source": "gcal:perhe"
     },
     {
       "date": "2026-10-08",
@@ -1452,25 +1473,26 @@
       "end": "20:00"
     },
     {
-      "date": "2026-10-08",
-      "who": "Mea",
-      "title": "MA3-koe",
+      "date": "2026-10-09",
+      "who": "Ellen",
+      "title": "Valmistautuminen harkkakisoihin (la)",
       "kind": "muu",
-      "source": "gcal:perhe",
-      "note": "koe · kpl 14–21, 23"
+      "source": "jussi:fiilis",
+      "note": "Jussi 5.10"
     },
     {
-      "date": "2026-10-08",
+      "date": "2026-10-09",
+      "who": "Mea",
+      "title": "Poissa koulusta (kotona)",
+      "kind": "muu",
+      "source": "gcal:perhe",
+      "note": "Jussi 5.10: kotona, ei päivätyötä"
+    },
+    {
+      "date": "2026-10-09",
       "who": "Riikka",
       "title": "Oulu",
       "kind": "muu"
-    },
-    {
-      "date": "2026-10-08",
-      "who": "Samuel",
-      "title": "UNICEF-kävely",
-      "kind": "muu",
-      "source": "gcal:perhe"
     },
     {
       "date": "2026-10-09",
@@ -1517,28 +1539,6 @@
       "driver": "Meidän"
     },
     {
-      "date": "2026-10-09",
-      "who": "Ellen",
-      "title": "Valmistautuminen harkkakisoihin (la)",
-      "kind": "muu",
-      "source": "jussi:fiilis",
-      "note": "Jussi 5.10"
-    },
-    {
-      "date": "2026-10-09",
-      "who": "Mea",
-      "title": "Poissa koulusta (kotona)",
-      "kind": "muu",
-      "source": "gcal:perhe",
-      "note": "Jussi 5.10: kotona, ei päivätyötä"
-    },
-    {
-      "date": "2026-10-09",
-      "who": "Riikka",
-      "title": "Oulu",
-      "kind": "muu"
-    },
-    {
       "date": "2026-10-10",
       "time": "10:30",
       "end": "12:00",
@@ -1577,6 +1577,14 @@
       "kind": "muu",
       "source": "jussi:fiilis",
       "note": "Jussi 5.10"
+    },
+    {
+      "date": "2026-10-11",
+      "who": "perhe",
+      "title": "STM huoltajakysely DL",
+      "kind": "muu",
+      "source": "gcal:perhe",
+      "note": "vapaaehtoinen"
     },
     {
       "date": "2026-10-11",
@@ -1620,12 +1628,11 @@
       "note": "oletus Riikka · ei vahvistettu WA:ssa"
     },
     {
-      "date": "2026-10-11",
+      "date": "2026-10-12",
       "who": "perhe",
-      "title": "STM huoltajakysely DL",
-      "kind": "muu",
-      "source": "gcal:perhe",
-      "note": "vapaaehtoinen"
+      "title": "Syysloma alkaa",
+      "kind": "loma",
+      "endDate": "2026-10-18"
     },
     {
       "date": "2026-10-12",
@@ -1650,11 +1657,11 @@
       "note": "syysloma – tarkista"
     },
     {
-      "date": "2026-10-12",
+      "date": "2026-10-13",
       "who": "perhe",
-      "title": "Syysloma alkaa",
-      "kind": "loma",
-      "endDate": "2026-10-18"
+      "title": "Lontoo-matka",
+      "kind": "matka",
+      "place": "Lontoo"
     },
     {
       "date": "2026-10-13",
@@ -1734,13 +1741,6 @@
       "driver": "AUKI"
     },
     {
-      "date": "2026-10-13",
-      "who": "perhe",
-      "title": "Lontoo-matka",
-      "kind": "matka",
-      "place": "Lontoo"
-    },
-    {
       "date": "2026-10-14",
       "who": "perhe",
       "title": "Lontoo-matka",
@@ -1763,6 +1763,13 @@
     },
     {
       "date": "2026-10-17",
+      "who": "perhe",
+      "title": "Lontoo-matka",
+      "kind": "matka",
+      "place": "Lontoo"
+    },
+    {
+      "date": "2026-10-17",
       "time": "12:30",
       "end": "15:00",
       "who": "Mea",
@@ -1771,13 +1778,6 @@
       "kind": "muu",
       "source": "gcal:voimistelu",
       "note": "WA Lianna kyytirinki 15.10: Mea ei mene, ei kyytiä"
-    },
-    {
-      "date": "2026-10-17",
-      "who": "perhe",
-      "title": "Lontoo-matka",
-      "kind": "matka",
-      "place": "Lontoo"
     },
     {
       "date": "2026-10-18",
@@ -1801,6 +1801,22 @@
       "note": "WA Lianna kyytirinki 15.10 · Meidän (Riikka) vie · Tiina Roininen (Enni) hakee",
       "driver": "Meidän",
       "pickup": "Enni"
+    },
+    {
+      "date": "2026-10-19",
+      "who": "Mea",
+      "title": "Rippikoulupaikan tiedot sähköpostiin",
+      "kind": "muu",
+      "source": "gmail",
+      "note": "vko 43 (19.–23.10.) · Kuopion srk · toiveet Rytky kesä 2027"
+    },
+    {
+      "date": "2026-10-19",
+      "who": "Milla",
+      "title": "Podcast-tehtävä Teamsiin",
+      "kind": "muu",
+      "source": "gcal:perhe",
+      "note": "Wilma"
     },
     {
       "date": "2026-10-19",
@@ -1836,20 +1852,11 @@
       "note": "WA 18.10 · Julia"
     },
     {
-      "date": "2026-10-19",
-      "who": "Mea",
-      "title": "Rippikoulupaikan tiedot sähköpostiin",
-      "kind": "muu",
-      "source": "gmail",
-      "note": "vko 43 (19.–23.10.) · Kuopion srk · toiveet Rytky kesä 2027"
-    },
-    {
-      "date": "2026-10-19",
-      "who": "Milla",
-      "title": "Podcast-tehtävä Teamsiin",
-      "kind": "muu",
-      "source": "gcal:perhe",
-      "note": "Wilma"
+      "date": "2026-10-20",
+      "endDate": "2026-11-03",
+      "who": "perhe",
+      "title": "Kirjastot kiinni 20.10.–3.11.",
+      "kind": "muu"
     },
     {
       "date": "2026-10-20",
@@ -1864,11 +1871,12 @@
       "note": "WA 20.10 · vienti Juha (hakee Samppa 10 yli) · haku todennäköisesti Meidän, vahvistamatta"
     },
     {
-      "date": "2026-10-20",
-      "endDate": "2026-11-03",
-      "who": "perhe",
-      "title": "Kirjastot kiinni 20.10.–3.11.",
-      "kind": "muu"
+      "date": "2026-10-21",
+      "who": "Mea",
+      "title": "RUB iso koe",
+      "kind": "muu",
+      "source": "gcal:perhe",
+      "note": "koe · sanajärjestys, luonto/eläinsanasto, kpl 1–2, imperfekti, lukusanat"
     },
     {
       "date": "2026-10-21",
@@ -1923,14 +1931,6 @@
       "place": "Bella Center",
       "kind": "treeni",
       "source": "gcal:voimistelu"
-    },
-    {
-      "date": "2026-10-21",
-      "who": "Mea",
-      "title": "RUB iso koe",
-      "kind": "muu",
-      "source": "gcal:perhe",
-      "note": "koe · sanajärjestys, luonto/eläinsanasto, kpl 1–2, imperfekti, lukusanat"
     },
     {
       "who": "Milla",
@@ -2065,6 +2065,14 @@
     },
     {
       "date": "2026-10-28",
+      "who": "Ellen",
+      "title": "Englannin koe",
+      "kind": "muu",
+      "source": "gcal:perhe",
+      "note": "koe · kpl 1–3 (Wilma 7.10.)"
+    },
+    {
+      "date": "2026-10-28",
       "time": "09:35",
       "end": "10:50",
       "who": "Milla",
@@ -2130,14 +2138,6 @@
       "end": "22:00"
     },
     {
-      "date": "2026-10-28",
-      "who": "Ellen",
-      "title": "Englannin koe",
-      "kind": "muu",
-      "source": "gcal:perhe",
-      "note": "koe · kpl 1–3 (Wilma 7.10.)"
-    },
-    {
       "who": "Milla",
       "title": "Yh oppimisessee",
       "kind": "muu",
@@ -2145,6 +2145,14 @@
       "date": "2026-10-29",
       "time": "21:00",
       "end": "22:00"
+    },
+    {
+      "date": "2026-10-30",
+      "who": "Mea",
+      "title": "Yökylä Saanalla",
+      "kind": "muu",
+      "source": "gcal:perhe",
+      "note": "pe–la · lähtö- ja paluuaika sovitaan myöhemmin"
     },
     {
       "date": "2026-10-30",
@@ -2168,12 +2176,19 @@
       "source": "gcal:voimistelu"
     },
     {
-      "date": "2026-10-30",
+      "date": "2026-10-31",
       "who": "Mea",
-      "title": "Yökylä Saanalla",
+      "title": "Yökylä Saanalla (paluu)",
       "kind": "muu",
       "source": "gcal:perhe",
-      "note": "pe–la · lähtö- ja paluuaika sovitaan myöhemmin"
+      "note": "Lianna-treeni la 31.10 jää väliin · paluuaika sovitaan"
+    },
+    {
+      "date": "2026-10-31",
+      "who": "perhe",
+      "title": "Pyhäinpäivä",
+      "kind": "juhla",
+      "source": "gcal:juhlapyhat"
     },
     {
       "who": "Milla",
@@ -2216,21 +2231,6 @@
       "end": "16:30"
     },
     {
-      "date": "2026-10-31",
-      "who": "Mea",
-      "title": "Yökylä Saanalla (paluu)",
-      "kind": "muu",
-      "source": "gcal:perhe",
-      "note": "Lianna-treeni la 31.10 jää väliin · paluuaika sovitaan"
-    },
-    {
-      "date": "2026-10-31",
-      "who": "perhe",
-      "title": "Pyhäinpäivä",
-      "kind": "juhla",
-      "source": "gcal:juhlapyhat"
-    },
-    {
       "date": "2026-11-01",
       "who": "Milla",
       "title": "Vivida kisat · TTNV Cup Tampere",
@@ -2267,6 +2267,14 @@
     },
     {
       "date": "2026-11-02",
+      "who": "Riikka",
+      "title": "Oulu",
+      "kind": "muu",
+      "source": "gcal:perhe",
+      "note": "Riikan koulupäivät · lähtö 2.11 klo 15.00"
+    },
+    {
+      "date": "2026-11-02",
       "time": "13:00",
       "end": "14:00",
       "who": "Mea",
@@ -2287,7 +2295,7 @@
       "source": "gcal:voimistelu"
     },
     {
-      "date": "2026-11-02",
+      "date": "2026-11-03",
       "who": "Riikka",
       "title": "Oulu",
       "kind": "muu",
@@ -2313,7 +2321,14 @@
       "source": "perhe-ohitus"
     },
     {
-      "date": "2026-11-03",
+      "date": "2026-11-04",
+      "who": "Mea",
+      "title": "Matkus kavereiden kanssa",
+      "kind": "muu",
+      "source": "perhe-ohitus"
+    },
+    {
+      "date": "2026-11-04",
       "who": "Riikka",
       "title": "Oulu",
       "kind": "muu",
@@ -2339,21 +2354,6 @@
       "place": "Bella Center",
       "kind": "treeni",
       "source": "gcal:voimistelu"
-    },
-    {
-      "date": "2026-11-04",
-      "who": "Mea",
-      "title": "Matkus kavereiden kanssa",
-      "kind": "muu",
-      "source": "perhe-ohitus"
-    },
-    {
-      "date": "2026-11-04",
-      "who": "Riikka",
-      "title": "Oulu",
-      "kind": "muu",
-      "source": "gcal:perhe",
-      "note": "Riikan koulupäivät · lähtö 2.11 klo 15.00"
     },
     {
       "date": "2026-11-05",
@@ -2412,6 +2412,13 @@
     },
     {
       "date": "2026-11-08",
+      "who": "perhe",
+      "title": "Isänpäivä",
+      "kind": "juhla",
+      "source": "gcal:juhlapyhat"
+    },
+    {
+      "date": "2026-11-08",
       "time": "08:15",
       "who": "Mea",
       "title": "Kisat Jyväskylässä (Mea ei kisaa)",
@@ -2449,13 +2456,6 @@
       "end": "15:00"
     },
     {
-      "date": "2026-11-08",
-      "who": "perhe",
-      "title": "Isänpäivä",
-      "kind": "juhla",
-      "source": "gcal:juhlapyhat"
-    },
-    {
       "date": "2026-11-09",
       "time": "16:00",
       "end": "17:30",
@@ -2487,6 +2487,14 @@
     },
     {
       "date": "2026-11-10",
+      "who": "Milla",
+      "title": "Vivida · KRV juhlanäytös",
+      "place": "Musiikkikeskus",
+      "kind": "juhla",
+      "source": "gcal:voimistelu"
+    },
+    {
+      "date": "2026-11-10",
       "time": "05:30",
       "end": "21:00",
       "who": "Mea",
@@ -2495,14 +2503,6 @@
       "kind": "muu",
       "source": "gcal:perhe",
       "note": "korvaa koulupäivän · lähtö 5.30 (paikalla 5.20), paluu n. 21 · eväät/taskuraha · vahvistettu"
-    },
-    {
-      "date": "2026-11-10",
-      "who": "Milla",
-      "title": "Vivida · KRV juhlanäytös",
-      "place": "Musiikkikeskus",
-      "kind": "juhla",
-      "source": "gcal:voimistelu"
     },
     {
       "date": "2026-11-11",
@@ -2618,6 +2618,14 @@
     },
     {
       "date": "2026-11-13",
+      "who": "Samuel",
+      "title": "Kertotaulutesti (2 ja 5)",
+      "kind": "muu",
+      "source": "wilma:perhe",
+      "note": "koe · kellonaika ei tiedossa"
+    },
+    {
+      "date": "2026-11-13",
       "time": "18:00",
       "end": "20:30",
       "who": "Milla",
@@ -2627,12 +2635,12 @@
       "source": "gcal:voimistelu"
     },
     {
-      "date": "2026-11-13",
-      "who": "Samuel",
-      "title": "Kertotaulutesti (2 ja 5)",
-      "kind": "muu",
-      "source": "wilma:perhe",
-      "note": "koe · kellonaika ei tiedossa"
+      "date": "2026-11-14",
+      "who": "Milla",
+      "title": "Vivida kisaviikonloppu (Espoo/TRE)",
+      "kind": "kisa",
+      "source": "gcal:voimistelu",
+      "note": "tarkentuu · 14.–15.11."
     },
     {
       "date": "2026-11-14",
@@ -2645,7 +2653,7 @@
       "source": "gcal:voimistelu"
     },
     {
-      "date": "2026-11-14",
+      "date": "2026-11-15",
       "who": "Milla",
       "title": "Vivida kisaviikonloppu (Espoo/TRE)",
       "kind": "kisa",
@@ -2671,14 +2679,6 @@
       "place": "Bella Center",
       "kind": "treeni",
       "source": "gcal:voimistelu"
-    },
-    {
-      "date": "2026-11-15",
-      "who": "Milla",
-      "title": "Vivida kisaviikonloppu (Espoo/TRE)",
-      "kind": "kisa",
-      "source": "gcal:voimistelu",
-      "note": "tarkentuu · 14.–15.11."
     },
     {
       "date": "2026-11-16",
@@ -2710,6 +2710,22 @@
       "end": "19:00"
     },
     {
+      "date": "2026-11-18",
+      "who": "Ellen",
+      "title": "ENA-sanakoe",
+      "kind": "muu",
+      "source": "wilma:perhe",
+      "note": "koe (Wilma 11.11., ei kellonaikaa)"
+    },
+    {
+      "date": "2026-11-18",
+      "who": "Milla",
+      "title": "OP05.F ilmastodiagrammitehtävä DL (Teams)",
+      "kind": "muu",
+      "source": "wilma:perhe",
+      "note": "DL ke 18.11. Teamsiin"
+    },
+    {
       "who": "Milla",
       "title": "Treenit",
       "kind": "muu",
@@ -2739,22 +2755,6 @@
       "source": "gcal:voimistelu"
     },
     {
-      "date": "2026-11-18",
-      "who": "Ellen",
-      "title": "ENA-sanakoe",
-      "kind": "muu",
-      "source": "wilma:perhe",
-      "note": "koe (Wilma 11.11., ei kellonaikaa)"
-    },
-    {
-      "date": "2026-11-18",
-      "who": "Milla",
-      "title": "OP05.F ilmastodiagrammitehtävä DL (Teams)",
-      "kind": "muu",
-      "source": "wilma:perhe",
-      "note": "DL ke 18.11. Teamsiin"
-    },
-    {
       "date": "2026-11-19",
       "time": "18:00",
       "end": "19:30",
@@ -2764,6 +2764,14 @@
       "kind": "muu",
       "source": "gcal:perhe",
       "note": "ilmoittautuminen pelastakaalapset.fi"
+    },
+    {
+      "date": "2026-11-20",
+      "who": "Mea",
+      "title": "MA3-koe",
+      "kind": "muu",
+      "source": "gcal:perhe",
+      "note": "koe · aikaa ei merkitty"
     },
     {
       "who": "Milla",
@@ -2785,12 +2793,13 @@
       "source": "gcal:voimistelu"
     },
     {
-      "date": "2026-11-20",
+      "date": "2026-11-21",
       "who": "Mea",
-      "title": "MA3-koe",
-      "kind": "muu",
-      "source": "gcal:perhe",
-      "note": "koe · aikaa ei merkitty"
+      "title": "Lianna Elixiria Cup (epävarma)",
+      "place": "Tampere",
+      "kind": "kisa",
+      "source": "gcal:voimistelu",
+      "note": "lähtö 21.11 · 21.–22.11."
     },
     {
       "who": "Milla",
@@ -2800,15 +2809,6 @@
       "date": "2026-11-21",
       "time": "15:00",
       "end": "16:00"
-    },
-    {
-      "date": "2026-11-21",
-      "who": "Mea",
-      "title": "Lianna Elixiria Cup (epävarma)",
-      "place": "Tampere",
-      "kind": "kisa",
-      "source": "gcal:voimistelu",
-      "note": "lähtö 21.11 · 21.–22.11."
     },
     {
       "date": "2026-11-22",
@@ -2921,6 +2921,23 @@
     },
     {
       "date": "2026-11-27",
+      "who": "Mea",
+      "title": "RUB3-koe",
+      "kind": "muu",
+      "source": "gcal:perhe",
+      "note": "koe · aika ei tiedossa"
+    },
+    {
+      "date": "2026-11-27",
+      "who": "perhe",
+      "title": "Lontoo-matka",
+      "kind": "matka",
+      "place": "Lontoo",
+      "source": "gcal:perhe",
+      "note": "FR2345 HEL 23:40 → STN · koko perhe (6)"
+    },
+    {
+      "date": "2026-11-27",
       "time": "18:00",
       "end": "20:30",
       "who": "Milla",
@@ -2939,21 +2956,12 @@
       "end": "22:00"
     },
     {
-      "date": "2026-11-27",
-      "who": "Mea",
-      "title": "RUB3-koe",
-      "kind": "muu",
-      "source": "gcal:perhe",
-      "note": "koe · aika ei tiedossa"
-    },
-    {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "who": "perhe",
       "title": "Lontoo-matka",
       "kind": "matka",
       "place": "Lontoo",
-      "source": "gcal:perhe",
-      "note": "FR2345 HEL 23:40 → STN · koko perhe (6)"
+      "source": "gcal:perhe"
     },
     {
       "date": "2026-11-28",
@@ -2965,14 +2973,6 @@
       "kind": "kisa",
       "source": "nimenhuuto:welhot2018",
       "note": "Samuel Lontoossa 27.11–2.12 — tarkista osallistuminen"
-    },
-    {
-      "date": "2026-11-28",
-      "who": "perhe",
-      "title": "Lontoo-matka",
-      "kind": "matka",
-      "place": "Lontoo",
-      "source": "gcal:perhe"
     },
     {
       "date": "2026-11-29",
@@ -2992,6 +2992,14 @@
     },
     {
       "date": "2026-11-30",
+      "who": "perhe",
+      "title": "Lontoo-matka",
+      "kind": "matka",
+      "place": "Lontoo",
+      "source": "gcal:perhe"
+    },
+    {
+      "date": "2026-12-01",
       "who": "perhe",
       "title": "Lontoo-matka",
       "kind": "matka",
@@ -3021,12 +3029,21 @@
       "note": "Aurinkorinne (Esa Miettinen) · perhe Lontoossa — Teams"
     },
     {
-      "date": "2026-12-01",
+      "date": "2026-12-02",
+      "who": "Riikka",
+      "title": "Oulu",
+      "kind": "muu",
+      "source": "gcal:perhe",
+      "note": "Riikan koulupäivät · lähtö 2.12 klo 15.30"
+    },
+    {
+      "date": "2026-12-02",
       "who": "perhe",
       "title": "Lontoo-matka",
       "kind": "matka",
       "place": "Lontoo",
-      "source": "gcal:perhe"
+      "source": "gcal:perhe",
+      "note": "paluu FR2344 STN 07:55 → HEL 12:45"
     },
     {
       "date": "2026-12-02",
@@ -3059,21 +3076,12 @@
       "source": "gcal:voimistelu"
     },
     {
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "who": "Riikka",
       "title": "Oulu",
       "kind": "muu",
       "source": "gcal:perhe",
       "note": "Riikan koulupäivät · lähtö 2.12 klo 15.30"
-    },
-    {
-      "date": "2026-12-02",
-      "who": "perhe",
-      "title": "Lontoo-matka",
-      "kind": "matka",
-      "place": "Lontoo",
-      "source": "gcal:perhe",
-      "note": "paluu FR2344 STN 07:55 → HEL 12:45"
     },
     {
       "who": "Milla",
@@ -3094,7 +3102,15 @@
       "end": "22:00"
     },
     {
-      "date": "2026-12-03",
+      "date": "2026-12-04",
+      "who": "Ellen",
+      "title": "UE-koe",
+      "kind": "muu",
+      "source": "gcal:perhe",
+      "note": "koe 6–13, HyOs · aika ei tiedossa"
+    },
+    {
+      "date": "2026-12-04",
       "who": "Riikka",
       "title": "Oulu",
       "kind": "muu",
@@ -3139,22 +3155,6 @@
       "end": "00:00"
     },
     {
-      "date": "2026-12-04",
-      "who": "Ellen",
-      "title": "UE-koe",
-      "kind": "muu",
-      "source": "gcal:perhe",
-      "note": "koe 6–13, HyOs · aika ei tiedossa"
-    },
-    {
-      "date": "2026-12-04",
-      "who": "Riikka",
-      "title": "Oulu",
-      "kind": "muu",
-      "source": "gcal:perhe",
-      "note": "Riikan koulupäivät · lähtö 2.12 klo 15.30"
-    },
-    {
       "date": "2026-12-05",
       "time": "12:30",
       "end": "15:00",
@@ -3163,6 +3163,13 @@
       "place": "Bella Center",
       "kind": "treeni",
       "source": "gcal:voimistelu"
+    },
+    {
+      "date": "2026-12-06",
+      "who": "perhe",
+      "title": "Itsenäisyyspäivä",
+      "kind": "juhla",
+      "source": "gcal:juhlapyhat"
     },
     {
       "date": "2026-12-06",
@@ -3185,11 +3192,12 @@
       "source": "gcal:voimistelu"
     },
     {
-      "date": "2026-12-06",
-      "who": "perhe",
-      "title": "Itsenäisyyspäivä",
-      "kind": "juhla",
-      "source": "gcal:juhlapyhat"
+      "date": "2026-12-07",
+      "who": "Milla",
+      "title": "GE01.4 Välikoe 1 (Teams, DL tänään)",
+      "kind": "muu",
+      "source": "gcal:perhe",
+      "note": "pieni testi Teamsissa omalla ajalla 2.–7.12., 15 min, max 5 p"
     },
     {
       "date": "2026-12-07",
@@ -3220,14 +3228,6 @@
       "place": "Kuoppari",
       "kind": "treeni",
       "source": "gcal:voimistelu"
-    },
-    {
-      "date": "2026-12-07",
-      "who": "Milla",
-      "title": "GE01.4 Välikoe 1 (Teams, DL tänään)",
-      "kind": "muu",
-      "source": "gcal:perhe",
-      "note": "pieni testi Teamsissa omalla ajalla 2.–7.12., 15 min, max 5 p"
     },
     {
       "date": "2026-12-08",
@@ -3280,6 +3280,15 @@
       "note": "aika oletettu (Wilma 18.11.)"
     },
     {
+      "date": "2026-12-11",
+      "who": "Milla",
+      "title": "Vivida Mestikset",
+      "place": "Jyväskylä",
+      "kind": "kisa",
+      "source": "gcal:voimistelu",
+      "note": "11.–13.12."
+    },
+    {
       "who": "Milla",
       "title": "Matikka välitesti",
       "kind": "muu",
@@ -3298,15 +3307,6 @@
       "kind": "muu",
       "source": "gcal:perhe",
       "note": "koe klo 14.15"
-    },
-    {
-      "date": "2026-12-11",
-      "who": "Milla",
-      "title": "Vivida Mestikset",
-      "place": "Jyväskylä",
-      "kind": "kisa",
-      "source": "gcal:voimistelu",
-      "note": "11.–13.12."
     },
     {
       "date": "2026-12-11",
@@ -3365,11 +3365,33 @@
     },
     {
       "date": "2026-12-15",
+      "who": "Mea",
+      "title": "Terapia (aika ei tiedossa)",
+      "kind": "muu",
+      "source": "perhe:suunnitelma"
+    },
+    {
+      "date": "2026-12-15",
+      "who": "Mea",
+      "title": "Mea + äiti: jotain kivaa yhdessä ❤️",
+      "kind": "muu",
+      "source": "perhe:suunnitelma"
+    },
+    {
+      "date": "2026-12-15",
       "time": "11:30",
       "who": "Milla",
       "title": "ENA01.6 välikoe (epäsäännölliset verbit)",
       "kind": "muu",
       "source": "gcal:perhe"
+    },
+    {
+      "date": "2026-12-16",
+      "who": "Ellen",
+      "title": "ENA7 sanakoe (kpl 5 kuvasanasto)",
+      "kind": "muu",
+      "source": "gcal:perhe",
+      "note": "sanakoe · TB s. 38, WB s. 62 · aikaa ei merkitty"
     },
     {
       "date": "2026-12-16",
@@ -3394,20 +3416,19 @@
     },
     {
       "date": "2026-12-16",
-      "who": "Ellen",
-      "title": "ENA7 sanakoe (kpl 5 kuvasanasto)",
-      "kind": "muu",
-      "source": "gcal:perhe",
-      "note": "sanakoe · TB s. 38, WB s. 62 · aikaa ei merkitty"
-    },
-    {
-      "date": "2026-12-16",
       "time": "18:00",
       "who": "Riikka",
       "title": "Huoltajat: digiriskit-keskustelu (Teams, Samuel & Ellen)",
       "kind": "muu",
       "source": "gcal:perhe",
       "place": "Teams"
+    },
+    {
+      "date": "2026-12-17",
+      "who": "Milla",
+      "title": "Pikkujoulut",
+      "kind": "juhla",
+      "source": "gcal:perhe"
     },
     {
       "date": "2026-12-17",
@@ -3420,13 +3441,6 @@
       "note": "koe 11.15–12.00 (Wilma 3.12.)"
     },
     {
-      "date": "2026-12-17",
-      "who": "Milla",
-      "title": "Pikkujoulut",
-      "kind": "juhla",
-      "source": "gcal:perhe"
-    },
-    {
       "who": "Milla",
       "title": "Delprov 3",
       "kind": "muu",
@@ -3434,6 +3448,33 @@
       "date": "2026-12-17",
       "time": "14:00",
       "end": "15:00"
+    },
+    {
+      "date": "2026-12-17",
+      "time": "17:30",
+      "who": "Samuel",
+      "title": "Joulujuhla (iltajuhla)",
+      "kind": "juhla",
+      "source": "gcal:perhe",
+      "note": "koulu 8.45–13, iltajuhla klo 17.30 (Perhe-kalenteri)"
+    },
+    {
+      "date": "2026-12-18",
+      "who": "Riikka",
+      "title": "Siirtää asiakasta",
+      "kind": "muu",
+      "source": "perhe:suunnitelma",
+      "note": "kellonaika ei tiedossa"
+    },
+    {
+      "date": "2026-12-18",
+      "time": "16:30",
+      "who": "Riikka",
+      "title": "Pikkujoulut",
+      "kind": "muu",
+      "source": "gcal:jussi",
+      "note": "Riikka pikkujoulut 16.30–21.30 (viikkosuunnitelma 13.12.; Jussin kalenterissa alku 16.00) — älä ehdota Riikkaa illan kuskiksi",
+      "end": "21:30"
     },
     {
       "date": "2026-12-18",
@@ -3457,13 +3498,13 @@
     },
     {
       "date": "2026-12-18",
-      "time": "16:30",
-      "who": "Riikka",
-      "title": "Pikkujoulut",
-      "kind": "muu",
-      "source": "gcal:jussi",
-      "note": "Riikka pikkujoulut 16.30–21.30 (viikkosuunnitelma 13.12.; Jussin kalenterissa alku 16.00) — älä ehdota Riikkaa illan kuskiksi",
-      "end": "21:30"
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Päättärit",
+      "kind": "juhla",
+      "source": "perhe:suunnitelma",
+      "note": "kyyti auki (Riikka pikkujouluissa) · voimistelukalenterissa pe 'Lianna Liiton testit', päättärit merkitty su 20.12."
     },
     {
       "who": "Milla",
@@ -3485,6 +3526,15 @@
       "source": "nimenhuuto:welhot2018"
     },
     {
+      "date": "2026-12-19",
+      "time": "10:30",
+      "end": "12:00",
+      "who": "Riikka",
+      "title": "Padel",
+      "kind": "harrastus",
+      "source": "perhe:suunnitelma"
+    },
+    {
       "date": "2026-12-20",
       "who": "Mea",
       "title": "Lianna päättärit",
@@ -3499,6 +3549,38 @@
       "source": "gcal:voimistelu"
     },
     {
+      "date": "2026-12-20",
+      "who": "perhe",
+      "title": "Mummi meillä",
+      "place": "Koti",
+      "kind": "muu",
+      "source": "perhe:suunnitelma"
+    },
+    {
+      "date": "2026-12-20",
+      "who": "perhe",
+      "title": "Kysymys: tulisiko Aida meille leipomaan pipareita?",
+      "kind": "muu",
+      "source": "perhe:suunnitelma",
+      "note": "muistiinpano, ei sovittu"
+    },
+    {
+      "date": "2026-12-20",
+      "time": "09:30",
+      "end": "16:00",
+      "who": "Riikka",
+      "title": "Padel-kisat",
+      "kind": "kisa",
+      "source": "perhe:suunnitelma"
+    },
+    {
+      "date": "2026-12-21",
+      "who": "Milla",
+      "title": "Joulujuhla",
+      "kind": "juhla",
+      "source": "gcal:perhe"
+    },
+    {
       "who": "Milla",
       "title": "Fysiikka pistari 2",
       "kind": "muu",
@@ -3506,6 +3588,23 @@
       "date": "2026-12-21",
       "time": "09:00",
       "end": "10:00"
+    },
+    {
+      "date": "2026-12-22",
+      "who": "Milla",
+      "title": "Viimeinen koulupäivä",
+      "kind": "muu",
+      "source": "gcal:perhe"
+    },
+    {
+      "date": "2026-12-22",
+      "time": "08:15",
+      "end": "14:00",
+      "who": "Mea",
+      "title": "Joulukirkko 8.15, joulujuhla 10.00",
+      "kind": "juhla",
+      "source": "gcal:perhe",
+      "note": "lukukauden päätöspäivä, koulu päättyy 14.00"
     },
     {
       "date": "2026-12-23",
@@ -3803,72 +3902,6 @@
       "title": "Juhannuspäivä",
       "kind": "juhla",
       "source": "gcal:juhlapyhat"
-    },
-    {
-      "date": "2026-12-15",
-      "who": "Mea",
-      "title": "Terapia (aika ei tiedossa)",
-      "kind": "muu",
-      "source": "perhe:suunnitelma"
-    },
-    {
-      "date": "2026-12-15",
-      "who": "Mea",
-      "title": "Mea + äiti: jotain kivaa yhdessä ❤️",
-      "kind": "muu",
-      "source": "perhe:suunnitelma"
-    },
-    {
-      "date": "2026-12-18",
-      "who": "Riikka",
-      "title": "Siirtää asiakasta",
-      "kind": "muu",
-      "source": "perhe:suunnitelma",
-      "note": "kellonaika ei tiedossa"
-    },
-    {
-      "date": "2026-12-18",
-      "time": "18:00",
-      "end": "20:30",
-      "who": "Mea",
-      "title": "Päättärit",
-      "kind": "juhla",
-      "source": "perhe:suunnitelma",
-      "note": "kyyti auki (Riikka pikkujouluissa) · voimistelukalenterissa pe 'Lianna Liiton testit', päättärit merkitty su 20.12."
-    },
-    {
-      "date": "2026-12-19",
-      "time": "10:30",
-      "end": "12:00",
-      "who": "Riikka",
-      "title": "Padel",
-      "kind": "harrastus",
-      "source": "perhe:suunnitelma"
-    },
-    {
-      "date": "2026-12-20",
-      "time": "09:30",
-      "end": "16:00",
-      "who": "Riikka",
-      "title": "Padel-kisat",
-      "kind": "kisa",
-      "source": "perhe:suunnitelma"
-    },
-    {
-      "date": "2026-12-20",
-      "who": "perhe",
-      "title": "Mummi meillä",
-      "place": "Koti",
-      "kind": "muu",
-      "source": "perhe:suunnitelma"
-    },
-    {
-      "date": "2026-12-20",
-      "who": "perhe",
-      "title": "Kysymys: tulisiko Aida meille leipomaan pipareita?",
-      "kind": "muu",
-      "source": "perhe:suunnitelma",
-      "note": "muistiinpano, ei sovittu"
     }
   ],
   "schoolLunch": {

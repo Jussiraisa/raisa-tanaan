@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797398635890,
+  "updated": 1797398914552,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -1089,7 +1089,7 @@
       "driver": "varmistamatta",
       "status": "",
       "ride": "hakee",
-      "note": "Haku varmistamatta, kuskia ei arvattu. Jussi illallisella 19–20. (Chief of Staff 14.12.)"
+      "note": "Haku varmistamatta, kuskia ei arvattu. Jussi illallisella 19–20. (Chief of Staff 14.12.) Päällekkäisyys: klo 18 viennit (Mea BellaCenter, Ellen Kuopiohalli) samaan aikaan kuin Millan vanhempainilta 18–19.30 (Teams) ja digiriskit-keskustelu 18–19 (Teams). Jussilla on tiedon mukaan illallinen klo 19–20, mutta sitä ei ole kalenterissa."
     },
     {
       "id": "info-kyyti-ellen-ambrosia-2026-12-18",
@@ -1160,7 +1160,7 @@
       "driver": "meiltä",
       "status": "us",
       "ride": "vie",
-      "note": "Vienti Lianna-treeneihin 18.00–20.30 BellaCenter. WA Lianna kyytirinki su 13.12.: Reetta \"Ke: vienti Mea, haku Enni\"; Riikka \"Meiltä vienti ke\". Haku Enni (Tiina: keskiviikon haku meiltä). Klo 18 samaan aikaan Millan vanhempainilta 18–19.30 ja digiriskit-keskustelu 18–19 (Teams)."
+      "note": "Vienti Lianna-treeneihin 18.00–20.30 BellaCenter. WA Lianna kyytirinki su 13.12.: Reetta \"Ke: vienti Mea, haku Enni\"; Riikka \"Meiltä vienti ke\". Haku Enni (Tiina: keskiviikon haku meiltä). Klo 18 samaan aikaan Millan vanhempainilta 18–19.30 ja digiriskit-keskustelu 18–19 (Teams). Jussilla on tiedon mukaan illallinen klo 19–20, mutta sitä ei ole kalenterissa."
     },
     {
       "id": "info-kyyti-ellen-ambrosia-vienti-2026-12-16",
@@ -1173,7 +1173,7 @@
       "driver": "kuski avoin · varmistamatta",
       "status": "",
       "ride": "vie",
-      "note": "Vienti Ambrosia-treeneihin 18.00–20.30 Kuopiohalli (voimistelukalenteri). Kuski avoin, kuskia ei arvattu, varmistamatta. Klo 18 samaan aikaan Millan vanhempainilta 18–19.30 ja digiriskit-keskustelu 18–19 (Teams). (Chief of Staff 15.12.)"
+      "note": "Vienti Ambrosia-treeneihin 18.00–20.30 Kuopiohalli (voimistelukalenteri). Kuski avoin, kuskia ei arvattu, varmistamatta. Klo 18 samaan aikaan Millan vanhempainilta 18–19.30 ja digiriskit-keskustelu 18–19 (Teams). (Chief of Staff 15.12.) Jussilla on tiedon mukaan illallinen klo 19–20, mutta sitä ei ole kalenterissa."
     },
     {
       "id": "info-ambrosia-2027-03-19",

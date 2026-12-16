@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797398914552,
+  "updated": 1797429514038,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -1212,6 +1212,17 @@
       "end": "20:30",
       "place": "BellaCenter",
       "kind": "treeni"
+    },
+    {
+      "id": "info-wilma-mea-rastiuinti-2027-01-07",
+      "who": "mea",
+      "title": "Rästiuinti: to 7.1. klo 14–15 (sekaryhmä) tai ti 12.1. klo 15–16 (tytöt) – ilmoita liikunnanopettajalle Wilma-viestillä",
+      "date": "2027-01-07",
+      "start": "14:00",
+      "end": "15:00",
+      "place": "Lippumäen uimahalli",
+      "kind": "info",
+      "note": "Wilma 16.12. iltapäivä. Vaihtoehdot: to 7.1.2027 klo 14–15 (sekaryhmä) tai ti 12.1.2027 klo 15–16 (tytöt). Osallistuminen ilmoitetaan Wilma-viestillä liikunnanopettajalle. Puuttuvat uintikokeet laskevat liikunnan arvosanaa."
     }
   ],
   "schoolLunch": {

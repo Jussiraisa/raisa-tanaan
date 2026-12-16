@@ -4587,6 +4587,18 @@
       "who": "Milla",
       "title": "Joulujuhla 13.05, koulu päättyy",
       "needAction": false
+    },
+    {
+      "due": "2027-01-07",
+      "who": "Mea",
+      "title": "Rästiuinti: ilmoita liikunnanopelle jos tarvitsee",
+      "needAction": true
+    },
+    {
+      "due": "2026-12-17",
+      "who": "Samuel",
+      "title": "Vastaa Wilman tapahtumakutsuun",
+      "needAction": true
     }
   ],
   "whatsappAlerts": [],

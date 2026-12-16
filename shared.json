@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797429514038,
+  "updated": 1797434710965,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -1176,6 +1176,17 @@
       "note": "Vienti Ambrosia-treeneihin 18.00–20.30 Kuopiohalli (voimistelukalenteri). Kuski avoin, kuskia ei arvattu, varmistamatta. Klo 18 samaan aikaan Millan vanhempainilta 18–19.30 ja digiriskit-keskustelu 18–19 (Teams). (Chief of Staff 15.12.) Jussilla on tiedon mukaan illallinen klo 19–20, mutta sitä ei ole kalenterissa."
     },
     {
+      "id": "info-wilma-mea-rastiuinti-2027-01-07",
+      "who": "mea",
+      "title": "Rästiuinti: to 7.1. klo 14–15 (sekaryhmä) tai ti 12.1. klo 15–16 (tytöt) – ilmoita liikunnanopettajalle Wilma-viestillä",
+      "date": "2027-01-07",
+      "start": "14:00",
+      "end": "15:00",
+      "place": "Lippumäen uimahalli",
+      "kind": "info",
+      "note": "Wilma 16.12. iltapäivä. Vaihtoehdot: to 7.1.2027 klo 14–15 (sekaryhmä) tai ti 12.1.2027 klo 15–16 (tytöt). Osallistuminen ilmoitetaan Wilma-viestillä liikunnanopettajalle. Puuttuvat uintikokeet laskevat liikunnan arvosanaa."
+    },
+    {
       "id": "info-ambrosia-2027-03-19",
       "who": "ellen",
       "title": "Ambrosia leiri · Vierumäki",
@@ -1212,17 +1223,6 @@
       "end": "20:30",
       "place": "BellaCenter",
       "kind": "treeni"
-    },
-    {
-      "id": "info-wilma-mea-rastiuinti-2027-01-07",
-      "who": "mea",
-      "title": "Rästiuinti: to 7.1. klo 14–15 (sekaryhmä) tai ti 12.1. klo 15–16 (tytöt) – ilmoita liikunnanopettajalle Wilma-viestillä",
-      "date": "2027-01-07",
-      "start": "14:00",
-      "end": "15:00",
-      "place": "Lippumäen uimahalli",
-      "kind": "info",
-      "note": "Wilma 16.12. iltapäivä. Vaihtoehdot: to 7.1.2027 klo 14–15 (sekaryhmä) tai ti 12.1.2027 klo 15–16 (tytöt). Osallistuminen ilmoitetaan Wilma-viestillä liikunnanopettajalle. Puuttuvat uintikokeet laskevat liikunnan arvosanaa."
     }
   ],
   "schoolLunch": {

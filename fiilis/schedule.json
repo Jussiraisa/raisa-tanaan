@@ -3403,6 +3403,15 @@
       "note": "sanakoe · TB s. 38, WB s. 62 · aikaa ei merkitty"
     },
     {
+      "who": "Milla",
+      "title": "Ro keskustelu",
+      "kind": "muu",
+      "source": "ical:milla",
+      "date": "2026-12-16",
+      "time": "10:45",
+      "end": "11:45"
+    },
+    {
       "date": "2026-12-16",
       "time": "18:00",
       "end": "20:30",

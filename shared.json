@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797355623328,
+  "updated": 1797396658728,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -882,10 +882,12 @@
     {
       "id": "info-wilma-milla-joulujuhla-2026-12-21",
       "who": "milla",
-      "title": "Joulujuhla",
+      "title": "Joulujuhla klo 13.05, koulupäivä päättyy siihen",
       "date": "2026-12-21",
+      "start": "13:05",
+      "place": "Klassillinen lukio",
       "kind": "info",
-      "note": "Wilma 7.12. ilta. Ei kellonaikaa."
+      "note": "Wilma 7.12. ilta. Joulujuhla klo 13.05, ja koulupäivä päättyy siihen. Tavarat viedään luokkaan noin klo 12.50."
     },
     {
       "id": "info-wilma-milla-viimeinen-koulupaiva-2026-12-22",
@@ -1169,7 +1171,7 @@
       "end": "14:45",
       "place": "Lippumäki",
       "kind": "info",
-      "note": "Wilma 14.12. Olli Laukkanen: viestissä 'To 17.2.', todennäköisesti to 17.12. (lukkarissa liikunta 13.15–15). Ti 22.12. 12–13 sisäliikunta. Tammikuussa ulkoliikunta: hiihto- ja luisteluviikot, lainavälineitä saa."
+      "note": "Wilma 14.12. Olli Laukkanen: viestissä 'To 17.2.', todennäköisesti to 17.12. (lukkarissa liikunta 13.15–15). Ti 22.12. 12–13 sisäliikunta. Tammikuussa ulkoliikunta: hiihto- ja luisteluviikot, lainavälineitä saa. Paikka: Lippumäen ylipainehalli."
     },
     {
       "id": "info-wilma-milla-vanhempainilta-2026-12-16",

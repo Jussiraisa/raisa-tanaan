@@ -4579,6 +4579,12 @@
       "who": "Milla",
       "title": "Vanhempainilta 18–19.30 (Teams)",
       "needAction": false
+    },
+    {
+      "due": "2026-12-21",
+      "who": "Milla",
+      "title": "Joulujuhla 13.05, koulu päättyy",
+      "needAction": false
     }
   ],
   "whatsappAlerts": [],

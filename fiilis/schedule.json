@@ -3420,7 +3420,9 @@
       "place": "Bella Center",
       "kind": "treeni",
       "source": "gcal:voimistelu",
-      "note": "Nocco mukaan (viikkosuunnitelma 13.12.) · kyyti auki"
+      "note": "Nocco mukaan (viikkosuunnitelma 13.12.) · vienti meiltä, haku Enni (WA Lianna 13.12.)",
+      "driver": "meiltä",
+      "pickup": "Enni"
     },
     {
       "date": "2026-12-16",

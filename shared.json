@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797396658728,
+  "updated": 1797397330965,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -579,10 +579,10 @@
       "note": "To-oletus: kyyti meidän (Fiilis 28.9.). Jussin Google-kalenterissa to 10.12. ei työmatkaa. Outlookissa Jussilla Teams-kokous to 10.12. klo 17.00–17.30 (Savroc funding round status update) → Jussi ei ehdi 17.00 vientiin. Riikkaa ei ole merkitty poissaolevaksi 10.12. (Oulu vain 2.–4.12.). Ehdotus: Riikka vie n. 16.30 ja Jussi hakee 18.30, varmistamatta. Muilla lapsilla ei torstai-illan treenejä."
     },
     "info-mea-treenit-2026-12-16": {
-      "driver": "auki",
-      "status": "",
+      "driver": "vienti meiltä / haku Enni",
+      "status": "us",
       "ride": "vie+hakee",
-      "note": "Kyyti auki, kuskia ei arvattu. Mean viikkosuunnitelma (Jussi 13.12.2026)"
+      "note": "WA Lianna kyytirinki su 13.12.: ke vienti Mea (Riikka: meiltä vienti ke), haku Enni."
     },
     "info-mea-paattarit-2026-12-18": {
       "driver": "varmistamatta",
@@ -619,6 +619,12 @@
       "driver": "varmistamatta",
       "status": "",
       "ride": ""
+    },
+    "info-kyyti-mea-lianna-vienti-2026-12-16": {
+      "driver": "meiltä",
+      "status": "us",
+      "ride": "vie",
+      "note": "WA Lianna su 13.12.: Riikka \"Meiltä vienti ke\"."
     }
   },
   "cooks": {
@@ -981,14 +987,14 @@
     {
       "id": "info-mea-treenit-2026-12-16",
       "who": "mea",
-      "title": "Mea treenit 18–20.30 (Nocco mukaan) · kyyti auki",
+      "title": "Mea treenit 18–20.30 (Nocco mukaan) · vienti meiltä, haku Enni",
       "date": "2026-12-16",
       "start": "18:00",
       "end": "20:30",
       "kind": "info",
       "place": "BellaCenter",
-      "driver": "auki",
-      "note": "Lianna treeni 18–20.30 BellaCenter (voimistelukalenteri). Nocco mukaan. Kyyti auki. Mean viikkosuunnitelma (Jussi 13.12.2026)"
+      "driver": "vienti meiltä / haku Enni",
+      "note": "Lianna treeni 18–20.30 BellaCenter (voimistelukalenteri). Nocco mukaan. WA Lianna kyytirinki su 13.12.: Reetta ehdotti ke vienti Mea, haku Enni; Riikka: \"Meiltä vienti ke\"; Tiina: keskiviikon haku meiltä (Enni)."
     },
     {
       "id": "info-mea-koulu-2026-12-17",
@@ -1187,15 +1193,15 @@
     {
       "id": "info-kyyti-mea-lianna-vienti-2026-12-16",
       "who": "mea",
-      "title": "Kyyti Mea vienti treeneihin 18.00 BellaCenter: kuski avoin · varmistamatta",
+      "title": "Kyyti Mea vienti treeneihin 18.00 BellaCenter: meiltä (WA Lianna)",
       "date": "2026-12-16",
       "start": "18:00",
       "place": "BellaCenter",
       "kind": "info",
-      "driver": "kuski avoin · varmistamatta",
-      "status": "",
+      "driver": "meiltä",
+      "status": "us",
       "ride": "vie",
-      "note": "Vienti Lianna-treeneihin 18.00–20.30 BellaCenter (voimistelukalenteri). Kuski avoin, kuskia ei arvattu, varmistamatta. Klo 18 samaan aikaan Millan vanhempainilta 18–19.30 ja digiriskit-keskustelu 18–19 (Teams). (Chief of Staff 15.12.)"
+      "note": "Vienti Lianna-treeneihin 18.00–20.30 BellaCenter. WA Lianna kyytirinki su 13.12.: Reetta \"Ke: vienti Mea, haku Enni\"; Riikka \"Meiltä vienti ke\". Haku Enni (Tiina: keskiviikon haku meiltä). Klo 18 samaan aikaan Millan vanhempainilta 18–19.30 ja digiriskit-keskustelu 18–19 (Teams)."
     },
     {
       "id": "info-kyyti-ellen-ambrosia-vienti-2026-12-16",

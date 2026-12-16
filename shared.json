@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797434710965,
+  "updated": 1797441741149,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -658,15 +658,6 @@
       "title": "Mea · koulu 10–13 tai 12–15",
       "date": "2026-12-16",
       "kind": "cal"
-    },
-    {
-      "id": "cal-gbd4lfneqephrna4qe518nkl1o",
-      "title": "Huoltajat: digiriskit-keskustelu (Teams, Samuel & Ellen)",
-      "date": "2026-12-16",
-      "start": "18:00",
-      "end": "19:00",
-      "kind": "cal",
-      "place": "Teams"
     },
     {
       "id": "cal-2hh2ct428cjv14mmm78b6v630g",

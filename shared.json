@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797398456643,
+  "updated": 1797398635890,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -802,15 +802,6 @@
       "note": "Wilma 3.12. aamu: 11.15–12.00 (JenPu/KoEe). Aiemmin Wilma 23.11. ilman kellonaikaa. Wilma 13.12.: koealue s. 40–65."
     },
     {
-      "id": "info-wilma-milla-ena01-valikoe-verbit-2026-12-15",
-      "who": "milla",
-      "title": "ENA01.6 välikoe (epäsäännölliset verbit)",
-      "date": "2026-12-15",
-      "start": "11:30",
-      "kind": "info",
-      "note": "Wilma 23.11. Loppuaika ei tiedossa."
-    },
-    {
       "id": "info-wilma-milla-ena01-valikoe-otava-2027-01-12",
       "who": "milla",
       "title": "ENA01.6 välikoe (Otavan kappaleet 2 & 5)",
@@ -951,14 +942,6 @@
       "note": "Wilma 7.12. ilta. TB s. 38, WB s. 62 rastitetut 7 sanaa. Ei kellonaikaa."
     },
     {
-      "id": "info-wilma-samuel-liikunta-ulkona-2026-12-15",
-      "who": "samuel",
-      "title": "Liikunta ulkona — säänmukainen vaatetus",
-      "date": "2026-12-15",
-      "kind": "info",
-      "note": "Wilma 7.12. ilta. Liikunta ulkona jouluun asti. Samuelin liikunta ti 11.15–12.00 ja ke 8.45–9.30."
-    },
-    {
       "id": "info-wilma-samuel-liikunta-ulkona-2026-12-16",
       "who": "samuel",
       "title": "Liikunta ulkona — säänmukainen vaatetus",
@@ -990,30 +973,6 @@
       "start": "21:00",
       "kind": "info",
       "note": "Wilma 10.12. klo 16.10 Anna Koskutvuori: ääntämistehtävä, jonka opiskelija videoi kotona, löytyy Teamsin Tehtävät-osiosta; tehtävä sulkeutuu to 17.12. klo 21.00. Opettaja virkavapaalla viikon 51 ja pyytää huoltajia varmistamaan, että opiskelijat muistavat tehtävät."
-    },
-    {
-      "id": "info-mea-koulu-2026-12-15",
-      "who": "mea",
-      "title": "Mea koulu 8.50 tai 10–12.40",
-      "date": "2026-12-15",
-      "kind": "info",
-      "note": "Aloitus 8.50 tai 10, lopetus 12.40 (vaihtoehto auki). Mean viikkosuunnitelma (Jussi 13.12.2026)"
-    },
-    {
-      "id": "info-mea-terapia-2026-12-15",
-      "who": "mea",
-      "title": "Mea terapia (aika ei tiedossa)",
-      "date": "2026-12-15",
-      "kind": "info",
-      "note": "Mean viikkosuunnitelma (Jussi 13.12.2026)"
-    },
-    {
-      "id": "info-mea-aiti-kivaa-2026-12-15",
-      "who": "mea",
-      "title": "Mea + äiti: jotain kivaa yhdessä ❤️",
-      "date": "2026-12-15",
-      "kind": "info",
-      "note": "Kellonaika ei tiedossa. Mean viikkosuunnitelma (Jussi 13.12.2026)"
     },
     {
       "id": "info-mea-koulu-2026-12-16",
@@ -1118,45 +1077,6 @@
       "date": "2026-12-20",
       "kind": "info",
       "note": "Muistiinpano, ei sovittu. Mean viikkosuunnitelma (Jussi 13.12.2026)"
-    },
-    {
-      "id": "info-kyyti-samuel-welhot-2026-12-15",
-      "who": "samuel",
-      "title": "Kyyti Samuel Welhot 16.30–18.00 Lippumäki: kyyti varmistamatta",
-      "date": "2026-12-15",
-      "start": "16:30",
-      "end": "18:00",
-      "place": "Lippumäki",
-      "kind": "info",
-      "driver": "varmistamatta",
-      "status": "",
-      "note": "Kyyti varmistamatta, kuskia ei arvattu. Jussi Finnveran palaverissa 16–17, Jussi ei kuskiksi vientiin. (Chief of Staff 14.12.)"
-    },
-    {
-      "id": "info-kyyti-mea-valmennus-2026-12-15",
-      "who": "mea",
-      "title": "Kyyti Mea valmennus 17.00–17.45 Kuopiohalli: kyyti varmistamatta",
-      "date": "2026-12-15",
-      "start": "17:00",
-      "end": "17:45",
-      "place": "Kuopiohalli",
-      "kind": "info",
-      "driver": "varmistamatta",
-      "status": "",
-      "note": "Kyyti varmistamatta, kuskia ei arvattu. Jussi Finnveran palaverissa 16–17, Jussi ei kuskiksi vientiin. (Chief of Staff 14.12.)"
-    },
-    {
-      "id": "info-kyyti-ellen-ambrosia-2026-12-15",
-      "who": "ellen",
-      "title": "Kyyti Ellen Ambrosia 17.00–18.30 Kuopiohalli: kyyti varmistamatta",
-      "date": "2026-12-15",
-      "start": "17:00",
-      "end": "18:30",
-      "place": "Kuopiohalli",
-      "kind": "info",
-      "driver": "varmistamatta",
-      "status": "",
-      "note": "Kyyti varmistamatta, kuskia ei arvattu. Jussi Finnveran palaverissa 16–17, Jussi ei kuskiksi vientiin. (Chief of Staff 14.12.)"
     },
     {
       "id": "info-kyyti-ellen-ambrosia-haku-2026-12-16",

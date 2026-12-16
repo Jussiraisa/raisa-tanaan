@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797397330965,
+  "updated": 1797398456643,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -648,24 +648,6 @@
   "note": "Tee: maksa Welhot 20544 100 € · Milla TTNV-bussi 8.30 Kuopio-Halli (kotona n. 22) · ilmoita Samuel joukkuekuvaukseen ti 3.11 (koodi JRAPCSE4FD) · Riikka lähtee ma 15.00 → alkuviikon kyydit Jussilla.",
   "extras": [
     {
-      "id": "cal-h8n4s3e23g3sj3ri2vtrnujah4",
-      "title": "Mea + äiti: jotain kivaa yhdessä ❤️",
-      "date": "2026-12-15",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-m8rioj88k5c14mg3v7474643ds",
-      "title": "Mea · koulu 8.50 tai 10–12.40",
-      "date": "2026-12-15",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-0tq3qeg0qhibmsjrf6bdsfoho8",
-      "title": "Mea · terapia (aika ei tiedossa)",
-      "date": "2026-12-15",
-      "kind": "cal"
-    },
-    {
       "id": "cal-m63grj894qmd7r0k1eaf8lke00",
       "title": "Ellen · ENA7 sanakoe (kpl 5 kuvasanasto)",
       "date": "2026-12-16",
@@ -694,6 +676,63 @@
       "end": "19:30",
       "kind": "cal",
       "place": "Kuopion klassillinen lukio / Teams"
+    },
+    {
+      "id": "cal-mi0dn2ifev7c5015sem4lt6uoo",
+      "title": "Milla · GE01.4 arvioitava tehtävä (osio 2)",
+      "date": "2026-12-17",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-a11i4tpr893f804mjhoeln4s94",
+      "title": "Milla · RUB12 Delprov 3 (ruotsin koe)",
+      "date": "2026-12-17",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-krqmalaupc2iqdevsosqe9b180",
+      "title": "Milla · pikkujoulut",
+      "date": "2026-12-17",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-iacao3qvvutap3u9o949id4q38",
+      "title": "Samuel · joulujuhla (koulu 8.45–13, iltajuhla 17.30)",
+      "date": "2026-12-17",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-1llsobu7durqnus30nn43jhfvg",
+      "title": "Mea · koulu 8–12",
+      "date": "2026-12-17",
+      "start": "08:00",
+      "end": "12:00",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-naloqn733r9u4k04e2udbd4gfo",
+      "title": "Mea · MA3-koe",
+      "date": "2026-12-17",
+      "start": "11:15",
+      "end": "12:00",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-upvhpqtn925k5u4luuctmllmlo",
+      "title": "Ellen · liikunta Lippumäen sisähalli (jalkapallo, ultimate)",
+      "date": "2026-12-17",
+      "start": "13:15",
+      "end": "14:45",
+      "kind": "cal",
+      "place": "Lippumäki"
+    },
+    {
+      "id": "cal-sr4av8isn19210875kldj9umh4",
+      "title": "Milla · ENA01 ääntämistehtävä (video, Teams) DL klo 21.00",
+      "date": "2026-12-17",
+      "start": "21:00",
+      "end": "21:30",
+      "kind": "cal"
     },
     {
       "id": "info-samuel-turnaus-2026-12-19",

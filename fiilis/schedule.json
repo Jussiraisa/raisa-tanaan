@@ -1,6 +1,6 @@
 {
   "timezone": "Europe/Helsinki",
-  "updated": "2026-12-16T05:55:00+02:00",
+  "updated": "2026-12-17T05:55:00+02:00",
   "schoolStarts": [
     {
       "who": "Ellen",
@@ -3931,6 +3931,896 @@
       "title": "Juhannuspäivä",
       "kind": "juhla",
       "source": "gcal:juhlapyhat"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "18:30",
+      "end": "19:30",
+      "who": "Mea",
+      "title": "Liannan voimat",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ma 18.30–19.30 voima. Paikka ei merkitty."
+    },
+    {
+      "date": "2027-01-11",
+      "time": "18:30",
+      "end": "19:30",
+      "who": "Mea",
+      "title": "Liannan voimat",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ma 18.30–19.30 voima. Paikka ei merkitty."
+    },
+    {
+      "date": "2027-01-18",
+      "time": "18:30",
+      "end": "19:30",
+      "who": "Mea",
+      "title": "Liannan voimat",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ma 18.30–19.30 voima. Paikka ei merkitty."
+    },
+    {
+      "date": "2027-01-25",
+      "time": "18:30",
+      "end": "19:30",
+      "who": "Mea",
+      "title": "Liannan voimat",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ma 18.30–19.30 voima. Paikka ei merkitty."
+    },
+    {
+      "date": "2027-02-01",
+      "time": "18:30",
+      "end": "19:30",
+      "who": "Mea",
+      "title": "Liannan voimat",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ma 18.30–19.30 voima. Paikka ei merkitty."
+    },
+    {
+      "date": "2027-02-08",
+      "time": "18:30",
+      "end": "19:30",
+      "who": "Mea",
+      "title": "Liannan voimat",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ma 18.30–19.30 voima. Paikka ei merkitty."
+    },
+    {
+      "date": "2027-02-15",
+      "time": "18:30",
+      "end": "19:30",
+      "who": "Mea",
+      "title": "Liannan voimat",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ma 18.30–19.30 voima. Paikka ei merkitty."
+    },
+    {
+      "date": "2027-02-22",
+      "time": "18:30",
+      "end": "19:30",
+      "who": "Mea",
+      "title": "Liannan voimat",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ma 18.30–19.30 voima. Paikka ei merkitty."
+    },
+    {
+      "date": "2027-03-01",
+      "time": "18:30",
+      "end": "19:30",
+      "who": "Mea",
+      "title": "Liannan voimat",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ma 18.30–19.30 voima. Paikka ei merkitty."
+    },
+    {
+      "date": "2027-03-15",
+      "time": "18:30",
+      "end": "19:30",
+      "who": "Mea",
+      "title": "Liannan voimat",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ma 18.30–19.30 voima. Paikka ei merkitty."
+    },
+    {
+      "date": "2027-03-22",
+      "time": "18:30",
+      "end": "19:30",
+      "who": "Mea",
+      "title": "Liannan voimat",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ma 18.30–19.30 voima. Paikka ei merkitty."
+    },
+    {
+      "date": "2027-03-29",
+      "time": "18:30",
+      "end": "19:30",
+      "who": "Mea",
+      "title": "Liannan voimat",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ma 18.30–19.30 voima. Paikka ei merkitty."
+    },
+    {
+      "date": "2027-04-12",
+      "time": "18:30",
+      "end": "19:30",
+      "who": "Mea",
+      "title": "Liannan voimat",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ma 18.30–19.30 voima. Paikka ei merkitty."
+    },
+    {
+      "date": "2027-04-19",
+      "time": "18:30",
+      "end": "19:30",
+      "who": "Mea",
+      "title": "Liannan voimat",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ma 18.30–19.30 voima. Paikka ei merkitty."
+    },
+    {
+      "date": "2027-04-26",
+      "time": "18:30",
+      "end": "19:30",
+      "who": "Mea",
+      "title": "Liannan voimat",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ma 18.30–19.30 voima. Paikka ei merkitty."
+    },
+    {
+      "date": "2027-05-03",
+      "time": "18:30",
+      "end": "19:30",
+      "who": "Mea",
+      "title": "Liannan voimat",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ma 18.30–19.30 voima. Paikka ei merkitty."
+    },
+    {
+      "date": "2027-05-10",
+      "time": "18:30",
+      "end": "19:30",
+      "who": "Mea",
+      "title": "Liannan voimat",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ma 18.30–19.30 voima. Paikka ei merkitty."
+    },
+    {
+      "date": "2027-05-17",
+      "time": "18:30",
+      "end": "19:30",
+      "who": "Mea",
+      "title": "Liannan voimat",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ma 18.30–19.30 voima. Paikka ei merkitty."
+    },
+    {
+      "date": "2027-05-24",
+      "time": "18:30",
+      "end": "19:30",
+      "who": "Mea",
+      "title": "Liannan voimat",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ma 18.30–19.30 voima. Paikka ei merkitty."
+    },
+    {
+      "date": "2027-01-06",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ke 18–20.30."
+    },
+    {
+      "date": "2027-01-20",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ke 18–20.30."
+    },
+    {
+      "date": "2027-01-27",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ke 18–20.30."
+    },
+    {
+      "date": "2027-02-03",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ke 18–20.30."
+    },
+    {
+      "date": "2027-02-10",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ke 18–20.30."
+    },
+    {
+      "date": "2027-02-17",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ke 18–20.30."
+    },
+    {
+      "date": "2027-02-24",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ke 18–20.30."
+    },
+    {
+      "date": "2027-03-03",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ke 18–20.30."
+    },
+    {
+      "date": "2027-03-17",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ke 18–20.30."
+    },
+    {
+      "date": "2027-03-24",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ke 18–20.30."
+    },
+    {
+      "date": "2027-03-31",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ke 18–20.30."
+    },
+    {
+      "date": "2027-04-07",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ke 18–20.30."
+    },
+    {
+      "date": "2027-04-14",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ke 18–20.30."
+    },
+    {
+      "date": "2027-04-21",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ke 18–20.30."
+    },
+    {
+      "date": "2027-04-28",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ke 18–20.30."
+    },
+    {
+      "date": "2027-05-05",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ke 18–20.30."
+    },
+    {
+      "date": "2027-05-12",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ke 18–20.30."
+    },
+    {
+      "date": "2027-05-19",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ke 18–20.30."
+    },
+    {
+      "date": "2027-05-26",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ke 18–20.30."
+    },
+    {
+      "date": "2027-06-02",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ke 18–20.30."
+    },
+    {
+      "date": "2027-06-09",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ke 18–20.30."
+    },
+    {
+      "date": "2027-06-16",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ke 18–20.30."
+    },
+    {
+      "date": "2027-01-13",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna · liikkuvuustestit",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ke 13.1. 18–20.30 liikkuvuustestit."
+    },
+    {
+      "date": "2027-01-08",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: pe 18–20.30."
+    },
+    {
+      "date": "2027-01-22",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: pe 18–20.30."
+    },
+    {
+      "date": "2027-02-05",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: pe 18–20.30."
+    },
+    {
+      "date": "2027-02-19",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: pe 18–20.30."
+    },
+    {
+      "date": "2027-03-05",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: pe 18–20.30."
+    },
+    {
+      "date": "2027-03-19",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: pe 18–20.30."
+    },
+    {
+      "date": "2027-04-02",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: pe 18–20.30."
+    },
+    {
+      "date": "2027-04-16",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: pe 18–20.30."
+    },
+    {
+      "date": "2027-04-30",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: pe 18–20.30."
+    },
+    {
+      "date": "2027-05-14",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: pe 18–20.30."
+    },
+    {
+      "date": "2027-05-28",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: pe 18–20.30."
+    },
+    {
+      "date": "2027-06-11",
+      "time": "18:00",
+      "end": "20:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: pe 18–20.30."
+    },
+    {
+      "date": "2027-01-30",
+      "time": "12:30",
+      "end": "15:00",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: la 12.30–15."
+    },
+    {
+      "date": "2027-02-13",
+      "time": "12:30",
+      "end": "15:00",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: la 12.30–15."
+    },
+    {
+      "date": "2027-02-27",
+      "time": "12:30",
+      "end": "15:00",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: la 12.30–15."
+    },
+    {
+      "date": "2027-03-27",
+      "time": "12:30",
+      "end": "15:00",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: la 12.30–15."
+    },
+    {
+      "date": "2027-04-10",
+      "time": "12:30",
+      "end": "15:00",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: la 12.30–15."
+    },
+    {
+      "date": "2027-04-24",
+      "time": "12:30",
+      "end": "15:00",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: la 12.30–15."
+    },
+    {
+      "date": "2027-05-08",
+      "time": "12:30",
+      "end": "15:00",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: la 12.30–15."
+    },
+    {
+      "date": "2027-06-05",
+      "time": "12:30",
+      "end": "15:00",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: la 12.30–15."
+    },
+    {
+      "date": "2027-06-19",
+      "time": "12:30",
+      "end": "15:00",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: la 12.30–15."
+    },
+    {
+      "date": "2027-01-16",
+      "time": "12:30",
+      "end": "15:00",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: la 16.1. vanhempainpalaveri klo 12, treeni 12.30–15."
+    },
+    {
+      "date": "2027-01-17",
+      "time": "16:00",
+      "end": "18:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: su 16–18.30."
+    },
+    {
+      "date": "2027-01-24",
+      "time": "16:00",
+      "end": "18:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: su 16–18.30."
+    },
+    {
+      "date": "2027-01-31",
+      "time": "16:00",
+      "end": "18:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: su 16–18.30."
+    },
+    {
+      "date": "2027-02-07",
+      "time": "16:00",
+      "end": "18:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: su 16–18.30."
+    },
+    {
+      "date": "2027-02-14",
+      "time": "16:00",
+      "end": "18:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: su 16–18.30."
+    },
+    {
+      "date": "2027-02-21",
+      "time": "16:00",
+      "end": "18:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: su 16–18.30."
+    },
+    {
+      "date": "2027-02-28",
+      "time": "16:00",
+      "end": "18:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: su 16–18.30."
+    },
+    {
+      "date": "2027-03-21",
+      "time": "16:00",
+      "end": "18:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: su 16–18.30."
+    },
+    {
+      "date": "2027-03-28",
+      "time": "16:00",
+      "end": "18:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: su 16–18.30."
+    },
+    {
+      "date": "2027-04-11",
+      "time": "16:00",
+      "end": "18:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: su 16–18.30."
+    },
+    {
+      "date": "2027-04-18",
+      "time": "16:00",
+      "end": "18:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: su 16–18.30."
+    },
+    {
+      "date": "2027-04-25",
+      "time": "16:00",
+      "end": "18:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: su 16–18.30."
+    },
+    {
+      "date": "2027-05-02",
+      "time": "16:00",
+      "end": "18:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: su 16–18.30."
+    },
+    {
+      "date": "2027-05-09",
+      "time": "16:00",
+      "end": "18:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: su 16–18.30."
+    },
+    {
+      "date": "2027-05-16",
+      "time": "16:00",
+      "end": "18:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: su 16–18.30."
+    },
+    {
+      "date": "2027-05-30",
+      "time": "16:00",
+      "end": "18:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: su 16–18.30."
+    },
+    {
+      "date": "2027-06-06",
+      "time": "16:00",
+      "end": "18:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: su 16–18.30."
+    },
+    {
+      "date": "2027-06-13",
+      "time": "16:00",
+      "end": "18:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: su 16–18.30."
+    },
+    {
+      "date": "2027-06-20",
+      "time": "16:00",
+      "end": "18:30",
+      "who": "Mea",
+      "title": "Lianna treeni",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: su 16–18.30."
+    },
+    {
+      "date": "2027-01-10",
+      "time": "16:00",
+      "end": "18:30",
+      "who": "Mea",
+      "title": "Lianna · Liiton testit",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: su 10.1. 16–18.30 Liiton testit."
+    },
+    {
+      "date": "2027-03-06",
+      "who": "Mea",
+      "title": "Lianna Kisakallio",
+      "kind": "kisa",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: Kisakallio 6.–7.3. Aikaa ei merkitty."
+    },
+    {
+      "date": "2027-03-07",
+      "who": "Mea",
+      "title": "Lianna Kisakallio",
+      "kind": "kisa",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: Kisakallio 6.–7.3. Aikaa ei merkitty."
+    },
+    {
+      "date": "2027-04-04",
+      "who": "Mea",
+      "title": "Lianna Kalakukko Cup",
+      "kind": "kisa",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: su 4.4. Kalakukko Cup. Aikaa ei merkitty."
+    },
+    {
+      "date": "2027-05-22",
+      "who": "Mea",
+      "title": "Lianna Mestikset",
+      "place": "Laukaa",
+      "kind": "kisa",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: Mestikset Laukaa 22.–23.5."
+    },
+    {
+      "date": "2027-05-23",
+      "who": "Mea",
+      "title": "Lianna Mestikset",
+      "place": "Laukaa",
+      "kind": "kisa",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: Mestikset Laukaa 22.–23.5."
+    },
+    {
+      "date": "2027-06-23",
+      "who": "Mea",
+      "title": "Lianna päättärit?",
+      "kind": "juhla",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: ke 23.6. Päättärit? (kysymysmerkki sheetissä)."
     }
   ],
   "schoolLunch": {

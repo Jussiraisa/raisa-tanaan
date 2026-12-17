@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797502984585,
+  "updated": 1797521039776,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -672,15 +672,6 @@
       "kind": "cal"
     },
     {
-      "id": "cal-upvhpqtn925k5u4luuctmllmlo",
-      "title": "Ellen · liikunta Lippumäen sisähalli (jalkapallo, ultimate)",
-      "date": "2026-12-17",
-      "start": "13:15",
-      "end": "14:45",
-      "kind": "cal",
-      "place": "Lippumäki"
-    },
-    {
       "id": "cal-sr4av8isn19210875kldj9umh4",
       "title": "Milla · ENA01 ääntämistehtävä (video, Teams) DL klo 21.00",
       "date": "2026-12-17",
@@ -1026,27 +1017,6 @@
       "driver": "varmistamatta",
       "status": "",
       "note": "Kyyti varmistamatta, kuskia ei arvattu. Jussilla YKK 17–18; Riikka pikkujouluissa 16.30–21.30, Riikka ei kuskiksi illalla. (Chief of Staff 14.12.)"
-    },
-    {
-      "id": "info-wilma-samuel-joulujuhla-2026-12-17",
-      "who": "samuel",
-      "title": "Joulujuhla: koulu 8.45–13, oppilaiden juhla 12.00, vanhempien iltajuhla 17.30",
-      "date": "2026-12-17",
-      "start": "08:45",
-      "end": "13:00",
-      "kind": "info",
-      "note": "Wilma 14.12. klo 14.04 Satu Pesonen-Kokko (Viikko 51): koko koulun joulujuhla oppilaille klo 12.00 ja iltajuhla vanhemmille klo 17.30. 2B poikkeava päivä 8.45–13.00. Ma 21.12. ja ti 22.12. normaaleja koulupäiviä."
-    },
-    {
-      "id": "info-wilma-ellen-lippumaki-2026-12-17",
-      "who": "ellen",
-      "title": "Liikunta Lippumäen sisähallissa (jalkapallo, ultimate)",
-      "date": "2026-12-17",
-      "start": "13:15",
-      "end": "14:45",
-      "place": "Lippumäki",
-      "kind": "info",
-      "note": "Wilma 14.12. Olli Laukkanen: viestissä 'To 17.2.', todennäköisesti to 17.12. (lukkarissa liikunta 13.15–15). Ti 22.12. 12–13 sisäliikunta. Tammikuussa ulkoliikunta: hiihto- ja luisteluviikot, lainavälineitä saa. Paikka: Lippumäen ylipainehalli."
     },
     {
       "id": "info-wilma-mea-rastiuinti-2027-01-07",

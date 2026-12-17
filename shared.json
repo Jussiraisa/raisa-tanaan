@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797483319555,
+  "updated": 1797484660323,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -648,27 +648,6 @@
   "note": "Tee: maksa Welhot 20544 100 € · Milla TTNV-bussi 8.30 Kuopio-Halli (kotona n. 22) · ilmoita Samuel joukkuekuvaukseen ti 3.11 (koodi JRAPCSE4FD) · Riikka lähtee ma 15.00 → alkuviikon kyydit Jussilla.",
   "extras": [
     {
-      "id": "cal-m63grj894qmd7r0k1eaf8lke00",
-      "title": "Ellen · ENA7 sanakoe (kpl 5 kuvasanasto)",
-      "date": "2026-12-16",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-buo5sqee0mp0oogpqamqol1a8c",
-      "title": "Mea · koulu 10–13 tai 12–15",
-      "date": "2026-12-16",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-2hh2ct428cjv14mmm78b6v630g",
-      "title": "Milla · 2. vuosikurssin vanhempainilta (myös Teams)",
-      "date": "2026-12-16",
-      "start": "18:00",
-      "end": "19:30",
-      "kind": "cal",
-      "place": "Kuopion klassillinen lukio / Teams"
-    },
-    {
       "id": "cal-mi0dn2ifev7c5015sem4lt6uoo",
       "title": "Milla · GE01.4 arvioitava tehtävä (osio 2)",
       "date": "2026-12-17",
@@ -745,17 +724,6 @@
       "end": "15:00",
       "kind": "info",
       "note": "25 paikkaa ilmoittautumisjärjestyksessä · lomake Wilma-viestissä Hyvönen Ossi 26.10."
-    },
-    {
-      "id": "info-wilma-huoltajat-digiriskit-2026-12-16",
-      "who": "perhe",
-      "title": "Huoltajat: digiriskit-keskustelu (Teams, Samuel & Ellen)",
-      "date": "2026-12-16",
-      "start": "18:00",
-      "end": "19:00",
-      "kind": "info",
-      "place": "Teams",
-      "note": "Wilma 11.11.: Miten auttaa nuorta suojautumaan digiympäristön riskeiltä? ke 16.12. klo 18–19 (Teams), Samuel ja Ellen."
     },
     {
       "id": "info-perhe-matka-2027-03-05",
@@ -925,22 +893,6 @@
       "note": "Wilma 7.12. ilta. Wilma 8.12. iltapäivä: vastaa kyselyyn lounaista ja osallistumisesta tunnustuksettomaan ohjelmaan. Vaihtoehdot: joulukirkko klo 9.00, ortodoksinen rukoushetki klo 9.00 tai korttelimuseo klo 9.15."
     },
     {
-      "id": "info-wilma-ellen-ena7-sanakoe-2026-12-16",
-      "who": "ellen",
-      "title": "ENA7 sanakoe (kpl 5 kuvasanasto)",
-      "date": "2026-12-16",
-      "kind": "info",
-      "note": "Wilma 7.12. ilta. TB s. 38, WB s. 62 rastitetut 7 sanaa. Ei kellonaikaa."
-    },
-    {
-      "id": "info-wilma-samuel-liikunta-ulkona-2026-12-16",
-      "who": "samuel",
-      "title": "Liikunta ulkona — säänmukainen vaatetus",
-      "date": "2026-12-16",
-      "kind": "info",
-      "note": "Wilma 7.12. ilta. Liikunta ulkona jouluun asti. Samuelin liikunta ti 11.15–12.00 ja ke 8.45–9.30."
-    },
-    {
       "id": "info-wilma-mea-tunne-turvataito-2026-12-21",
       "who": "mea",
       "title": "Tunne- ja turvataitotunti klo 10.00 (koulupäivä lukujärjestyksen mukaan, päättyy viimeistään 14.00)",
@@ -964,26 +916,6 @@
       "start": "21:00",
       "kind": "info",
       "note": "Wilma 10.12. klo 16.10 Anna Koskutvuori: ääntämistehtävä, jonka opiskelija videoi kotona, löytyy Teamsin Tehtävät-osiosta; tehtävä sulkeutuu to 17.12. klo 21.00. Opettaja virkavapaalla viikon 51 ja pyytää huoltajia varmistamaan, että opiskelijat muistavat tehtävät."
-    },
-    {
-      "id": "info-mea-koulu-2026-12-16",
-      "who": "mea",
-      "title": "Mea koulu 10–13 tai 12–15",
-      "date": "2026-12-16",
-      "kind": "info",
-      "note": "Vaihtoehto auki: 10–13 tai 12–15. Mean viikkosuunnitelma (Jussi 13.12.2026)"
-    },
-    {
-      "id": "info-mea-treenit-2026-12-16",
-      "who": "mea",
-      "title": "Mea treenit 18–20.30 (Nocco mukaan) · vienti meiltä, haku Enni",
-      "date": "2026-12-16",
-      "start": "18:00",
-      "end": "20:30",
-      "kind": "info",
-      "place": "BellaCenter",
-      "driver": "vienti meiltä / haku Enni",
-      "note": "Lianna treeni 18–20.30 BellaCenter (voimistelukalenteri). Nocco mukaan. WA Lianna kyytirinki su 13.12.: Reetta ehdotti ke vienti Mea, haku Enni; Riikka: \"Meiltä vienti ke\"; Tiina: keskiviikon haku meiltä (Enni)."
     },
     {
       "id": "info-mea-koulu-2026-12-17",
@@ -1070,19 +1002,6 @@
       "note": "Muistiinpano, ei sovittu. Mean viikkosuunnitelma (Jussi 13.12.2026)"
     },
     {
-      "id": "info-kyyti-ellen-ambrosia-haku-2026-12-16",
-      "who": "ellen",
-      "title": "Kyyti Ellen haku 20.30 Kuopiohallista: kyyti varmistamatta",
-      "date": "2026-12-16",
-      "start": "20:30",
-      "place": "Kuopiohalli",
-      "kind": "info",
-      "driver": "varmistamatta",
-      "status": "",
-      "ride": "hakee",
-      "note": "Haku varmistamatta, kuskia ei arvattu. Jussi illallisella 19–20. (Chief of Staff 14.12.) Päällekkäisyys: klo 18 viennit (Mea BellaCenter, Ellen Kuopiohalli) samaan aikaan kuin Millan vanhempainilta 18–19.30 (Teams) ja digiriskit-keskustelu 18–19 (Teams). Jussilla on tiedon mukaan illallinen klo 19–20, mutta sitä ei ole kalenterissa."
-    },
-    {
       "id": "info-kyyti-ellen-ambrosia-2026-12-18",
       "who": "ellen",
       "title": "Kyyti Ellen Ambrosia 16.00–18.30 Luola: kyyti varmistamatta",
@@ -1130,43 +1049,6 @@
       "note": "Wilma 14.12. Olli Laukkanen: viestissä 'To 17.2.', todennäköisesti to 17.12. (lukkarissa liikunta 13.15–15). Ti 22.12. 12–13 sisäliikunta. Tammikuussa ulkoliikunta: hiihto- ja luisteluviikot, lainavälineitä saa. Paikka: Lippumäen ylipainehalli."
     },
     {
-      "id": "info-wilma-milla-vanhempainilta-2026-12-16",
-      "who": "Milla",
-      "title": "2. vuoden vanhempainilta 18–19.30 (myös Teams)",
-      "date": "2026-12-16",
-      "start": "18:00",
-      "end": "19:30",
-      "place": "Klassillinen lukio / Teams",
-      "kind": "info",
-      "note": "Wilma 14.12. ro-asialista"
-    },
-    {
-      "id": "info-kyyti-mea-lianna-vienti-2026-12-16",
-      "who": "mea",
-      "title": "Kyyti Mea vienti treeneihin 18.00 BellaCenter: meiltä (WA Lianna)",
-      "date": "2026-12-16",
-      "start": "18:00",
-      "place": "BellaCenter",
-      "kind": "info",
-      "driver": "meiltä",
-      "status": "us",
-      "ride": "vie",
-      "note": "Vienti Lianna-treeneihin 18.00–20.30 BellaCenter. WA Lianna kyytirinki su 13.12.: Reetta \"Ke: vienti Mea, haku Enni\"; Riikka \"Meiltä vienti ke\". Haku Enni (Tiina: keskiviikon haku meiltä). Klo 18 samaan aikaan Millan vanhempainilta 18–19.30 ja digiriskit-keskustelu 18–19 (Teams). Jussilla on tiedon mukaan illallinen klo 19–20, mutta sitä ei ole kalenterissa."
-    },
-    {
-      "id": "info-kyyti-ellen-ambrosia-vienti-2026-12-16",
-      "who": "ellen",
-      "title": "Kyyti Ellen vienti Ambrosiaan 18.00 Kuopiohalli: kuski avoin · varmistamatta",
-      "date": "2026-12-16",
-      "start": "18:00",
-      "place": "Kuopiohalli",
-      "kind": "info",
-      "driver": "kuski avoin · varmistamatta",
-      "status": "",
-      "ride": "vie",
-      "note": "Vienti Ambrosia-treeneihin 18.00–20.30 Kuopiohalli (voimistelukalenteri). Kuski avoin, kuskia ei arvattu, varmistamatta. Klo 18 samaan aikaan Millan vanhempainilta 18–19.30 ja digiriskit-keskustelu 18–19 (Teams). (Chief of Staff 15.12.) Jussilla on tiedon mukaan illallinen klo 19–20, mutta sitä ei ole kalenterissa."
-    },
-    {
       "id": "info-wilma-mea-rastiuinti-2027-01-07",
       "who": "mea",
       "title": "Rästiuinti: to 7.1. klo 14–15 (sekaryhmä) tai ti 12.1. klo 15–16 (tytöt) – ilmoita liikunnanopettajalle Wilma-viestillä",
@@ -1196,20 +1078,20 @@
       "dateEnd": "2027-06-13"
     },
     {
-      "id": "sheet-mea-2026-12-16",
+      "id": "sheet-mea-2026-12-18",
       "who": "mea",
       "title": "Lianna",
-      "date": "2026-12-16",
+      "date": "2026-12-18",
       "start": "18:00",
       "end": "20:30",
       "place": "",
       "kind": "treeni"
     },
     {
-      "id": "sheet-milla-2026-12-16",
+      "id": "sheet-milla-2026-12-18",
       "who": "milla",
       "title": "Vivida",
-      "date": "2026-12-16",
+      "date": "2026-12-18",
       "start": "18:00",
       "end": "20:30",
       "place": "BellaCenter",

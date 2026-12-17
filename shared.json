@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797482978971,
+  "updated": 1797483215364,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -585,10 +585,10 @@
       "note": "WA Lianna kyytirinki su 13.12.: ke vienti Mea (Riikka: meiltä vienti ke), haku Enni."
     },
     "info-mea-paattarit-2026-12-18": {
-      "driver": "varmistamatta",
-      "status": "",
+      "driver": "vienti Julia · haku Amanda (WA Lianna)",
+      "status": "other",
       "ride": "vie+hakee",
-      "note": "Kyyti varmistamatta, kuskia ei arvattu. Jussilla YKK 17–18; Riikka pikkujouluissa 16.30–21.30, Riikka ei kuskiksi illalla."
+      "note": "WA Lianna kyytirinki su 13.12. 12.17 Reetta: \"Pe: vienti Julia, haku Amanda\"; Tiina 13.12. 20.15: \"Päättärit vaihtui perjantaille.\" Riikka pikkujouluissa 16.30–21.30."
     },
     "info-kyyti-samuel-welhot-2026-12-15": {
       "driver": "varmistamatta",
@@ -1024,14 +1024,14 @@
     {
       "id": "info-mea-paattarit-2026-12-18",
       "who": "mea",
-      "title": "Mea päättärit 18–20.30 · kyyti varmistamatta",
+      "title": "Mea päättärit 18–20.30 · vienti Julia · haku Amanda",
       "date": "2026-12-18",
       "start": "18:00",
       "end": "20:30",
       "kind": "info",
-      "driver": "varmistamatta",
-      "note": "Kyyti varmistamatta (Chief of Staff 14.12.: Mea ja Milla 18.00 BellaCenter). Jussilla YKK 17–18; Riikka pikkujouluissa 16.30–21.30, Riikka ei kuskiksi illalla. Voimistelukalenterissa pe 18.12. klo 18–20.30 on 'Lianna Liiton testit' (BellaCenter), ja 'Lianna päättärit' on merkitty su 20.12. Mean viikkosuunnitelma (Jussi 13.12.2026)",
-      "status": ""
+      "driver": "vienti Julia · haku Amanda (WA Lianna)",
+      "note": "Kyyti WA Lianna kyytirinki su 13.12.: pe vienti Julia, haku Amanda. Päättärit vaihtuivat perjantaille (Tiina 13.12.). Riikka pikkujouluissa 16.30–21.30. Voimistelukalenterissa pe 18.12. klo 18–20.30 on 'Lianna Liiton testit' (BellaCenter).",
+      "status": "other"
     },
     {
       "id": "info-riikka-padel-2026-12-19",

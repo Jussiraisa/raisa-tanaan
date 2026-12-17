@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797484660323,
+  "updated": 1797484966394,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -702,6 +702,42 @@
       "date": "2026-12-17",
       "start": "21:00",
       "end": "21:30",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-8im59c5064tj6rhhgu8fd5u860",
+      "title": "Mea · koulu 8– (ainakin 10–11.45)",
+      "date": "2026-12-18",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-81vitk019n44v9jo2fctgtgctc",
+      "title": "Riikka · siirtää asiakasta",
+      "date": "2026-12-18",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-_6t14acpk74o36b9n74s3eb9k6oo3cb9p64pj6ba46p13gd9l8cqjacpg6c",
+      "title": "Riikka pikkujoulut",
+      "date": "2026-12-18",
+      "start": "16:00",
+      "end": "17:00",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-0igs4vf3dapsoginsij146ikck",
+      "title": "Riikka · pikkujoulut",
+      "date": "2026-12-18",
+      "start": "16:30",
+      "end": "21:30",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-1op2dvh7862qhgqni9uc39oc8k",
+      "title": "Mea · päättärit 18–20.30",
+      "date": "2026-12-18",
+      "start": "18:00",
+      "end": "20:30",
       "kind": "cal"
     },
     {

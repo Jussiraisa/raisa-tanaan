@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797484966394,
+  "updated": 1797502984585,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -672,22 +672,6 @@
       "kind": "cal"
     },
     {
-      "id": "cal-1llsobu7durqnus30nn43jhfvg",
-      "title": "Mea · koulu 8–12",
-      "date": "2026-12-17",
-      "start": "08:00",
-      "end": "12:00",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-naloqn733r9u4k04e2udbd4gfo",
-      "title": "Mea · MA3-koe",
-      "date": "2026-12-17",
-      "start": "11:15",
-      "end": "12:00",
-      "kind": "cal"
-    },
-    {
       "id": "cal-upvhpqtn925k5u4luuctmllmlo",
       "title": "Ellen · liikunta Lippumäen sisähalli (jalkapallo, ultimate)",
       "date": "2026-12-17",
@@ -785,16 +769,6 @@
       "date": "2027-01-14",
       "kind": "info",
       "note": "Wilma 1.12. Ei kellonaikaa."
-    },
-    {
-      "id": "info-wilma-mea-ma3-koe-2026-12-17",
-      "who": "mea",
-      "title": "MA3-koe",
-      "date": "2026-12-17",
-      "start": "11:15",
-      "end": "12:00",
-      "kind": "info",
-      "note": "Wilma 3.12. aamu: 11.15–12.00 (JenPu/KoEe). Aiemmin Wilma 23.11. ilman kellonaikaa. Wilma 13.12.: koealue s. 40–65."
     },
     {
       "id": "info-wilma-milla-ena01-valikoe-otava-2027-01-12",
@@ -952,16 +926,6 @@
       "start": "21:00",
       "kind": "info",
       "note": "Wilma 10.12. klo 16.10 Anna Koskutvuori: ääntämistehtävä, jonka opiskelija videoi kotona, löytyy Teamsin Tehtävät-osiosta; tehtävä sulkeutuu to 17.12. klo 21.00. Opettaja virkavapaalla viikon 51 ja pyytää huoltajia varmistamaan, että opiskelijat muistavat tehtävät."
-    },
-    {
-      "id": "info-mea-koulu-2026-12-17",
-      "who": "mea",
-      "title": "Mea koulu 8–12 (MA3-koe 11.15)",
-      "date": "2026-12-17",
-      "start": "08:00",
-      "end": "12:00",
-      "kind": "info",
-      "note": "Mean viikkosuunnitelma (Jussi 13.12.2026)"
     },
     {
       "id": "info-mea-koulu-2026-12-18",

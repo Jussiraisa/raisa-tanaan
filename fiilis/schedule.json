@@ -3514,7 +3514,9 @@
       "title": "Vivida treeni",
       "place": "Bella Center",
       "kind": "treeni",
-      "source": "gcal:voimistelu"
+      "source": "gcal:voimistelu",
+      "driver": "varmistamatta",
+      "note": "Kyyti varmistamatta · päällekkäisyys YKK 17–18, Riikka pikkujouluissa 16.30–21.30"
     },
     {
       "date": "2026-12-18",
@@ -4823,6 +4825,18 @@
       "kind": "juhla",
       "source": "sheet:lianna",
       "note": "Lianna-sheet kevät 2027: ke 23.6. Päättärit? (kysymysmerkki sheetissä)."
+    },
+    {
+      "date": "2026-12-18",
+      "time": "16:00",
+      "end": "18:30",
+      "who": "Ellen",
+      "title": "Ambrosia treeni",
+      "place": "Luola",
+      "kind": "treeni",
+      "source": "gcal:voimistelu",
+      "driver": "varmistamatta",
+      "note": "Kyyti varmistamatta · YKK 17–18, Riikka pikkujouluissa 16.30–21.30"
     }
   ],
   "schoolLunch": {
@@ -5624,7 +5638,8 @@
       "source": "gcal:voimistelu",
       "driver": "Meidän",
       "except": [
-        "2026-10-30"
+        "2026-10-30",
+        "2026-12-18"
       ]
     }
   ]

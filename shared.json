@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797571497513,
+  "updated": 1797607378319,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -657,14 +657,6 @@
       "id": "cal-81vitk019n44v9jo2fctgtgctc",
       "title": "Riikka · siirtää asiakasta",
       "date": "2026-12-18",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-_6t14acpk74o36b9n74s3eb9k6oo3cb9p64pj6ba46p13gd9l8cqjacpg6c",
-      "title": "Riikka pikkujoulut",
-      "date": "2026-12-18",
-      "start": "16:00",
-      "end": "17:00",
       "kind": "cal"
     },
     {

@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797571266092,
+  "updated": 1797571497513,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -731,14 +731,6 @@
       "note": "Lennot: pe 5.3. HEL 23:40 → Stansted la 6.3. 00:50; ma 8.3. Gatwick 13:20 → Alicante 16:45; ma 15.3. Alicante 10:30 → HEL 15:50. Majoitus ja vuokra-auto Benidormissa ei vielä varattu. Lapset poissa koulusta pe 5.3.–ma 15.3."
     },
     {
-      "id": "info-wilma-milla-rub12-2026-12-17",
-      "who": "milla",
-      "title": "RUB12 Delprov 3 (ruotsin koe)",
-      "date": "2026-12-17",
-      "kind": "info",
-      "note": "Wilma 19.11. Ei kellonaikaa. Wilma 13.12.: kaverit ja vaatteet, substantiivit."
-    },
-    {
       "id": "info-wilma-milla-aanitiedosto-2027-01-14",
       "who": "milla",
       "title": "RUB12 äänitiedoston palautus",
@@ -820,14 +812,6 @@
       "note": "Wilma 1.12. Klo 8.30–10.40, testi Abitti 9.10."
     },
     {
-      "id": "info-wilma-milla-ge01-tehtava2-2026-12-17",
-      "who": "milla",
-      "title": "GE01.4 arvioitava tehtävä (osio 2)",
-      "date": "2026-12-17",
-      "kind": "info",
-      "note": "Wilma 30.11. Käsitekartta tai essee. Ei kellonaikaa. Wilma 8.12. iltapäivä: käsin kirjoitetut A4-muistiinpanot sallittu."
-    },
-    {
       "id": "info-wilma-milla-fy01-raportti-2027-01-13",
       "who": "milla",
       "title": "FY01.7 kokeellisen työn raportin palautus",
@@ -851,14 +835,6 @@
       "date": "2027-02-01",
       "kind": "info",
       "note": "Wilma 1.12. Ei kellonaikaa."
-    },
-    {
-      "id": "info-wilma-milla-pikkujoulut-2026-12-17",
-      "who": "milla",
-      "title": "Pikkujoulut",
-      "date": "2026-12-17",
-      "kind": "info",
-      "note": "Wilma 7.12. ilta. Ei kellonaikaa."
     },
     {
       "id": "info-wilma-milla-joulujuhla-2026-12-21",
@@ -893,15 +869,6 @@
       "date": "2026-12-22",
       "kind": "info",
       "note": "Wilma 9.12. iltapäivä: Jynkänlahden koulun joulutiedote 2026. Aloitus lukkarin mukaisesti; joulukirkko klo 8.15 Kallaveden kirkossa (jos koulu alkaa myöhemmin, tullaan lukujärjestyksen mukaan). Joulujuhla klo 10.00, ruokailu juhlan jälkeen. Välitodistusten jako 13.45 kotiluokassa. Kaikilla koulupäivä päättyy klo 14.00."
-    },
-    {
-      "id": "info-wilma-milla-ena01-aantamistehtava-2026-12-17",
-      "who": "milla",
-      "title": "ENA01 ääntämistehtävä (video, Teams) DL klo 21.00",
-      "date": "2026-12-17",
-      "start": "21:00",
-      "kind": "info",
-      "note": "Wilma 10.12. klo 16.10 Anna Koskutvuori: ääntämistehtävä, jonka opiskelija videoi kotona, löytyy Teamsin Tehtävät-osiosta; tehtävä sulkeutuu to 17.12. klo 21.00. Opettaja virkavapaalla viikon 51 ja pyytää huoltajia varmistamaan, että opiskelijat muistavat tehtävät."
     },
     {
       "id": "info-mea-koulu-2026-12-18",

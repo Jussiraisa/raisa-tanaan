@@ -1,6 +1,6 @@
 {
   "timezone": "Europe/Helsinki",
-  "updated": "2026-12-17T05:55:00+02:00",
+  "updated": "2026-12-18T05:58:00+02:00",
   "schoolStarts": [
     {
       "who": "Ellen",
@@ -3524,7 +3524,9 @@
       "title": "Päättärit",
       "kind": "juhla",
       "source": "perhe:suunnitelma",
-      "note": "kyyti auki (Riikka pikkujouluissa) · voimistelukalenterissa pe 'Lianna Liiton testit', päättärit merkitty su 20.12."
+      "note": "vienti Julia · haku Amanda (WA Lianna kyytirinki 13.12.) · Riikka pikkujouluissa 16.30–21.30 · voimistelukalenterissa pe 'Lianna Liiton testit', päättärit merkitty su 20.12.",
+      "driver": "Julia",
+      "pickup": "Amanda"
     },
     {
       "who": "Milla",

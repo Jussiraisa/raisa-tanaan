@@ -1028,7 +1028,7 @@
       renderAll();
       toast(mode === "away" ? "Vaihdetaan Poissa-tilaan…" : "Vaihdetaan Kotona-tilaan…", "", 4000);
 
-      api("/presence", { mode: mode })
+      api("/presence", mode === "home" ? { mode: mode, who: "Anne", source: "guest_web" } : { mode: mode, source: "guest_web" })
         .then(function () {
           STATE.presence = { mode: mode, at: new Date().toISOString(), ok: true };
           toast(mode === "away" ? "Tila vaihdettu: Poissa" : "Tila vaihdettu: Kotona", "ok");

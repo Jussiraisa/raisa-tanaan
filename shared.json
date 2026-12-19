@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797679641820,
+  "updated": 1797700760820,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -647,15 +647,6 @@
   },
   "note": "Tee: maksa Welhot 20544 100 € · Milla TTNV-bussi 8.30 Kuopio-Halli (kotona n. 22) · ilmoita Samuel joukkuekuvaukseen ti 3.11 (koodi JRAPCSE4FD) · Riikka lähtee ma 15.00 → alkuviikon kyydit Jussilla.",
   "extras": [
-    {
-      "id": "cal-726jbt4dasji43gkgd31tov2rs",
-      "title": "Samuel · Welhot P9 turnaus Kuopio Luola",
-      "date": "2026-12-19",
-      "start": "08:00",
-      "end": "17:00",
-      "kind": "cal",
-      "place": "Kuopio Luola"
-    },
     {
       "id": "cal-i621llb0o443se87l8fd2ip59c",
       "title": "Kysymys: tulisiko Aida meille leipomaan pipareita?",

@@ -487,6 +487,129 @@
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
     .toast.err { border-color: var(--danger-line); color: #ffd4d4; }
     .toast.ok { border-color: var(--ok-line); color: #dcffea; }
+  
+    .fp-open-btn {
+      border: 1px solid rgba(251, 191, 36, 0.48);
+      background: rgba(251, 191, 36, 0.14);
+      color: #fde68a;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .15s, border-color .15s;
+    }
+    .fp-open-btn:hover { background: rgba(251, 191, 36, 0.24); border-color: rgba(251, 191, 36, 0.72); }
+
+    .fp-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(9, 13, 22, 0.97);
+      backdrop-filter: blur(10px);
+      display: none;
+      flex-direction: column;
+      padding: 16px 18px 20px;
+      gap: 14px;
+      overflow-y: auto;
+    }
+    .fp-overlay.open { display: flex; }
+    .fp-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      padding-bottom: 12px;
+    }
+    .fp-top-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .fp-back-btn {
+      border: 1px solid rgba(148, 163, 184, 0.38);
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .fp-back-btn:hover { background: rgba(51, 65, 85, 0.95); }
+    .fp-title { font-size: 19px; font-weight: 700; color: #f8fafc; }
+    .fp-sub { font-size: 12.5px; color: #94a3b8; }
+    .fp-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .fp-pill.on { background: rgba(245, 158, 11, 0.2); color: #fde68a; border-color: rgba(251, 191, 36, 0.5); }
+    .fp-body {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(260px, 340px);
+      gap: 14px;
+    }
+    @media (max-width: 900px) {
+      .fp-body { grid-template-columns: 1fr; }
+    }
+    .fp-svg-wrap {
+      background: #0d1421;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 300px;
+    }
+    .fp-svg-wrap svg { width: 100%; height: auto; max-height: calc(100vh - 150px); display: block; }
+    .fp-pin { cursor: pointer; }
+    .fp-pin:hover .fp-pin-ring { stroke-width: 55; }
+    .fp-side {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .fp-sec-lbl {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+    .fp-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .fp-item-btn {
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(30, 41, 59, 0.7);
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      text-align: left;
+    }
+    .fp-item-btn .ldot { width: 8px; height: 8px; border-radius: 50%; background: #475569; flex-shrink: 0; }
+    .fp-item-btn.is-on {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: rgba(251, 191, 36, 0.62);
+      color: #fef3c7;
+    }
+    .fp-item-btn.is-on .ldot { background: #fbbf24; box-shadow: 0 0 8px #fbbf24; }
+
   </style>
 </head>
 <body class="locked">
@@ -601,7 +724,7 @@
     <section class="sec" aria-label="Piha- ja ulkovalot">
       <div class="sec-head">
         <h2 class="sec-title">Piha- ja ulkovalot</h2>
-        <span class="sec-sub">Paina sytyttääksesi / sammuttaaksesi</span>
+        <button type="button" class="fp-open-btn" id="openFloorplanBtn">Pohjapiirros &amp; valot</button>
       </div>
       <div class="light-grid" id="lightGrid"></div>
     </section>
@@ -630,6 +753,28 @@
         </li>
       </ul>
     </section>
+  </div>
+
+  <div class="fp-overlay" id="floorplanModal" role="dialog" aria-modal="true" aria-label="Pohjapiirros ja valot">
+    <div class="fp-topbar">
+      <div class="fp-top-left">
+        <button type="button" class="fp-back-btn" id="closeFloorplanBtn">← Takaisin</button>
+        <div>
+          <div class="fp-title">Pohjapiirros &amp; valot</div>
+          <div class="fp-sub">Valkeisentie 150 · Pääpiirustus 1:50 · Napauta valoa</div>
+        </div>
+      </div>
+      <span class="fp-pill" id="fpSummary">—</span>
+    </div>
+    <div class="fp-body">
+      <div class="fp-svg-wrap" id="fpSvgWrap"></div>
+      <div class="fp-side">
+        <div class="fp-sec-lbl">Sisävalot</div>
+        <div class="fp-list" id="fpListIndoor"></div>
+        <div class="fp-sec-lbl">Ulkovalot &amp; piha</div>
+        <div class="fp-list" id="fpListOutdoor"></div>
+      </div>
+    </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -979,6 +1124,9 @@
         else if (isOn === false) st.textContent = "Pois";
         else st.textContent = "Ei tietoa";
       });
+      if ($("floorplanModal") && $("floorplanModal").classList.contains("open")) {
+        renderFloorplan(devs);
+      }
     }
 
     // ---- Actions ----
@@ -1198,6 +1346,193 @@
     document.addEventListener("visibilitychange", function () {
       if (!document.hidden && sessRead()) refresh(true);
     });
+
+    // ---- Interaktiivinen Pohjapiirros & valot (Valkeisentie 150, 1:50) ----
+    var FP_ROOMS = [
+      { key: "tupa",    fi: "Tupa",    poly: [[2650,1389],[8900,1389],[8900,5590],[180,5590],[180,2740],[2650,2740]], lx: 4900, ly: 4700, fill: "#1b2538" },
+      { key: "var",     fi: "Varasto", poly: [[180,1389],[2550,1389],[2550,2650],[180,2650]], lx: 1365, ly: 2420, fill: "#172030" },
+      { key: "kh",      fi: "KH / WC", poly: [[8086,180],[11637,180],[11637,1420],[9050,1420],[9050,1209],[8086,1209]], lx: 10550, ly: 1120, fill: "#162635" },
+      { key: "puku",    fi: "Pukuh.",  poly: [[9050,1520],[10150,1520],[10150,3040],[9050,3040]], lx: 9600, ly: 2780, fill: "#172434" },
+      { key: "sauna",   fi: "Sauna",   poly: [[10250,1520],[11637,1520],[11637,3040],[10250,3040]], lx: 10940, ly: 2820, fill: "#281f1a" },
+      { key: "eteinen", fi: "Eteinen", poly: [[8900,3220],[10437,3220],[10437,4810],[9050,4810],[9050,4275],[8900,4275]], lx: 9700, ly: 4580, fill: "#172233" }
+    ];
+    var FP_WALLS = [
+      { x0:0, x1:7906, y0:1209, y1:1389, outer:true, ops:[[3900,5100,false]] },
+      { x0:7906, x1:8086, y0:0, y1:1209, outer:true, ops:[] },
+      { x0:7906, x1:11817, y0:0, y1:180, outer:true, ops:[[9700,10200,false]] },
+      { x0:11637, x1:11817, y0:180, y1:3220, outer:true, ops:[[2500,3000,false]] },
+      { x0:9050, x1:11817, y0:3040, y1:3220, outer:true, ops:[] },
+      { x0:10437, x1:10617, y0:3220, y1:4990, outer:true, ops:[[3300,4150,true]] },
+      { x0:9050, x1:10617, y0:4810, y1:4990, outer:true, ops:[] },
+      { x0:8900, x1:9050, y0:4275, y1:5770, outer:true, ops:[] },
+      { x0:0, x1:9050, y0:5590, y1:5770, outer:true, ops:[[250,2550,false],[2850,4450,false],[4950,5850,true],[6150,8850,false]] },
+      { x0:0, x1:180, y0:1209, y1:5590, outer:true, ops:[[3500,5300,false]] },
+      { x0:8086, x1:9050, y0:1209, y1:1389, outer:false, ops:[] },
+      { x0:2550, x1:2650, y0:1389, y1:2740, outer:false, ops:[[1500,2350,true]] },
+      { x0:180, x1:2650, y0:2650, y1:2740, outer:false, ops:[] },
+      { x0:8900, x1:9050, y0:1389, y1:3220, outer:false, ops:[[2300,2950,true]] },
+      { x0:9050, x1:11637, y0:1420, y1:1520, outer:false, ops:[[9200,9900,true]] },
+      { x0:10150, x1:10250, y0:1520, y1:3040, outer:false, ops:[[1650,2350,true]] }
+    ];
+    var FP_DECKS = [[-550,9650,5770,7600],[10617,11817,3220,5770]];
+    var FP_STEPS = [[3800,5000,7600,7900],[3800,5000,7900,8200],[3800,5000,8200,8500]];
+    var FP_FIXTURES = [
+      { r:[5950,8900,1389,1990], lbl:"Keittiö" },
+      { r:[8150,8640,830,1180], lbl:"WC" },
+      { r:[10270,11150,1540,1880], lbl:"" },
+      { r:[10270,11637,1990,2330], lbl:"" },
+      { r:[11230,11600,1560,1900], lbl:"Kiuas" },
+      { r:[5800,6250,5080,5470], lbl:"Takka" },
+      { r:[2200,4200,3000,3900], lbl:"Sohva" },
+      { r:[6400,7600,3300,4400], lbl:"Pöytä" },
+      { r:[350,2100,3800,5200], lbl:"Sänky" }
+    ];
+    var ALL_LIGHTS = [
+      { id:"08f9e0e4be14", channel:0, kind:"light",  name:"Keittiö",      outdoor:false, x:7300,  y:1720, spots:[[6700,1800,1500],[7800,1800,1500]] },
+      { id:"fce8c0cc4010", channel:1, kind:"light",  name:"Ruokapöytä",   outdoor:false, x:7000,  y:3900, spots:[[7000,3950,1900]] },
+      { id:"2cbcbb9f3f6c", channel:1, kind:"light",  name:"Olohuone",     outdoor:false, x:3045,  y:3590, spots:[[3045,3650,2700]] },
+      { id:"2cbcbb9f3f6c", channel:0, kind:"light",  name:"Seinävalot",   outdoor:false, x:4300,  y:1700, spots:[[3300,1600,1300],[5300,1600,1300]] },
+      { id:"08f9e0e4b558", channel:0, kind:"light",  name:"Makuusoppi",   outdoor:false, x:1250,  y:4350, spots:[[1250,4350,1700]] },
+      { id:"08f9e0e4b558", channel:1, kind:"light",  name:"Varastosoppi", outdoor:false, x:1365,  y:1950, spots:[[1365,2000,1400]] },
+      { id:"fce8c0cc4010", channel:0, kind:"light",  name:"Eteinen",      outdoor:false, x:9750,  y:3950, spots:[[9750,4000,1500]] },
+      { id:"08f9e0e4be14", channel:1, kind:"light",  name:"Pukuhuone",    outdoor:false, x:9600,  y:2250, spots:[[9600,2300,1200]] },
+      { id:"2cbcbba77ee0", channel:1, kind:"light",  name:"Saunan valo",  outdoor:false, x:10940, y:2250, spots:[[10940,2300,1400]] },
+      { id:"2cbcbba77ee0", channel:0, kind:"light",  name:"WC:n peili",   outdoor:false, x:9450,  y:520,  spots:[[9450,650,1500]] },
+      { id:"08f9e0e4c028", channel:0, kind:"light",  name:"Parvi",        outdoor:false, x:8600,  y:1650, spots:[[8600,1650,1400]] },
+      { id:"08f9e0e4c028", channel:1, kind:"light",  name:"Parvi oikea",  outdoor:false, x:10900, y:1650, spots:[[10900,1650,1400]] },
+      { id:"441793a9c664", channel:0, kind:"switch", name:"Iltavalot",    outdoor:false, x:5600,  y:5150, spots:[[5600,5100,1600]] },
+      { id:"34987a496fc8", channel:0, kind:"light",  name:"Ulkovalot",    outdoor:true,  x:4700,  y:6250, spots:[[1500,6500,2400],[4700,6500,2400],[7900,6500,2400],[11200,4300,1900]] },
+      { id:"841fe898cd14", channel:2, kind:"switch", name:"Pihavalot",    outdoor:true,  x:12700, y:6300, spots:[[12700,6300,2600]] },
+      { id:"98cdac1fb2dd", channel:0, kind:"switch", name:"Rappuset",     outdoor:true,  x:4400,  y:8050, spots:[[4400,8100,1800]] },
+      { id:"98cdac1fac17", channel:0, kind:"switch", name:"Ranta",        outdoor:true,  x:2300,  y:8850, spots:[[2300,8950,2600]] }
+    ];
+
+    function getEffectiveOn(devs, item) {
+      var key = item.id + ":" + item.channel;
+      var pend = STATE.pendingLights && STATE.pendingLights[key];
+      if (pend) {
+        if (Date.now() < pend.until) return pend.on;
+        delete STATE.pendingLights[key];
+      }
+      return readLightOn(devs, item);
+    }
+
+    function renderFloorplan(devs) {
+      var onCount = 0;
+      var states = ALL_LIGHTS.map(function (item) {
+        var on = getEffectiveOn(devs, item) === true;
+        if (on) onCount++;
+        return { item: item, on: on };
+      });
+      var sumEl = $("fpSummary");
+      if (sumEl) {
+        sumEl.textContent = onCount + " / " + ALL_LIGHTS.length + " päällä";
+        sumEl.className = "fp-pill" + (onCount > 0 ? " on" : "");
+      }
+
+      var parts = [];
+      parts.push('<svg viewBox="-1000 -500 14800 10800" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Valkeisentie 150 pohjapiirros">');
+      parts.push('<defs>');
+      parts.push('<linearGradient id="gLake" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f2942"/><stop offset="100%" stop-color="#0a1c2e"/></linearGradient>');
+      parts.push('<radialGradient id="gGlow"><stop offset="0%" stop-color="#fbbf24" stop-opacity="0.42"/><stop offset="65%" stop-color="#f59e0b" stop-opacity="0.14"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>');
+      parts.push('</defs>');
+      parts.push('<rect x="-1000" y="-500" width="14800" height="10800" fill="#0d1421"/>');
+      parts.push('<rect x="-1000" y="9300" width="14800" height="1000" fill="url(#gLake)"/>');
+      parts.push('<line x1="-1000" y1="9300" x2="13800" y2="9300" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="35" stroke-dasharray="180 120"/>');
+      parts.push('<text x="9200" y="9920" fill="#7dd3fc" fill-opacity="0.7" font-size="340" font-weight="600" letter-spacing="40">JÄRVI · ETELÄ</text>');
+
+      FP_DECKS.forEach(function (d) {
+        parts.push('<rect x="'+d[0]+'" y="'+d[2]+'" width="'+(d[1]-d[0])+'" height="'+(d[3]-d[2])+'" fill="#231f1b" stroke="#574a3d" stroke-width="35" rx="60"/>');
+      });
+      parts.push('<text x="1200" y="7250" fill="#a8a29e" fill-opacity="0.7" font-size="280" font-weight="600">Terassi</text>');
+      FP_STEPS.forEach(function (s) {
+        parts.push('<rect x="'+s[0]+'" y="'+s[2]+'" width="'+(s[1]-s[0])+'" height="'+(s[3]-s[2])+'" fill="#2c2620" stroke="#574a3d" stroke-width="25"/>');
+      });
+      FP_ROOMS.forEach(function (r) {
+        var pts = r.poly.map(function (p) { return p[0]+","+p[1]; }).join(" ");
+        parts.push('<polygon points="'+pts+'" fill="'+r.fill+'"/>');
+      });
+      states.forEach(function (st) {
+        if (st.on && st.item.spots) {
+          st.item.spots.forEach(function (sp) {
+            parts.push('<circle cx="'+sp[0]+'" cy="'+sp[1]+'" r="'+sp[2]+'" fill="url(#gGlow)" pointer-events="none"/>');
+          });
+        }
+      });
+      FP_FIXTURES.forEach(function (f) {
+        var r = f.r;
+        parts.push('<rect x="'+r[0]+'" y="'+r[2]+'" width="'+(r[1]-r[0])+'" height="'+(r[3]-r[2])+'" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.28)" stroke-width="28" rx="40"/>');
+        if (f.lbl) parts.push('<text x="'+((r[0]+r[1])/2)+'" y="'+((r[2]+r[3])/2+75)+'" text-anchor="middle" fill="#94a3b8" fill-opacity="0.65" font-size="210">'+f.lbl+'</text>');
+      });
+      FP_ROOMS.forEach(function (r) {
+        parts.push('<text x="'+r.lx+'" y="'+r.ly+'" text-anchor="middle" fill="#cbd5e1" fill-opacity="0.55" font-size="290" font-weight="700">'+r.fi+'</text>');
+      });
+      FP_WALLS.forEach(function (w) {
+        var horiz = (w.x1 - w.x0) >= (w.y1 - w.y0);
+        parts.push('<rect x="'+w.x0+'" y="'+w.y0+'" width="'+(w.x1-w.x0)+'" height="'+(w.y1-w.y0)+'" fill="'+(w.outer ? "#cbd5e1" : "#64748b")+'"/>');
+        (w.ops || []).forEach(function (op) {
+          var oc = op[2] ? "#f59e0b" : "#38bdf8";
+          if (horiz) {
+            parts.push('<rect x="'+op[0]+'" y="'+(w.y0-10)+'" width="'+(op[1]-op[0])+'" height="'+(w.y1-w.y0+20)+'" fill="#0d1421"/>');
+            parts.push('<line x1="'+op[0]+'" y1="'+((w.y0+w.y1)/2)+'" x2="'+op[1]+'" y2="'+((w.y0+w.y1)/2)+'" stroke="'+oc+'" stroke-width="55" stroke-opacity="0.8"/>');
+          } else {
+            parts.push('<rect x="'+(w.x0-10)+'" y="'+op[0]+'" width="'+(w.x1-w.x0+20)+'" height="'+(op[1]-op[0])+'" fill="#0d1421"/>');
+            parts.push('<line x1="'+((w.x0+w.x1)/2)+'" y1="'+op[0]+'" x2="'+((w.x0+w.x1)/2)+'" y2="'+op[1]+'" stroke="'+oc+'" stroke-width="55" stroke-opacity="0.8"/>');
+          }
+        });
+      });
+
+      states.forEach(function (st, idx) {
+        var l = st.item;
+        var fill = st.on ? "#fbbf24" : "#1e293b";
+        var stroke = st.on ? "#fef3c7" : "#94a3b8";
+        var txtCol = st.on ? "#fef3c7" : "#cbd5e1";
+        parts.push('<g class="fp-pin" data-idx="'+idx+'">');
+        parts.push('<circle class="fp-pin-ring" cx="'+l.x+'" cy="'+l.y+'" r="290" fill="'+fill+'" stroke="'+stroke+'" stroke-width="38"/>');
+        parts.push('<circle cx="'+l.x+'" cy="'+l.y+'" r="110" fill="'+(st.on ? "#ffffff" : "#475569")+'"/>');
+        parts.push('<rect x="'+(l.x-720)+'" y="'+(l.y+330)+'" width="1440" height="310" rx="80" fill="rgba(9,13,22,0.82)"/>');
+        parts.push('<text x="'+l.x+'" y="'+(l.y+550)+'" text-anchor="middle" fill="'+txtCol+'" font-size="220" font-weight="700">'+l.name+'</text>');
+        parts.push('</g>');
+      });
+      parts.push('</svg>');
+
+      var wrap = $("fpSvgWrap");
+      wrap.innerHTML = parts.join("");
+      wrap.querySelectorAll(".fp-pin").forEach(function (g) {
+        g.addEventListener("click", function () {
+          var item = ALL_LIGHTS[Number(g.getAttribute("data-idx"))];
+          if (item) toggleLight(item);
+        });
+      });
+
+      var inEl = $("fpListIndoor");
+      var outEl = $("fpListOutdoor");
+      inEl.innerHTML = "";
+      outEl.innerHTML = "";
+      states.forEach(function (st) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "fp-item-btn" + (st.on ? " is-on" : "");
+        b.innerHTML = '<span class="ldot"></span><span>' + st.item.name + '</span>';
+        b.addEventListener("click", function () { toggleLight(st.item); });
+        (st.item.outdoor ? outEl : inEl).appendChild(b);
+      });
+    }
+
+    $("openFloorplanBtn").addEventListener("click", function () {
+      $("floorplanModal").classList.add("open");
+      var devs = (STATE.shelly && STATE.shelly.data && STATE.shelly.data.devices_status) || {};
+      renderFloorplan(devs);
+    });
+    $("closeFloorplanBtn").addEventListener("click", function () {
+      $("floorplanModal").classList.remove("open");
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && $("floorplanModal").classList.contains("open")) {
+        $("floorplanModal").classList.remove("open");
+      }
+    });
+
   })();
   </script>
 </body>

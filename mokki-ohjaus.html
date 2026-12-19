@@ -955,17 +955,27 @@
           grid.appendChild(btn);
         });
       }
+      var nowMs = Date.now();
       OUTDOOR_LIGHTS.forEach(function (item) {
         var key = item.id + ":" + item.channel;
         var btn = $("lbtn_" + item.id + "_" + item.channel);
         if (!btn) return;
-        var isOn = readLightOn(devs, item);
+        var rawOn = readLightOn(devs, item);
+        var pend = STATE.pendingLights && STATE.pendingLights[key];
+        var isOn = rawOn;
+        if (pend) {
+          if (nowMs < pend.until) {
+            isOn = pend.on;
+          } else {
+            delete STATE.pendingLights[key];
+          }
+        }
         var busy = !!STATE.lightBusy[key];
         btn.classList.toggle("on", isOn === true);
-        btn.disabled = busy || isOn == null;
+        btn.disabled = isOn == null;
+        btn.style.opacity = busy ? "0.85" : "";
         var st = btn.querySelector(".light-state");
-        if (busy) st.textContent = "Ohjataan…";
-        else if (isOn === true) st.textContent = "Päällä";
+        if (isOn === true) st.textContent = "Päällä";
         else if (isOn === false) st.textContent = "Pois";
         else st.textContent = "Ei tietoa";
       });
@@ -1058,10 +1068,13 @@
       var key = item.id + ":" + item.channel;
       if (STATE.lightBusy[key]) return;
       var devs = (STATE.shelly && STATE.shelly.data && STATE.shelly.data.devices_status) || {};
-      var cur = readLightOn(devs, item);
+      var pend = STATE.pendingLights && STATE.pendingLights[key];
+      var cur = (pend && Date.now() < pend.until) ? pend.on : readLightOn(devs, item);
       if (cur == null) return;
       var next = !cur;
 
+      if (!STATE.pendingLights) STATE.pendingLights = {};
+      STATE.pendingLights[key] = { on: next, until: Date.now() + 8000 };
       STATE.lightBusy[key] = true;
       renderLights(devs);
 
@@ -1074,7 +1087,10 @@
           });
         })
         .catch(function (e) {
+          if (STATE.pendingLights) delete STATE.pendingLights[key];
           toast(item.name + ": " + (e.message || "virhe"), "err", 3400);
+          var dErr = (STATE.shelly && STATE.shelly.data && STATE.shelly.data.devices_status) || {};
+          renderLights(dErr);
         })
         .finally(function () {
           delete STATE.lightBusy[key];

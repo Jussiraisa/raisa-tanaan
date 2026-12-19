@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797607378319,
+  "updated": 1797657684342,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -648,34 +648,6 @@
   "note": "Tee: maksa Welhot 20544 100 € · Milla TTNV-bussi 8.30 Kuopio-Halli (kotona n. 22) · ilmoita Samuel joukkuekuvaukseen ti 3.11 (koodi JRAPCSE4FD) · Riikka lähtee ma 15.00 → alkuviikon kyydit Jussilla.",
   "extras": [
     {
-      "id": "cal-8im59c5064tj6rhhgu8fd5u860",
-      "title": "Mea · koulu 8– (ainakin 10–11.45)",
-      "date": "2026-12-18",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-81vitk019n44v9jo2fctgtgctc",
-      "title": "Riikka · siirtää asiakasta",
-      "date": "2026-12-18",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-0igs4vf3dapsoginsij146ikck",
-      "title": "Riikka · pikkujoulut",
-      "date": "2026-12-18",
-      "start": "16:30",
-      "end": "21:30",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-1op2dvh7862qhgqni9uc39oc8k",
-      "title": "Mea · päättärit 18–20.30",
-      "date": "2026-12-18",
-      "start": "18:00",
-      "end": "20:30",
-      "kind": "cal"
-    },
-    {
       "id": "cal-726jbt4dasji43gkgd31tov2rs",
       "title": "Samuel · Welhot P9 turnaus Kuopio Luola",
       "date": "2026-12-19",
@@ -690,6 +662,34 @@
       "date": "2026-12-19",
       "start": "10:30",
       "end": "12:00",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-i621llb0o443se87l8fd2ip59c",
+      "title": "Kysymys: tulisiko Aida meille leipomaan pipareita?",
+      "date": "2026-12-20",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-1212p2ejhddrad2bnvv8iu6ars",
+      "title": "Mummi meillä",
+      "date": "2026-12-20",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-ge7khu7jcr1k4kannsp6p3oufc_20261220T073000Z",
+      "title": "Milla · valmennus",
+      "date": "2026-12-20",
+      "start": "09:30",
+      "end": "11:30",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-bch8lhmit0g4pmaermprscn9sc",
+      "title": "Riikka · padel-kisat",
+      "date": "2026-12-20",
+      "start": "09:30",
+      "end": "16:00",
       "kind": "cal"
     },
     {

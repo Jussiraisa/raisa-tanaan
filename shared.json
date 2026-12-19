@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797657684342,
+  "updated": 1797679641820,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -655,14 +655,6 @@
       "end": "17:00",
       "kind": "cal",
       "place": "Kuopio Luola"
-    },
-    {
-      "id": "cal-hs8csah428ip5tc1pn1928semk",
-      "title": "Riikka · padel",
-      "date": "2026-12-19",
-      "start": "10:30",
-      "end": "12:00",
-      "kind": "cal"
     },
     {
       "id": "cal-i621llb0o443se87l8fd2ip59c",

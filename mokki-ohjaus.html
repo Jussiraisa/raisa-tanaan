@@ -1374,8 +1374,8 @@
         if (res[0].status === "fulfilled") { STATE.shelly = res[0].value; okCount++; }
         if (res[1].status === "fulfilled") { STATE.status = res[1].value; okCount++; }
         if (res[2].status === "fulfilled") { STATE.presence = res[2].value; okCount++; }
-        if (res[4].status === "fulfilled" && res[4].value) STATE.alarm = res[4].value;
-        if (res[5].status === "fulfilled" && res[5].value) STATE.camPriv = res[5].value;
+        if (res[5].status === "fulfilled" && res[5].value) STATE.alarm = res[5].value;
+        if (res[6].status === "fulfilled" && res[6].value) STATE.camPriv = res[6].value;
         if (okCount > 0) {
           STATE.lastOkAt = Date.now();
           setBadge("", "Yhdistetty");

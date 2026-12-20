@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797766145856,
+  "updated": 1797787590290,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -657,14 +657,6 @@
       "id": "cal-1212p2ejhddrad2bnvv8iu6ars",
       "title": "Mummi meillä",
       "date": "2026-12-20",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-bch8lhmit0g4pmaermprscn9sc",
-      "title": "Riikka · padel-kisat",
-      "date": "2026-12-20",
-      "start": "09:30",
-      "end": "16:00",
       "kind": "cal"
     },
     {

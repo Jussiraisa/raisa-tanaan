@@ -667,6 +667,29 @@
     .switch input:checked + .switch-slider::before { transform: translateX(20px); }
     .switch input:disabled + .switch-slider { opacity: .5; cursor: wait; }
 
+    /* Esteetön päänäkymä (Anne) */
+    body { font-size: 18px; }
+    .sec-title { font-size: 1.6rem !important; }
+    .sec-sub { font-size: 1.05rem !important; color: #e5e7eb !important; }
+    .big-btn { min-height: 96px !important; font-size: 1.5rem !important; font-weight: 800 !important; }
+    .big-btn span { font-size: 1.7rem !important; }
+    .big-btn small { font-size: 1.1rem !important; color: #f1f5f9 !important; }
+    .mode-grid { gap: 16px !important; }
+    #app > .sec .stat-v { font-size: 2.75rem !important; font-weight: 800; color: #fff; }
+    #app > .sec .stat-k { font-size: 1.25rem !important; color: #fff; }
+    #app > .sec .stat-s { font-size: 1.05rem !important; }
+    .alarm-btn { min-height: 110px !important; margin-top: 4px; }
+    .alarm-btn #alarmState { font-size: 2rem !important; }
+    .alarm-btn.armed { background: #7f1d1d !important; border: 3px solid #f87171 !important; color: #fff; }
+    .alarm-btn.disarmed { background: #14532d !important; border: 3px solid #4ade80 !important; color: #fff; }
+    .more { margin-top: 18px; }
+    .more-btn { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      min-height: 84px; font-size: 1.5rem; font-weight: 800; color: #fff; background: #1e293b;
+      border: 2px solid #94a3b8; border-radius: 18px; margin-bottom: 14px; }
+    .more-btn::-webkit-details-marker { display: none; }
+    .more[open] .more-btn { background: #334155; }
+    .tv-morning-title { font-size: 1.15rem !important; }
+    .tv-morning-sub { font-size: 1rem !important; color: #e2e8f0 !important; }
   </style>
 </head>
 <body class="locked">
@@ -700,45 +723,6 @@
       </div>
     </header>
 
-    <section class="sec" aria-label="Tilanne nyt">
-      <div class="sec-head">
-        <h2 class="sec-title">Tilanne nyt</h2>
-        <span class="sec-sub" id="updatedText">—</span>
-      </div>
-      <div class="stat-grid">
-        <div class="stat">
-          <span class="stat-k">Sisälämpötila</span>
-          <span class="stat-v" id="valIndoor">—</span>
-          <span class="stat-s" id="subIndoor">Mökin lämpötila</span>
-        </div>
-        <div class="stat">
-          <span class="stat-k">Ulkolämpötila</span>
-          <span class="stat-v" id="valOutdoor">—</span>
-          <span class="stat-s" id="subOutdoor">Piha</span>
-        </div>
-        <div class="stat">
-          <span class="stat-k">Saunan lattia</span>
-          <span class="stat-v" id="valFloor">—</span>
-          <span class="stat-s" id="subFloor">Lattiatila</span>
-        </div>
-        <div class="stat">
-          <span class="stat-k">Ilmankosteus</span>
-          <span class="stat-v" id="valRh">—</span>
-          <span class="stat-s" id="subRh">Vallox</span>
-        </div>
-        <div class="stat">
-          <span class="stat-k">Hiilidioksidi (CO₂)</span>
-          <span class="stat-v" id="valCo2">—</span>
-          <span class="stat-s" id="subCo2">Vallox</span>
-        </div>
-        <div class="stat">
-          <span class="stat-k">Sää nyt</span>
-          <span class="stat-v weather-v" id="valWeather">—</span>
-          <span class="stat-s" id="subWeather">Siilinjärvi</span>
-        </div>
-      </div>
-    </section>
-
     <section class="sec" aria-label="Kotona tai Poissa">
       <div class="sec-head">
         <h2 class="sec-title">Kotona / Poissa</h2>
@@ -765,6 +749,56 @@
         <span id="alarmState">🔔 Haetaan…</span>
         <small id="alarmHint">Pihakameran sireeni ja ilmoitukset</small>
       </button>
+    </section>
+
+    <section class="sec" aria-label="Tilanne nyt">
+      <div class="sec-head">
+        <h2 class="sec-title">Tilanne nyt</h2>
+        <span class="sec-sub" id="updatedText">—</span>
+      </div>
+      <div class="stat-grid">
+        <div class="stat">
+          <span class="stat-k">Sisälämpötila</span>
+          <span class="stat-v" id="valIndoor">—</span>
+          <span class="stat-s" id="subIndoor">Mökin lämpötila</span>
+        </div>
+        <div class="stat">
+          <span class="stat-k">Ulkolämpötila</span>
+          <span class="stat-v" id="valOutdoor">—</span>
+          <span class="stat-s" id="subOutdoor">Piha</span>
+        </div>
+      </div>
+    </section>
+
+    <details class="more" id="moreBox">
+      <summary class="more-btn">☰ Lisää</summary>
+    <section class="sec" aria-label="Lisätiedot">
+      <div class="sec-head"><h2 class="sec-title">Lisätiedot</h2></div>
+      <div class="stat-grid">
+        <div class="stat">
+          <span class="stat-k">Saunan lattia</span>
+          <span class="stat-v" id="valFloor">—</span>
+          <span class="stat-s" id="subFloor">Lattiatila</span>
+        </div>
+        <div class="stat">
+          <span class="stat-k">Ilmankosteus</span>
+          <span class="stat-v" id="valRh">—</span>
+          <span class="stat-s" id="subRh">Vallox</span>
+        </div>
+        <div class="stat">
+          <span class="stat-k">Hiilidioksidi (CO₂)</span>
+          <span class="stat-v" id="valCo2">—</span>
+          <span class="stat-s" id="subCo2">Vallox</span>
+        </div>
+        <div class="stat">
+          <span class="stat-k">Sää nyt</span>
+          <span class="stat-v weather-v" id="valWeather">—</span>
+          <span class="stat-s" id="subWeather">Siilinjärvi</span>
+        </div>
+      </div>
+    </section>
+    <section class="sec" aria-label="Kameroiden etäyhteys">
+      <div class="sec-head"><h2 class="sec-title">Kamerat</h2></div>
       <div class="tv-morning-row">
         <div class="tv-morning-meta">
           <span class="tv-morning-title">Salli etäyhteys kotitilassa</span>
@@ -831,6 +865,7 @@
         </li>
       </ul>
     </section>
+    </details>
   </div>
 
   <div class="fp-overlay" id="floorplanModal" role="dialog" aria-modal="true" aria-label="Pohjapiirros ja valot">

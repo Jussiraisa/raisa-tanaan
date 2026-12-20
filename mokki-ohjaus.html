@@ -690,6 +690,44 @@
     .more[open] .more-btn { background: #334155; }
     .tv-morning-title { font-size: 1.15rem !important; }
     .tv-morning-sub { font-size: 1rem !important; color: #e2e8f0 !important; }
+
+    /* === Annen selkeä näkymä: Valot & Kalenteri === */
+    .lights-hero{width:100%;min-height:96px;display:flex;align-items:center;justify-content:center;gap:16px;font-size:30px;font-weight:800;color:#111;background:#fbbf24;border:4px solid #fde68a;border-radius:22px;cursor:pointer}
+    .lights-hero small{display:block;font-size:19px;font-weight:700;color:#3b2a00}
+    .fp-title{font-size:26px!important}
+    .fp-sub{font-size:18px!important;color:#e2e8f0!important}
+    .fp-back-btn{font-size:22px!important;min-height:60px!important;padding:0 22px!important}
+    .fp-pill{font-size:20px!important;padding:10px 16px!important}
+    .fp-sec-lbl{font-size:22px!important;color:#fff!important;margin-top:14px}
+    .fp-list{grid-template-columns:1fr!important;gap:10px!important}
+    .fp-item-btn{min-height:64px!important;font-size:22px!important;font-weight:800!important;justify-content:space-between!important;background:#1e293b!important;color:#f1f5f9!important;border:3px solid #64748b!important;border-radius:16px!important;padding:0 18px!important}
+    .fp-item-btn.is-on{background:#fbbf24!important;color:#111!important;border-color:#fde68a!important}
+    .fp-item-btn .lstate{font-size:18px;font-weight:800}
+    .fp-item-btn .ldot{display:none}
+    .fp-allbar{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:6px}
+    .fp-allbtn{min-height:64px;font-size:22px;font-weight:800;border-radius:16px;border:3px solid #cbd5e1;background:#0f172a;color:#fff;cursor:pointer}
+    .cal-btn{min-height:60px;font-size:22px;font-weight:800;border-radius:16px;border:3px solid #cbd5e1;background:#1e293b;color:#fff;padding:0 18px;cursor:pointer}
+    .cal-btn.primary{background:#fbbf24;color:#111;border-color:#fde68a;width:100%;min-height:68px;font-size:24px}
+    .cal-btn.danger{background:#7f1d1d;border-color:#fca5a5;min-height:56px;font-size:20px}
+    .cal-btn.sel{background:#fbbf24;color:#111;border-color:#fde68a}
+    .cal-next{font-size:22px;font-weight:700;line-height:1.4;margin:6px 0 14px;color:#fff}
+    .cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+    .cal-month{font-size:26px;font-weight:800;color:#fff;text-transform:capitalize}
+    .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+    .cal-wd{text-align:center;font-size:18px;font-weight:800;color:#e2e8f0;padding:4px 0}
+    .cal-day{min-height:58px;font-size:22px;font-weight:800;border-radius:12px;border:2px solid #475569;background:#0f172a;color:#fff;cursor:pointer;padding:0}
+    .cal-day.empty{visibility:hidden}
+    .cal-day.today{border:3px solid #38bdf8}
+    .cal-day.booked{background:#16a34a;border-color:#bbf7d0;color:#fff}
+    .cal-list{display:grid;gap:12px;margin-top:16px}
+    .cal-item{border:3px solid #64748b;border-radius:16px;padding:14px;background:#0f172a;font-size:20px;color:#fff;line-height:1.4}
+    .cal-item b{font-size:22px}
+    .cal-form{display:grid;gap:12px;margin-top:18px;border:3px solid #fbbf24;border-radius:18px;padding:16px;background:#111827}
+    .cal-form label{font-size:20px;font-weight:800;color:#fff}
+    .cal-form input{min-height:60px;font-size:22px;border-radius:12px;border:3px solid #94a3b8;background:#fff;color:#111;padding:0 12px;width:100%}
+    .cal-names{display:flex;flex-wrap:wrap;gap:10px}
+    .cal-msg{font-size:21px;font-weight:800;min-height:28px}
+    .cal-msg.ok{color:#86efac}.cal-msg.err{color:#fca5a5}
   </style>
 </head>
 <body class="locked">
@@ -723,6 +761,10 @@
       </div>
     </header>
 
+
+    <section class="sec" aria-label="Valot">
+      <button type="button" class="lights-hero" id="bigLightsBtn"><span style="font-size:48px">💡</span><span>Valot<small id="bigLightsSub">Pohjakuva – napauta valoa</small></span></button>
+    </section>
     <section class="sec" aria-label="Kotona tai Poissa">
       <div class="sec-head">
         <h2 class="sec-title">Kotona / Poissa</h2>
@@ -769,6 +811,35 @@
           <span id="valOfficial" style="display:block;margin-top:8px;font-size:20px;font-weight:700;color:inherit;line-height:1.3">Lentoasema: —</span>
         </div>
       </div>
+    </section>
+
+
+    <section class="sec" aria-label="Kalenteri ja varaukset" id="calSec">
+      <div class="sec-head"><h2 class="sec-title" style="font-size:26px">📅 Kalenteri &amp; varaukset</h2></div>
+      <div class="cal-next" id="calNext">Haetaan varauksia…</div>
+      <button type="button" class="cal-btn primary" id="calNewBtn">+ Tee uusi varaus</button>
+      <form class="cal-form" id="calForm" style="display:none" onsubmit="return false">
+        <label>Kuka tulee?</label>
+        <div class="cal-names" id="calNames"></div>
+        <input type="text" id="calName" placeholder="Muu nimi" maxlength="40" aria-label="Nimi">
+        <label for="calStart">Alkupäivä</label>
+        <input type="date" id="calStart">
+        <label for="calEnd">Loppupäivä</label>
+        <input type="date" id="calEnd">
+        <label for="calNote">Lisätieto (ei pakollinen)</label>
+        <input type="text" id="calNote" maxlength="120" placeholder="esim. Viikonloppu">
+        <button type="button" class="cal-btn primary" id="calSave">Tallenna varaus</button>
+        <button type="button" class="cal-btn" id="calCancel">Peruuta</button>
+      </form>
+      <div class="cal-msg" id="calMsg" role="status"></div>
+      <div class="cal-head">
+        <button type="button" class="cal-btn" id="calPrev" aria-label="Edellinen kuukausi">&lt;</button>
+        <span class="cal-month" id="calMonth">—</span>
+        <button type="button" class="cal-btn" id="calNextM" aria-label="Seuraava kuukausi">&gt;</button>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <h3 style="font-size:24px;color:#fff;margin:20px 0 0">Tulevat varaukset</h3>
+      <div class="cal-list" id="calList"></div>
     </section>
 
     <details class="more" id="moreBox">
@@ -1886,3 +1957,140 @@
   </script>
 </body>
 </html>
+    // ==== Valot: iso painike + selkeä pohjakuva ====
+    (function () {
+      $("bigLightsBtn").addEventListener("click", function () { $("openFloorplanBtn").click(); });
+      var side = document.querySelector(".fp-side");
+      if (side) {
+        var bar = document.createElement("div");
+        bar.className = "fp-allbar";
+        bar.innerHTML = '<button type="button" class="fp-allbtn" id="fpAllOff">⚫ Kaikki valot pois</button>';
+        side.insertBefore(bar, side.firstChild);
+        $("fpAllOff").addEventListener("click", function () {
+          var ons = document.querySelectorAll(".fp-item-btn.is-on");
+          if (!ons.length) { alert("Kaikki valot ovat jo pois."); return; }
+          ons.forEach(function (b) { b.click(); });
+        });
+      }
+      // Lisää selkeä PÄÄLLÄ/POIS-teksti jokaiseen valonappiin
+      var obs = new MutationObserver(function () {
+        document.querySelectorAll(".fp-item-btn").forEach(function (b) {
+          if (b.querySelector(".lstate")) return;
+          var s = document.createElement("span");
+          s.className = "lstate";
+          s.textContent = b.classList.contains("is-on") ? "💡 PÄÄLLÄ" : "POIS";
+          b.appendChild(s);
+        });
+        var n = document.querySelectorAll(".fp-item-btn.is-on").length;
+        var sub = $("bigLightsSub");
+        if (sub) sub.textContent = n ? (n + " valoa päällä – napauta") : "Kaikki pois – napauta";
+      });
+      ["fpListIndoor", "fpListOutdoor"].forEach(function (id) { var el = $(id); if (el) obs.observe(el, { childList: true }); });
+    })();
+
+    // ==== Varauskalenteri (mokki-proxy /calendar) ====
+    var CAL = { visits: [], y: new Date().getFullYear(), m: new Date().getMonth(), name: "", loaded: false };
+    var FI_MONTHS = ["tammikuu","helmikuu","maaliskuu","huhtikuu","toukokuu","kesäkuu","heinäkuu","elokuu","syyskuu","lokakuu","marraskuu","joulukuu"];
+    var FI_WD = ["su","ma","ti","ke","to","pe","la"];
+    function calYmd(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+    function calFi(ms) { var d = new Date(ms); return FI_WD[d.getDay()] + " " + d.getDate() + "." + (d.getMonth() + 1) + "."; }
+    function calCap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+    function calEsc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function calWho(v) { return (v.people || []).map(calCap).join(", ") || "Vieras"; }
+    function calMsg(t, ok) { var e = $("calMsg"); e.textContent = t; e.className = "cal-msg " + (ok ? "ok" : "err"); }
+    function calOnDay(d) {
+      var a = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(), b = a + 86400000;
+      return CAL.visits.filter(function (v) { return v.start < b && v.end >= a; });
+    }
+    function calLoad() {
+      return api("/calendar").then(function (j) {
+        CAL.visits = (j && j.visits) || [];
+        CAL.visits.sort(function (a, b) { return a.start - b.start; });
+        CAL.loaded = true;
+        calRender();
+      }).catch(function (e) { $("calNext").textContent = "Varauksia ei saatu haettua."; });
+    }
+    function calRender() {
+      var now = new Date(), today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      var up = CAL.visits.filter(function (v) { return v.end >= today0; });
+      $("calNext").textContent = up.length ? ("Seuraava: " + calFi(up[0].start) + " – " + calFi(up[0].end) + " · " + calWho(up[0])) : "Ei tulevia varauksia.";
+      $("calMonth").textContent = FI_MONTHS[CAL.m] + " " + CAL.y;
+      var g = $("calGrid"); g.innerHTML = "";
+      ["ma","ti","ke","to","pe","la","su"].forEach(function (w) { var e = document.createElement("div"); e.className = "cal-wd"; e.textContent = w; g.appendChild(e); });
+      var first = new Date(CAL.y, CAL.m, 1), pad = (first.getDay() + 6) % 7, days = new Date(CAL.y, CAL.m + 1, 0).getDate();
+      for (var i = 0; i < pad; i++) { var e = document.createElement("div"); e.className = "cal-day empty"; g.appendChild(e); }
+      for (var dn = 1; dn <= days; dn++) {
+        (function (d) {
+          var b = document.createElement("button"); b.type = "button"; b.textContent = d.getDate();
+          var vs = calOnDay(d);
+          b.className = "cal-day" + (vs.length ? " booked" : "") + (calYmd(d) === calYmd(now) ? " today" : "");
+          b.setAttribute("aria-label", d.getDate() + ". " + FI_MONTHS[d.getMonth()] + (vs.length ? ", varattu: " + vs.map(calWho).join(", ") : ", vapaa"));
+          b.addEventListener("click", function () {
+            if (vs.length) {
+              calMsg(calFi(d.getTime()) + " varattu: " + vs.map(function (v) { return calWho(v) + " (" + calFi(v.start) + " – " + calFi(v.end) + ")" + (v.note || v.title ? " – " + (v.title || v.note) : ""); }).join("; "), true);
+            } else { calOpenForm(calYmd(d)); }
+          });
+          g.appendChild(b);
+        })(new Date(CAL.y, CAL.m, dn));
+      }
+      var L = $("calList"); L.innerHTML = "";
+      if (!up.length) L.innerHTML = '<div class="cal-item">Ei tulevia varauksia.</div>';
+      up.forEach(function (v) {
+        var it = document.createElement("div"); it.className = "cal-item";
+        var info = [v.title, v.note].filter(Boolean).join(" – ");
+        it.innerHTML = "<b>" + calEsc(calFi(v.start) + " – " + calFi(v.end)) + "</b><br>👤 " + calEsc(calWho(v)) + (info ? "<br>📝 " + calEsc(info) : "") + "<br>";
+        var del = document.createElement("button"); del.type = "button"; del.className = "cal-btn danger"; del.textContent = "🗑 Poista"; del.style.marginTop = "10px";
+        del.addEventListener("click", function () {
+          if (!confirm("Poistetaanko varaus " + calFi(v.start) + " – " + calFi(v.end) + " (" + calWho(v) + ")?")) return;
+          api("/calendar/delete", { id: v.id }).then(function () { calMsg("Varaus poistettu.", true); return calLoad(); })
+            .catch(function (e) { calMsg("Poisto epäonnistui: " + e.message, false); });
+        });
+        it.appendChild(del); L.appendChild(it);
+      });
+    }
+    function calOpenForm(ymd) {
+      $("calForm").style.display = "grid";
+      if (ymd) { $("calStart").value = ymd; $("calEnd").value = ymd; }
+      $("calForm").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    (function () {
+      var names = ["Anne", "Jussi", "Riikka", "Martti"], box = $("calNames");
+      names.forEach(function (n) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "cal-btn"; b.textContent = n;
+        b.addEventListener("click", function () {
+          CAL.name = n; $("calName").value = "";
+          box.querySelectorAll("button").forEach(function (x) { x.classList.toggle("sel", x === b); });
+        });
+        box.appendChild(b);
+      });
+      $("calName").addEventListener("input", function () { CAL.name = ""; box.querySelectorAll("button").forEach(function (x) { x.classList.remove("sel"); }); });
+      $("calStart").addEventListener("change", function () { if (!$("calEnd").value || $("calEnd").value < $("calStart").value) $("calEnd").value = $("calStart").value; });
+      $("calNewBtn").addEventListener("click", function () { calOpenForm(calYmd(new Date())); });
+      $("calCancel").addEventListener("click", function () { $("calForm").style.display = "none"; });
+      $("calPrev").addEventListener("click", function () { CAL.m--; if (CAL.m < 0) { CAL.m = 11; CAL.y--; } calRender(); });
+      $("calNextM").addEventListener("click", function () { CAL.m++; if (CAL.m > 11) { CAL.m = 0; CAL.y++; } calRender(); });
+      $("calSave").addEventListener("click", function () {
+        var who = ($("calName").value || CAL.name || "").trim(), s = $("calStart").value, e = $("calEnd").value;
+        if (!who) { calMsg("Valitse tai kirjoita nimi.", false); return; }
+        if (!s || !e) { calMsg("Valitse alku- ja loppupäivä.", false); return; }
+        if (e < s) { calMsg("Loppupäivä ei voi olla ennen alkupäivää.", false); return; }
+        var sp = s.split("-"), ep = e.split("-");
+        var start = new Date(+sp[0], +sp[1] - 1, +sp[2], 0, 0, 0).getTime();
+        var end = new Date(+ep[0], +ep[1] - 1, +ep[2], 23, 59, 0).getTime();
+        var btn = $("calSave"); btn.disabled = true; btn.textContent = "Tallennetaan…";
+        api("/calendar", { people: [who.toLowerCase()], start: start, end: end, title: "", note: $("calNote").value.trim() })
+          .then(function () {
+            calMsg("✅ Varaus tallennettu: " + calCap(who) + " " + calFi(start) + " – " + calFi(end), true);
+            $("calForm").style.display = "none"; $("calNote").value = "";
+            var d = new Date(start); CAL.y = d.getFullYear(); CAL.m = d.getMonth();
+            return calLoad();
+          })
+          .catch(function (err) { calMsg("Tallennus epäonnistui: " + err.message, false); })
+          .then(function () { btn.disabled = false; btn.textContent = "Tallenna varaus"; });
+      });
+      calRender();
+      if (sessRead()) calLoad();
+      var _show = showApp;
+      showApp = function () { _show.apply(this, arguments); if (!CAL.loaded) calLoad(); };
+    })();
+

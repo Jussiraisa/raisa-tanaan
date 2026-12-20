@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797700760820,
+  "updated": 1797744419657,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -673,6 +673,26 @@
       "date": "2026-12-20",
       "start": "09:30",
       "end": "16:00",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-1gjgl7gdj0pnsqkq6pgjnkadi8",
+      "title": "Mea · Tunne- ja turvataitotunti klo 10.00 (koulupäivä päättyy viimeistään 14.00)",
+      "date": "2026-12-21",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-mnileh2engu71dj6q52u3h3jv8",
+      "title": "Milla · joulujuhla",
+      "date": "2026-12-21",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-v2i1ft1h84qf2oaghoqlmg042k",
+      "title": "Milla · FY Pistari 2",
+      "date": "2026-12-21",
+      "start": "09:40",
+      "end": "10:25",
       "kind": "cal"
     },
     {

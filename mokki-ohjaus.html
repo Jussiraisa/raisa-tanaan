@@ -635,6 +635,9 @@
     .pf-cancel { background:none; border:0; color:#BECACB; font-size:15px; padding:8px; cursor:pointer; }
 
     /* Compact TV morning greeting toggle */
+    .alarm-btn { width: 100%; }
+    .alarm-btn.armed { background: rgba(239,68,68,.18); border-color: #ef4444; }
+    .alarm-btn.disarmed { background: rgba(34,197,94,.12); border-color: #22c55e; }
     .tv-morning-row {
       margin-top: 12px;
       padding: 11px 14px;
@@ -751,13 +754,24 @@
           <small>Valot pois, säästölämpö</small>
         </button>
       </div>
+    </section>
+
+    <section class="sec" aria-label="Hälytykset">
+      <div class="sec-head">
+        <h2 class="sec-title">Hälytykset</h2>
+        <span class="sec-sub" id="alarmSub">—</span>
+      </div>
+      <button class="big-btn alarm-btn" id="alarmBtn" type="button" disabled>
+        <span id="alarmState">🔔 Haetaan…</span>
+        <small id="alarmHint">Pihakameran sireeni ja ilmoitukset</small>
+      </button>
       <div class="tv-morning-row">
         <div class="tv-morning-meta">
-          <span class="tv-morning-title">TV-aamutervehdys (klo 08 alkaen)</span>
-          <span class="tv-morning-sub" id="tvMorningSub">Anne · oletuksena päällä</span>
+          <span class="tv-morning-title">Salli etäyhteys kotitilassa</span>
+          <span class="tv-morning-sub" id="camPrivSub">Oletuksena kamerat näkyvät vain mökin Wi-Fissä, kun mökillä ollaan kotona</span>
         </div>
-        <label class="switch" aria-label="TV-aamutervehdys (klo 08 alkaen)">
-          <input type="checkbox" id="tvMorningToggle" checked>
+        <label class="switch" aria-label="Salli etäyhteys kotitilassa">
+          <input type="checkbox" id="camPrivToggle" disabled>
           <span class="switch-slider"></span>
         </label>
       </div>
@@ -884,9 +898,10 @@
       busy: false,
       ilpBusy: false,
       presBusy: false,
-      tvMorningAnne: true,
-      tvMorningLoaded: false,
-      tvMorningBusy: false,
+      alarm: null,
+      alarmBusy: false,
+      camPriv: null,
+      camPrivBusy: false,
       lightBusy: {}
     };
 
@@ -1116,17 +1131,7 @@
       $("btnAway").classList.toggle("active-away", mode === "away");
       $("btnHome").disabled = STATE.presBusy;
       $("btnAway").disabled = STATE.presBusy;
-      var tvEl = $("tvMorningToggle");
-      if (tvEl) {
-        tvEl.checked = STATE.tvMorningAnne !== false;
-        tvEl.disabled = STATE.tvMorningBusy;
-      }
-      var tvSub = $("tvMorningSub");
-      if (tvSub) {
-        tvSub.textContent = STATE.tvMorningAnne !== false
-          ? "Anne · päällä (klo 08 alkaen)"
-          : "Anne · pois päältä";
-      }
+      renderAlarm();
       $("presenceSub").textContent = mode === "home"
         ? "Nyt: Kotona" + (pr.at ? " · " + fmtTime(pr.at) : "")
         : mode === "away"
@@ -1232,17 +1237,15 @@
         api("/status"),
         api("/presence"),
         fetchWeather(false),
-        api("/settings")
+        api("/alarm"),
+        api("/cameras/privacy")
       ]).then(function (res) {
         var okCount = 0;
         if (res[0].status === "fulfilled") { STATE.shelly = res[0].value; okCount++; }
         if (res[1].status === "fulfilled") { STATE.status = res[1].value; okCount++; }
         if (res[2].status === "fulfilled") { STATE.presence = res[2].value; okCount++; }
-        if (res[4].status === "fulfilled" && res[4].value) {
-          var tvMap = res[4].value.tv_morning_by_user || (res[4].value.values && res[4].value.values.tv_morning_by_user) || {};
-          STATE.tvMorningAnne = tvMap.Anne !== undefined ? !!tvMap.Anne : true;
-          STATE.tvMorningLoaded = true;
-        }
+        if (res[4].status === "fulfilled" && res[4].value) STATE.alarm = res[4].value;
+        if (res[5].status === "fulfilled" && res[5].value) STATE.camPriv = res[5].value;
         if (okCount > 0) {
           STATE.lastOkAt = Date.now();
           setBadge("", "Yhdistetty");
@@ -1422,27 +1425,49 @@
       sendIlp({ setC: nextC }, "Asetetaan " + nextC + " °C…");
     });
 
-    $("tvMorningToggle").addEventListener("change", function (ev) {
-      if (STATE.tvMorningBusy) return;
+    function renderAlarm() {
+      var al = STATE.alarm, btn = $("alarmBtn");
+      if (btn) {
+        btn.disabled = !al || STATE.alarmBusy;
+        btn.classList.toggle("armed", !!(al && al.armed));
+        btn.classList.toggle("disarmed", !!(al && !al.armed));
+        $("alarmState").textContent = !al ? "🔔 Haetaan…" : (al.armed ? "🔔 Hälyt PÄÄLLÄ" : "🔕 Hälyt POIS");
+        $("alarmHint").textContent = !al ? "" : (al.armed ? "Paina: kytke hälyt pois" : "Paina: kytke hälyt päälle");
+        $("alarmSub").textContent = !al ? "—" : (al.effectiveFrom === "manual"
+          ? "Napilla ohitettu (palautuu seuraavassa Kotona/Poissa-vaihdossa)"
+          : "Automaattinen (Poissa = päällä, Kotona = pois)");
+      }
+      var cp = STATE.camPriv, t = $("camPrivToggle");
+      if (t) {
+        t.disabled = !cp || STATE.camPrivBusy;
+        t.checked = !!(cp && cp.allowRemoteCamerasInHome);
+        var base = "Oletuksena kamerat näkyvät vain mökin Wi-Fissä, kun mökillä ollaan kotona";
+        $("camPrivSub").textContent = (cp && cp.remoteAllowed === false)
+          ? base + " · Nyt: etäkamerat estetty (vain mökin Wi-Fi)"
+          : (cp ? base + " · Nyt: etäkatselu sallittu" : base);
+      }
+    }
+
+    $("alarmBtn").addEventListener("click", function () {
+      var al = STATE.alarm;
+      if (!al || STATE.alarmBusy) return;
+      var next = !al.armed;
+      if (!window.confirm(next ? "Kytketäänkö hälyt PÄÄLLE?" : "Kytketäänkö hälyt POIS?")) return;
+      STATE.alarmBusy = true; renderAlarm();
+      api("/alarm", { armed: next, source: "guest_web" })
+        .then(function (r) { STATE.alarm = r; toast(r.armed ? "Hälyt päällä" : "Hälyt pois", "ok"); })
+        .catch(function (e) { toast((e && e.message) || "Hälytysten vaihto epäonnistui", "err", 4000); })
+        .finally(function () { STATE.alarmBusy = false; renderAlarm(); });
+    });
+
+    $("camPrivToggle").addEventListener("change", function (ev) {
+      if (STATE.camPrivBusy) return;
       var nextVal = !!ev.target.checked;
-      var prevVal = STATE.tvMorningAnne;
-      STATE.tvMorningAnne = nextVal;
-      STATE.tvMorningBusy = true;
-      renderAll();
-      api("/settings", { tv_morning_user: "Anne", tv_morning_enabled: nextVal })
-        .then(function (r) {
-          var tvMap = (r && (r.tv_morning_by_user || (r.values && r.values.tv_morning_by_user))) || {};
-          STATE.tvMorningAnne = tvMap.Anne !== undefined ? !!tvMap.Anne : nextVal;
-          toast(STATE.tvMorningAnne ? "TV-aamutervehdys päällä (Anne)" : "TV-aamutervehdys pois päältä (Anne)", "ok");
-        })
-        .catch(function (e) {
-          STATE.tvMorningAnne = prevVal;
-          toast((e && e.message) || "Asetuksen tallennus epäonnistui", "err", 4000);
-        })
-        .finally(function () {
-          STATE.tvMorningBusy = false;
-          renderAll();
-        });
+      STATE.camPrivBusy = true; renderAlarm();
+      api("/cameras/privacy", { allowRemoteCamerasInHome: nextVal, source: "guest_web" })
+        .then(function (r) { STATE.camPriv = r; toast(nextVal ? "Etäyhteys sallittu kotitilassa" : "Kamerat vain mökin Wi-Fissä kotitilassa", "ok"); })
+        .catch(function (e) { toast((e && e.message) || "Asetuksen tallennus epäonnistui", "err", 4000); })
+        .finally(function () { STATE.camPrivBusy = false; renderAlarm(); });
     });
 
     // ---- Boot ----

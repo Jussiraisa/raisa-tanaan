@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797744419657,
+  "updated": 1797766145856,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -657,14 +657,6 @@
       "id": "cal-1212p2ejhddrad2bnvv8iu6ars",
       "title": "Mummi meillä",
       "date": "2026-12-20",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-ge7khu7jcr1k4kannsp6p3oufc_20261220T073000Z",
-      "title": "Milla · valmennus",
-      "date": "2026-12-20",
-      "start": "09:30",
-      "end": "11:30",
       "kind": "cal"
     },
     {

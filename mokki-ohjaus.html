@@ -610,6 +610,30 @@
     }
     .fp-item-btn.is-on .ldot { background: #fbbf24; box-shadow: 0 0 8px #fbbf24; }
 
+
+    /* Omat valoprofiilit */
+    .pf-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .pf-pill { display:inline-flex; align-items:stretch; border-radius:999px; border:1px solid rgba(190,202,203,.28); background:#19272C; color:#F8F5EC; overflow:hidden; }
+    .pf-pill button { background:none; border:0; color:inherit; font:inherit; cursor:pointer; }
+    .pf-apply { padding:10px 14px; font-size:15px; font-weight:700; min-height:44px; }
+    .pf-apply:active { background:rgba(243,207,149,.18); }
+    .pf-more { padding:0 12px; color:#BECACB; font-size:18px; border-left:1px solid rgba(190,202,203,.18) !important; }
+    .pf-add { border-radius:999px; border:1px dashed rgba(243,207,149,.6); background:transparent; color:#F3CF95; padding:10px 16px; min-height:44px; font-size:15px; font-weight:700; cursor:pointer; }
+    .pf-pill.busy { opacity:.6; }
+    .pf-modal { position:fixed; inset:0; z-index:400; background:rgba(11,22,27,.78); display:none; align-items:center; justify-content:center; padding:18px; }
+    .pf-modal.open { display:flex; }
+    .pf-card { width:100%; max-width:420px; background:#0B161B; color:#F8F5EC; border:1px solid rgba(190,202,203,.22); border-radius:22px; padding:22px; display:flex; flex-direction:column; gap:14px; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+    .pf-card h3 { margin:0; font-size:20px; }
+    .pf-sub { color:#BECACB; font-size:14px; }
+    .pf-input { width:100%; box-sizing:border-box; background:#19272C; color:#F8F5EC; border:1px solid rgba(190,202,203,.3); border-radius:14px; padding:14px; font-size:17px; }
+    .pf-chips { display:flex; flex-wrap:wrap; gap:8px; }
+    .pf-chip { background:#19272C; color:#F8F5EC; border:1px solid rgba(190,202,203,.22); border-radius:999px; padding:8px 14px; font-size:15px; cursor:pointer; }
+    .pf-chip.sel { border-color:#F3CF95; background:#342D24; color:#F3CF95; }
+    .pf-primary { background:#F3CF95; color:#342D24; border:0; border-radius:14px; padding:15px; font-size:17px; font-weight:800; cursor:pointer; }
+    .pf-secondary { background:#19272C; color:#F8F5EC; border:1px solid rgba(190,202,203,.22); border-radius:14px; padding:14px; font-size:16px; font-weight:700; cursor:pointer; text-align:left; }
+    .pf-danger { color:#FFB6A8; }
+    .pf-cancel { background:none; border:0; color:#BECACB; font-size:15px; padding:8px; cursor:pointer; }
+
     /* Compact TV morning greeting toggle */
     .tv-morning-row {
       margin-top: 12px;
@@ -809,12 +833,19 @@
     <div class="fp-body">
       <div class="fp-svg-wrap" id="fpSvgWrap"></div>
       <div class="fp-side">
+        <div class="fp-sec-lbl">Omat profiilit</div>
+        <div class="pf-row" id="pfRow"></div>
         <div class="fp-sec-lbl">Sisävalot</div>
         <div class="fp-list" id="fpListIndoor"></div>
         <div class="fp-sec-lbl">Ulkovalot &amp; piha</div>
         <div class="fp-list" id="fpListOutdoor"></div>
       </div>
     </div>
+  </div>
+
+
+  <div class="pf-modal" id="pfModal" role="dialog" aria-modal="true" aria-label="Valoprofiili">
+    <div class="pf-card" id="pfCard"></div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1601,6 +1632,157 @@
         (st.item.outdoor ? outEl : inEl).appendChild(b);
       });
     }
+
+
+    // ---- Omat valoprofiilit (localStorage; mokki-proxyssa ei profiilirajapintaa) ----
+    var PF_KEY = "mokki_custom_light_profiles_v1";
+    var PF_ICONS = ["🌙", "☀️", "✨", "🔥", "🏠"];
+    var PF_SUGGEST = ["Ilta", "Sauna", "Elokuva", "Aamu", "Yö"];
+    var PF_BUSY = false;
+    function pfLoad() {
+      try { var a = JSON.parse(localStorage.getItem(PF_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+    }
+    function pfSave(list) { try { localStorage.setItem(PF_KEY, JSON.stringify(list)); } catch (e) { toast("Tallennus ei onnistunut", "err", 3000); } }
+    function pfEsc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]; }); }
+    function pfDevs() { return (STATE.shelly && STATE.shelly.data && STATE.shelly.data.devices_status) || {}; }
+    function pfBright(devs, item) {
+      if (item.kind !== "light") return null;
+      var d = devs[item.id]; var c = d && d["light:" + item.channel];
+      return (c && c.brightness != null) ? Math.round(Number(c.brightness)) : null;
+    }
+    function pfSnapshot() {
+      var devs = pfDevs();
+      return ALL_LIGHTS.map(function (item) {
+        return { id: item.id, channel: item.channel, on: getEffectiveOn(devs, item) === true, brightness: pfBright(devs, item) };
+      });
+    }
+    function pfOnCount(lights) { return lights.filter(function (l) { return l.on; }).length; }
+    function pfApply(p) {
+      if (PF_BUSY) return Promise.resolve();
+      PF_BUSY = true;
+      var devs = pfDevs();
+      if (!STATE.pendingLights) STATE.pendingLights = {};
+      var jobs = [];
+      p.lights.forEach(function (l) {
+        var item = ALL_LIGHTS.filter(function (x) { return x.id === l.id && x.channel === l.channel; })[0];
+        if (!item) return;
+        var cur = getEffectiveOn(devs, item);
+        var curB = pfBright(devs, item);
+        var needB = l.on && item.kind === "light" && l.brightness != null && l.brightness !== curB;
+        if (cur === l.on && !needB) return;
+        STATE.pendingLights[item.id + ":" + item.channel] = { on: l.on, until: Date.now() + 10000 };
+        var body = { id: item.id, channel: item.channel, on: l.on };
+        if (needB || (l.on && item.kind === "light" && l.brightness != null)) body.brightness = l.brightness;
+        jobs.push({ item: item, body: body });
+      });
+      renderAll();
+      pfRender(p.id);
+      var fails = 0, i = 0;
+      function next() {
+        if (i >= jobs.length) return Promise.resolve();
+        var j = jobs[i++];
+        return api("/shelly/set", j.body).catch(function () {
+          fails++; if (STATE.pendingLights) delete STATE.pendingLights[j.item.id + ":" + j.item.channel];
+        }).then(next);
+      }
+      return Promise.all([next(), next(), next()]).then(function () {
+        toast(fails ? (p.name + ": " + fails + " valoa ei vastannut") : ((p.icon ? p.icon + " " : "") + p.name + " valmis"), fails ? "err" : "ok", 2600);
+        return api("/shelly/status").then(function (sh) { STATE.shelly = sh; }).catch(function () {});
+      }).then(function () {
+        PF_BUSY = false; renderAll(); pfRender();
+      });
+    }
+    function pfRender(busyId) {
+      var row = $("pfRow"); if (!row) return;
+      row.innerHTML = "";
+      pfLoad().forEach(function (p) {
+        var w = document.createElement("span");
+        w.className = "pf-pill" + (busyId === p.id ? " busy" : "");
+        var a = document.createElement("button");
+        a.type = "button"; a.className = "pf-apply";
+        a.textContent = (p.icon ? p.icon + " " : "") + p.name;
+        a.addEventListener("click", function () { pfApply(p); });
+        var m = document.createElement("button");
+        m.type = "button"; m.className = "pf-more"; m.textContent = "⋯";
+        m.setAttribute("aria-label", "Muokkaa profiilia " + p.name);
+        m.addEventListener("click", function () { pfManage(p.id); });
+        w.appendChild(a); w.appendChild(m); row.appendChild(w);
+      });
+      var add = document.createElement("button");
+      add.type = "button"; add.className = "pf-add"; add.textContent = "+ Profiili";
+      add.addEventListener("click", function () { pfEdit(null); });
+      row.appendChild(add);
+    }
+    function pfClose() { $("pfModal").classList.remove("open"); }
+    function pfOpen(html) { $("pfCard").innerHTML = html; $("pfModal").classList.add("open"); }
+    // id = null -> uusi profiili nykyisistä valoista; id -> nimeä uudelleen
+    function pfEdit(id) {
+      var list = pfLoad();
+      var p = id ? list.filter(function (x) { return x.id === id; })[0] : null;
+      var snap = pfSnapshot();
+      var icon = p ? (p.icon || "") : "";
+      var html = '<h3>' + (p ? "Nimeä uudelleen" : "Uusi valoprofiili") + '</h3>' +
+        '<div class="pf-sub">' + (p ? pfEsc(p.name) : ("Tallennetaan nykyinen valotila (" + pfOnCount(snap) + " valoa päällä)")) + '</div>' +
+        '<input class="pf-input" id="pfName" maxlength="24" placeholder="Profiilin nimi" value="' + (p ? pfEsc(p.name) : "") + '">' +
+        (p ? "" : '<div class="pf-chips">' + PF_SUGGEST.map(function (s) { return '<button type="button" class="pf-chip" data-name="' + s + '">' + s + '</button>'; }).join("") + '</div>') +
+        '<div class="pf-chips" id="pfIcons">' + PF_ICONS.map(function (ic) { return '<button type="button" class="pf-chip' + (ic === icon ? " sel" : "") + '" data-icon="' + ic + '">' + ic + '</button>'; }).join("") + '</div>' +
+        '<button type="button" class="pf-primary" id="pfSaveBtn">Tallenna profiili</button>' +
+        '<button type="button" class="pf-cancel" id="pfCancel">Peruuta</button>';
+      pfOpen(html);
+      var nameEl = $("pfName");
+      $("pfCard").querySelectorAll("[data-name]").forEach(function (b) {
+        b.addEventListener("click", function () { nameEl.value = b.getAttribute("data-name"); });
+      });
+      $("pfCard").querySelectorAll("[data-icon]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var ic = b.getAttribute("data-icon");
+          icon = (icon === ic) ? "" : ic;
+          $("pfCard").querySelectorAll("[data-icon]").forEach(function (x) { x.classList.toggle("sel", x.getAttribute("data-icon") === icon); });
+        });
+      });
+      $("pfCancel").addEventListener("click", pfClose);
+      $("pfSaveBtn").addEventListener("click", function () {
+        var name = (nameEl.value || "").trim();
+        if (!name) { nameEl.focus(); return; }
+        var l2 = pfLoad();
+        if (p) {
+          l2.forEach(function (x) { if (x.id === p.id) { x.name = name; x.icon = icon; } });
+        } else {
+          l2.push({ id: "p" + Date.now().toString(36), name: name, icon: icon, lights: snap, savedAt: Date.now() });
+        }
+        pfSave(l2); pfClose(); pfRender();
+        toast("Profiili " + name + " tallennettu", "ok", 2000);
+      });
+      setTimeout(function () { try { nameEl.focus(); } catch (e) {} }, 50);
+    }
+    function pfManage(id) {
+      var p = pfLoad().filter(function (x) { return x.id === id; })[0];
+      if (!p) return;
+      pfOpen('<h3>' + (p.icon ? p.icon + " " : "") + pfEsc(p.name) + '</h3>' +
+        '<div class="pf-sub">' + pfOnCount(p.lights) + ' valoa päällä tässä profiilissa</div>' +
+        '<button type="button" class="pf-secondary" id="pfUpd">Päivitä nykyisillä valoilla</button>' +
+        '<button type="button" class="pf-secondary" id="pfRen">Nimeä uudelleen</button>' +
+        '<button type="button" class="pf-secondary pf-danger" id="pfDel">Poista profiili</button>' +
+        '<button type="button" class="pf-cancel" id="pfCancel">Sulje</button>');
+      $("pfCancel").addEventListener("click", pfClose);
+      $("pfUpd").addEventListener("click", function () {
+        var l2 = pfLoad(); var snap = pfSnapshot();
+        l2.forEach(function (x) { if (x.id === id) { x.lights = snap; x.savedAt = Date.now(); } });
+        pfSave(l2); pfClose(); pfRender();
+        toast(p.name + " päivitetty (" + pfOnCount(snap) + " valoa päällä)", "ok", 2200);
+      });
+      $("pfRen").addEventListener("click", function () { pfEdit(id); });
+      $("pfDel").addEventListener("click", function () {
+        var b = $("pfDel");
+        if (b.getAttribute("data-confirm") !== "1") { b.setAttribute("data-confirm", "1"); b.textContent = "Napauta uudelleen: poista"; return; }
+        pfSave(pfLoad().filter(function (x) { return x.id !== id; })); pfClose(); pfRender();
+        toast("Profiili poistettu", "ok", 1800);
+      });
+    }
+    $("pfModal").addEventListener("click", function (ev) { if (ev.target === $("pfModal")) pfClose(); });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && $("pfModal").classList.contains("open")) pfClose(); });
+    pfRender();
+    window.__pfTest = { load: pfLoad, snapshot: pfSnapshot, apply: pfApply, edit: pfEdit, manage: pfManage, render: pfRender };
 
     $("openFloorplanBtn").addEventListener("click", function () {
       $("floorplanModal").classList.add("open");

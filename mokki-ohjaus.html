@@ -610,6 +610,36 @@
     }
     .fp-item-btn.is-on .ldot { background: #fbbf24; box-shadow: 0 0 8px #fbbf24; }
 
+    /* Compact TV morning greeting toggle */
+    .tv-morning-row {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.035);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .tv-morning-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .tv-morning-title { font-size: .92rem; font-weight: 600; color: var(--text); }
+    .tv-morning-sub { font-size: .78rem; color: var(--muted); }
+    .switch { position: relative; display: inline-block; width: 46px; height: 26px; flex: 0 0 auto; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .switch-slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background: rgba(148,163,184,.28); border: 1px solid rgba(255,255,255,.12);
+      border-radius: 999px; transition: .2s;
+    }
+    .switch-slider::before {
+      content: ""; position: absolute; height: 20px; width: 20px; left: 2px; top: 2px;
+      background: #fff; border-radius: 50%; transition: .2s;
+    }
+    .switch input:checked + .switch-slider { background: #38bdf8; border-color: #38bdf8; }
+    .switch input:checked + .switch-slider::before { transform: translateX(20px); }
+    .switch input:disabled + .switch-slider { opacity: .5; cursor: wait; }
+
   </style>
 </head>
 <body class="locked">
@@ -696,6 +726,16 @@
           <span>🚪 Poissa</span>
           <small>Valot pois, säästölämpö</small>
         </button>
+      </div>
+      <div class="tv-morning-row">
+        <div class="tv-morning-meta">
+          <span class="tv-morning-title">TV-aamutervehdys (klo 08 alkaen)</span>
+          <span class="tv-morning-sub" id="tvMorningSub">Anne · oletuksena päällä</span>
+        </div>
+        <label class="switch" aria-label="TV-aamutervehdys (klo 08 alkaen)">
+          <input type="checkbox" id="tvMorningToggle" checked>
+          <span class="switch-slider"></span>
+        </label>
       </div>
     </section>
 
@@ -813,6 +853,9 @@
       busy: false,
       ilpBusy: false,
       presBusy: false,
+      tvMorningAnne: true,
+      tvMorningLoaded: false,
+      tvMorningBusy: false,
       lightBusy: {}
     };
 
@@ -1042,6 +1085,17 @@
       $("btnAway").classList.toggle("active-away", mode === "away");
       $("btnHome").disabled = STATE.presBusy;
       $("btnAway").disabled = STATE.presBusy;
+      var tvEl = $("tvMorningToggle");
+      if (tvEl) {
+        tvEl.checked = STATE.tvMorningAnne !== false;
+        tvEl.disabled = STATE.tvMorningBusy;
+      }
+      var tvSub = $("tvMorningSub");
+      if (tvSub) {
+        tvSub.textContent = STATE.tvMorningAnne !== false
+          ? "Anne · päällä (klo 08 alkaen)"
+          : "Anne · pois päältä";
+      }
       $("presenceSub").textContent = mode === "home"
         ? "Nyt: Kotona" + (pr.at ? " · " + fmtTime(pr.at) : "")
         : mode === "away"
@@ -1146,12 +1200,18 @@
         api("/shelly/status"),
         api("/status"),
         api("/presence"),
-        fetchWeather(false)
+        fetchWeather(false),
+        api("/settings")
       ]).then(function (res) {
         var okCount = 0;
         if (res[0].status === "fulfilled") { STATE.shelly = res[0].value; okCount++; }
         if (res[1].status === "fulfilled") { STATE.status = res[1].value; okCount++; }
         if (res[2].status === "fulfilled") { STATE.presence = res[2].value; okCount++; }
+        if (res[4].status === "fulfilled" && res[4].value) {
+          var tvMap = res[4].value.tv_morning_by_user || (res[4].value.values && res[4].value.values.tv_morning_by_user) || {};
+          STATE.tvMorningAnne = tvMap.Anne !== undefined ? !!tvMap.Anne : true;
+          STATE.tvMorningLoaded = true;
+        }
         if (okCount > 0) {
           STATE.lastOkAt = Date.now();
           setBadge("", "Yhdistetty");
@@ -1329,6 +1389,29 @@
       var maxC = ilp.maxC != null ? Number(ilp.maxC) : 30;
       var nextC = Math.min(maxC, Math.round(Number(ilp.setC)) + 1);
       sendIlp({ setC: nextC }, "Asetetaan " + nextC + " °C…");
+    });
+
+    $("tvMorningToggle").addEventListener("change", function (ev) {
+      if (STATE.tvMorningBusy) return;
+      var nextVal = !!ev.target.checked;
+      var prevVal = STATE.tvMorningAnne;
+      STATE.tvMorningAnne = nextVal;
+      STATE.tvMorningBusy = true;
+      renderAll();
+      api("/settings", { tv_morning_user: "Anne", tv_morning_enabled: nextVal })
+        .then(function (r) {
+          var tvMap = (r && (r.tv_morning_by_user || (r.values && r.values.tv_morning_by_user))) || {};
+          STATE.tvMorningAnne = tvMap.Anne !== undefined ? !!tvMap.Anne : nextVal;
+          toast(STATE.tvMorningAnne ? "TV-aamutervehdys päällä (Anne)" : "TV-aamutervehdys pois päältä (Anne)", "ok");
+        })
+        .catch(function (e) {
+          STATE.tvMorningAnne = prevVal;
+          toast((e && e.message) || "Asetuksen tallennus epäonnistui", "err", 4000);
+        })
+        .finally(function () {
+          STATE.tvMorningBusy = false;
+          renderAll();
+        });
     });
 
     // ---- Boot ----

@@ -766,6 +766,7 @@
           <span class="stat-k">Ulkolämpötila</span>
           <span class="stat-v" id="valOutdoor">—</span>
           <span class="stat-s" id="subOutdoor">Piha</span>
+          <span id="valOfficial" style="display:block;margin-top:8px;font-size:20px;font-weight:700;color:inherit;line-height:1.3">Lentoasema: —</span>
         </div>
       </div>
     </section>
@@ -1063,6 +1064,28 @@
       99: "⛈️ Voimakas ukkonen"
     };
 
+
+    // ---- Virallinen lampotila: FMI Kuopio lentoasema (Rissala), fmisid 101570 ----
+    function fetchOfficial() {
+      var st = new Date(Date.now() - 3 * 3600 * 1000).toISOString().slice(0, 19) + "Z";
+      var url = "https://opendata.fmi.fi/wfs?service=WFS&version=2.0.0&request=getFeature&storedquery_id=fmi::observations::weather::simple&fmisid=101570&parameters=t2m&starttime=" + st;
+      return fetch(url).then(function (r) { return r.text(); }).then(function (x) {
+        var doc = new DOMParser().parseFromString(x, "application/xml");
+        var vals = doc.getElementsByTagNameNS("*", "ParameterValue");
+        var times = doc.getElementsByTagNameNS("*", "Time");
+        for (var i = vals.length - 1; i >= 0; i--) {
+          var v = parseFloat(vals[i].textContent);
+          if (!isNaN(v)) {
+            var t = new Date(times[i].textContent);
+            var hm = t.toLocaleTimeString("fi-FI", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Helsinki" });
+            $("valOfficial").textContent = "Lentoasema: " + v.toFixed(1).replace(".", ",") + " °C";
+            $("valOfficial").title = "Ilmatieteen laitos, Kuopio lentoasema, klo " + hm;
+            return;
+          }
+        }
+        $("valOfficial").textContent = "Lentoasema: ei tietoa";
+      }).catch(function () { $("valOfficial").textContent = "Lentoasema: ei tietoa"; });
+    }
     function fetchWeather(force) {
       if (!force && STATE.weather && Date.now() - STATE.weatherAt < WEATHER_MS) {
         return Promise.resolve();
@@ -1272,6 +1295,7 @@
         api("/status"),
         api("/presence"),
         fetchWeather(false),
+        fetchOfficial(),
         api("/alarm"),
         api("/cameras/privacy")
       ]).then(function (res) {

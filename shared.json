@@ -874,6 +874,45 @@
       "kind": "info",
       "place": "Espoo",
       "dateEnd": "2027-06-13"
+    },
+    {
+      "id": "info-kyyti-samuel-2026-12-22",
+      "who": "samuel",
+      "title": "Kyyti: Samuel Welhot Lippumäki 16.30–18.00 — kuski varmistamatta",
+      "date": "2026-12-22",
+      "start": "16:30",
+      "end": "18:00",
+      "place": "Lippumäki",
+      "kind": "info"
+    },
+    {
+      "id": "info-kyyti-mea-2026-12-22",
+      "who": "mea",
+      "title": "Kyyti: Mea valmennus 17.00 — kuski varmistamatta",
+      "date": "2026-12-22",
+      "start": "17:00",
+      "end": "17:45",
+      "kind": "info"
+    },
+    {
+      "id": "info-kyyti-ellen-2026-12-22",
+      "who": "ellen",
+      "title": "Kyyti: Ellen Ambrosia Kuopiohalli 17.00 — meidän vuoro, kuski varmistamatta",
+      "date": "2026-12-22",
+      "start": "17:00",
+      "place": "Kuopiohalli",
+      "kind": "info"
+    },
+    {
+      "id": "info-samuel-treeni-2026-12-24",
+      "who": "samuel",
+      "title": "Jouluaatto: Welhot-treeni 17.00–18.30 Puijonsarvi — toteutuminen varmistamatta",
+      "date": "2026-12-24",
+      "start": "17:00",
+      "end": "18:30",
+      "place": "Puijonsarven koulu",
+      "kind": "info",
+      "note": "myClub-kalenterissa yhä voimassa, peruutusta ei löytynyt."
     }
   ],
   "schoolLunch": {

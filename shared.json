@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797830609300,
+  "updated": 1797830789102,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -665,6 +665,26 @@
       "date": "2026-12-21",
       "start": "09:40",
       "end": "10:25",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-1mf5ttbnd34kdvhce5rj4t29hc",
+      "title": "Mea · Lukukauden päätöspäivä: joulukirkko 8.15, joulujuhla 10.00, koulu päättyy 14.00",
+      "date": "2026-12-22",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-qks8pjucbqg0t2hemvp1deg0r8",
+      "title": "Milla · viimeinen koulupäivä",
+      "date": "2026-12-22",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-_710k8gi28cqjgb9n71330b9k89330b9o852jgb9j88p38chn6osk6ha36g_20261222T150000Z",
+      "title": "Mea valmennus",
+      "date": "2026-12-22",
+      "start": "17:00",
+      "end": "17:45",
       "kind": "cal"
     },
     {

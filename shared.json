@@ -905,6 +905,96 @@
       "kind": "info",
       "place": "Espoo",
       "dateEnd": "2027-06-13"
+    },
+    {
+      "id": "info-joulu-tehtavat-2026-12-22",
+      "who": "perhe",
+      "title": "Ennen joulua: Samuel gripin vaihto · Jussi kauppa – juomat + ke aamupala",
+      "date": "2026-12-22",
+      "kind": "info"
+    },
+    {
+      "id": "info-joulu-tiina-2026-12-22",
+      "who": "perhe",
+      "title": "Tiina tulee 21.35",
+      "date": "2026-12-22",
+      "kind": "info",
+      "start": "21:35"
+    },
+    {
+      "id": "info-joulu-aamupala-2026-12-23",
+      "who": "perhe",
+      "title": "Mukava aamupala kotona",
+      "date": "2026-12-23",
+      "kind": "info"
+    },
+    {
+      "id": "info-joulu-puuro-2026-12-24",
+      "who": "perhe",
+      "title": "Puuro Seijalla",
+      "date": "2026-12-24",
+      "kind": "info",
+      "start": "09:30",
+      "end": "12:00"
+    },
+    {
+      "id": "info-joulu-lepo-2026-12-24",
+      "who": "perhe",
+      "title": "Valmistelua + lepo",
+      "date": "2026-12-24",
+      "kind": "info",
+      "start": "12:00",
+      "end": "15:00"
+    },
+    {
+      "id": "info-joulu-ruoka-2026-12-24",
+      "who": "perhe",
+      "title": "Jouluruoka + ulkoilu",
+      "date": "2026-12-24",
+      "kind": "info",
+      "start": "15:00",
+      "end": "17:00"
+    },
+    {
+      "id": "info-joulu-pukki-2026-12-24",
+      "who": "perhe",
+      "title": "Joulupukki + ilta meillä",
+      "date": "2026-12-24",
+      "kind": "info",
+      "start": "17:00"
+    },
+    {
+      "id": "info-joulu-sauna-2026-12-25",
+      "who": "perhe",
+      "title": "Aamu kotona · Seijalle saunomaan 12.00",
+      "date": "2026-12-25",
+      "kind": "info",
+      "start": "12:00"
+    },
+    {
+      "id": "info-joulu-syonti-2026-12-25",
+      "who": "perhe",
+      "title": "Syönti meillä illalla",
+      "date": "2026-12-25",
+      "kind": "info",
+      "start": "17:00"
+    },
+    {
+      "id": "info-joulu-siilinjarvi-2026-12-26",
+      "who": "perhe",
+      "title": "Siilinjärvelle",
+      "date": "2026-12-26",
+      "kind": "info",
+      "start": "12:00"
+    },
+    {
+      "id": "info-joulu-kalpa-2026-12-26",
+      "who": "perhe",
+      "title": "KalPa–HIFK: Jussi + Samppa",
+      "date": "2026-12-26",
+      "kind": "info",
+      "start": "17:00",
+      "place": "Olvi Areena"
     }
   ],
   "schoolLunch": {

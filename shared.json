@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797830789102,
+  "updated": 1797848458427,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -660,14 +660,6 @@
       "kind": "cal"
     },
     {
-      "id": "cal-v2i1ft1h84qf2oaghoqlmg042k",
-      "title": "Milla · FY Pistari 2",
-      "date": "2026-12-21",
-      "start": "09:40",
-      "end": "10:25",
-      "kind": "cal"
-    },
-    {
       "id": "cal-1mf5ttbnd34kdvhce5rj4t29hc",
       "title": "Mea · Lukukauden päätöspäivä: joulukirkko 8.15, joulujuhla 10.00, koulu päättyy 14.00",
       "date": "2026-12-22",
@@ -858,24 +850,6 @@
       "note": "Wilma 16.12. iltapäivä. Vaihtoehdot: to 7.1.2027 klo 14–15 (sekaryhmä) tai ti 12.1.2027 klo 15–16 (tytöt). Osallistuminen ilmoitetaan Wilma-viestillä liikunnanopettajalle. Puuttuvat uintikokeet laskevat liikunnan arvosanaa."
     },
     {
-      "id": "info-ambrosia-2027-03-19",
-      "who": "ellen",
-      "title": "Ambrosia leiri · Vierumäki",
-      "date": "2027-03-19",
-      "kind": "info",
-      "place": "Vierumäki",
-      "dateEnd": "2027-03-21"
-    },
-    {
-      "id": "info-ambrosia-2027-06-11",
-      "who": "ellen",
-      "title": "Ambrosia voimistelupäivät · Espoo",
-      "date": "2027-06-11",
-      "kind": "info",
-      "place": "Espoo",
-      "dateEnd": "2027-06-13"
-    },
-    {
       "id": "info-kyyti-samuel-2026-12-22",
       "who": "samuel",
       "title": "Kyyti: Samuel Welhot Lippumäki 16.30–18.00 — kuski varmistamatta",
@@ -913,6 +887,24 @@
       "place": "Puijonsarven koulu",
       "kind": "info",
       "note": "myClub-kalenterissa yhä voimassa, peruutusta ei löytynyt."
+    },
+    {
+      "id": "info-ambrosia-2027-03-19",
+      "who": "ellen",
+      "title": "Ambrosia leiri · Vierumäki",
+      "date": "2027-03-19",
+      "kind": "info",
+      "place": "Vierumäki",
+      "dateEnd": "2027-03-21"
+    },
+    {
+      "id": "info-ambrosia-2027-06-11",
+      "who": "ellen",
+      "title": "Ambrosia voimistelupäivät · Espoo",
+      "date": "2027-06-11",
+      "kind": "info",
+      "place": "Espoo",
+      "dateEnd": "2027-06-13"
     }
   ],
   "schoolLunch": {

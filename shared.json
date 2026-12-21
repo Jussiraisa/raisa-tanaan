@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797787590290,
+  "updated": 1797830609300,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -648,18 +648,6 @@
   "note": "Tee: maksa Welhot 20544 100 € · Milla TTNV-bussi 8.30 Kuopio-Halli (kotona n. 22) · ilmoita Samuel joukkuekuvaukseen ti 3.11 (koodi JRAPCSE4FD) · Riikka lähtee ma 15.00 → alkuviikon kyydit Jussilla.",
   "extras": [
     {
-      "id": "cal-i621llb0o443se87l8fd2ip59c",
-      "title": "Kysymys: tulisiko Aida meille leipomaan pipareita?",
-      "date": "2026-12-20",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-1212p2ejhddrad2bnvv8iu6ars",
-      "title": "Mummi meillä",
-      "date": "2026-12-20",
-      "kind": "cal"
-    },
-    {
       "id": "cal-1gjgl7gdj0pnsqkq6pgjnkadi8",
       "title": "Mea · Tunne- ja turvataitotunti klo 10.00 (koulupäivä päättyy viimeistään 14.00)",
       "date": "2026-12-21",
@@ -678,17 +666,6 @@
       "start": "09:40",
       "end": "10:25",
       "kind": "cal"
-    },
-    {
-      "id": "info-samuel-turnaus-2026-12-19",
-      "who": "samuel",
-      "title": "Welhot P9 turnaus Kuopio (Luola · kotiturnaus)",
-      "date": "2026-12-19",
-      "place": "Kuopio Luola",
-      "kind": "info",
-      "driver": "",
-      "status": "",
-      "note": "Perhe-kalenteri 8.00–17.00; nimenhuuto 9.00 alkaen. Kyyti auki."
     },
     {
       "id": "info-wilma-ellen-nerf-kerho-2027-01-11",
@@ -850,106 +827,6 @@
       "note": "Wilma 9.12. iltapäivä: Jynkänlahden koulun joulutiedote 2026. Aloitus lukkarin mukaisesti; joulukirkko klo 8.15 Kallaveden kirkossa (jos koulu alkaa myöhemmin, tullaan lukujärjestyksen mukaan). Joulujuhla klo 10.00, ruokailu juhlan jälkeen. Välitodistusten jako 13.45 kotiluokassa. Kaikilla koulupäivä päättyy klo 14.00."
     },
     {
-      "id": "info-mea-koulu-2026-12-18",
-      "who": "mea",
-      "title": "Mea koulu 8– (ainakin 10–11.45)",
-      "date": "2026-12-18",
-      "kind": "info",
-      "note": "Alkaa 8, loppuaika epävarma; ainakin 10–11.45. Riikka siirtää asiakasta. Mean viikkosuunnitelma (Jussi 13.12.2026)"
-    },
-    {
-      "id": "info-riikka-asiakas-2026-12-18",
-      "who": "riikka",
-      "title": "Riikka siirtää asiakasta",
-      "date": "2026-12-18",
-      "kind": "info",
-      "note": "Kellonaika ei tiedossa. Mean viikkosuunnitelma (Jussi 13.12.2026)"
-    },
-    {
-      "id": "info-riikka-pikkujoulut-2026-12-18",
-      "who": "riikka",
-      "title": "Riikka pikkujoulut 16.30–21.30",
-      "date": "2026-12-18",
-      "start": "16:30",
-      "end": "21:30",
-      "kind": "info",
-      "note": "Riikka ei kuskiksi illalla. Mean viikkosuunnitelma (Jussi 13.12.2026)"
-    },
-    {
-      "id": "info-mea-paattarit-2026-12-18",
-      "who": "mea",
-      "title": "Mea päättärit 18–20.30 · vienti Amanda · haku Julia",
-      "date": "2026-12-18",
-      "start": "18:00",
-      "end": "20:30",
-      "kind": "info",
-      "driver": "vienti Amanda · haku Julia (WA Lianna, vaihto 17.12.)",
-      "note": "WA Lianna kyytirinki to 17.12. 21.05 Reetta pyysi vaihtamaan perjantain viennin ja haun toisin päin, Elina 21.14: \"On. Voin viedä huomenna.\" → vienti Amanda (Elina), haku Julia. Päättärit vaihtuivat perjantaille (Tiina 13.12.). Riikka pikkujouluissa 16.30–21.30. Voimistelukalenterissa pe 18.12. klo 18–20.30 on 'Lianna Liiton testit' (BellaCenter).",
-      "status": "other"
-    },
-    {
-      "id": "info-riikka-padel-2026-12-19",
-      "who": "riikka",
-      "title": "Riikka padel 10.30–12",
-      "date": "2026-12-19",
-      "start": "10:30",
-      "end": "12:00",
-      "kind": "info",
-      "note": "Mean viikkosuunnitelma (Jussi 13.12.2026)"
-    },
-    {
-      "id": "info-riikka-padel-kisat-2026-12-20",
-      "who": "riikka",
-      "title": "Riikka padel-kisat 9.30–16",
-      "date": "2026-12-20",
-      "start": "09:30",
-      "end": "16:00",
-      "kind": "info",
-      "note": "Mean viikkosuunnitelma (Jussi 13.12.2026)"
-    },
-    {
-      "id": "info-mummi-meilla-2026-12-20",
-      "who": "perhe",
-      "title": "Mummi meillä",
-      "date": "2026-12-20",
-      "kind": "info",
-      "note": "Mean viikkosuunnitelma (Jussi 13.12.2026)"
-    },
-    {
-      "id": "info-aida-piparit-kysymys-2026-12-20",
-      "who": "perhe",
-      "title": "Kysymys: tulisiko Aida meille leipomaan pipareita?",
-      "date": "2026-12-20",
-      "kind": "info",
-      "note": "Muistiinpano, ei sovittu. Mean viikkosuunnitelma (Jussi 13.12.2026)"
-    },
-    {
-      "id": "info-kyyti-ellen-ambrosia-2026-12-18",
-      "who": "ellen",
-      "title": "Kyyti Ellen Ambrosia 16.00–18.30 Luola: kyyti varmistamatta",
-      "date": "2026-12-18",
-      "start": "16:00",
-      "end": "18:30",
-      "place": "Luola",
-      "kind": "info",
-      "driver": "varmistamatta",
-      "status": "",
-      "note": "Kyyti varmistamatta, kuskia ei arvattu. Jussilla YKK 17–18; Riikalla pikkujoulut (taululla 16.30–21.30), Riikka ei kuskiksi illalla. (Chief of Staff 14.12.)"
-    },
-    {
-      "id": "info-kyyti-milla-vivida-2026-12-18",
-      "who": "milla",
-      "title": "Kyyti Milla Vivida 18.00–20.30 BellaCenter: kyyti varmistamatta · YKK 17–18",
-      "date": "2026-12-18",
-      "start": "18:00",
-      "end": "20:30",
-      "place": "BellaCenter",
-      "kind": "info",
-      "driver": "varmistamatta",
-      "status": "",
-      "note": "Kyyti varmistamatta, kuskia ei arvattu. Jussilla YKK 17–18; Riikka pikkujouluissa 16.30–21.30, Riikka ei kuskiksi illalla. (Chief of Staff 14.12.)"
-    },
-    {
       "id": "info-wilma-mea-rastiuinti-2027-01-07",
       "who": "mea",
       "title": "Rästiuinti: to 7.1. klo 14–15 (sekaryhmä) tai ti 12.1. klo 15–16 (tytöt) – ilmoita liikunnanopettajalle Wilma-viestillä",
@@ -977,26 +854,6 @@
       "kind": "info",
       "place": "Espoo",
       "dateEnd": "2027-06-13"
-    },
-    {
-      "id": "sheet-mea-2026-12-18",
-      "who": "mea",
-      "title": "Lianna",
-      "date": "2026-12-18",
-      "start": "18:00",
-      "end": "20:30",
-      "place": "",
-      "kind": "treeni"
-    },
-    {
-      "id": "sheet-milla-2026-12-18",
-      "who": "milla",
-      "title": "Vivida",
-      "date": "2026-12-18",
-      "start": "18:00",
-      "end": "20:30",
-      "place": "BellaCenter",
-      "kind": "treeni"
     }
   ],
   "schoolLunch": {

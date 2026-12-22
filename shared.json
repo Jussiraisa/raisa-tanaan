@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797917353063,
+  "updated": 1797960490967,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -663,14 +663,6 @@
       "id": "cal-qks8pjucbqg0t2hemvp1deg0r8",
       "title": "Milla · viimeinen koulupäivä",
       "date": "2026-12-22",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-_710k8gi28cqjgb9n71330b9k89330b9o852jgb9j88p38chn6osk6ha36g_20261222T150000Z",
-      "title": "Mea valmennus",
-      "date": "2026-12-22",
-      "start": "17:00",
-      "end": "17:45",
       "kind": "cal"
     },
     {

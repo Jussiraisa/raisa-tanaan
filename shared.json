@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797916814216,
+  "updated": 1797917353063,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -648,6 +648,12 @@
   "note": "Tee: maksa Welhot 20544 100 € · Milla TTNV-bussi 8.30 Kuopio-Halli (kotona n. 22) · ilmoita Samuel joukkuekuvaukseen ti 3.11 (koodi JRAPCSE4FD) · Riikka lähtee ma 15.00 → alkuviikon kyydit Jussilla.",
   "extras": [
     {
+      "id": "cal-q84gml5df85a4icd9g5d587tjg",
+      "title": "Jouluvalmistelut: Samuelin gripin vaihto + Jussi kauppa (juomat, ke aamupala)",
+      "date": "2026-12-22",
+      "kind": "cal"
+    },
+    {
       "id": "cal-1mf5ttbnd34kdvhce5rj4t29hc",
       "title": "Mea · Lukukauden päätöspäivä: joulukirkko 8.15, joulujuhla 10.00, koulu päättyy 14.00",
       "date": "2026-12-22",
@@ -665,6 +671,27 @@
       "date": "2026-12-22",
       "start": "17:00",
       "end": "17:45",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-qfsfd4musd6pvhq0lbaeil6r28",
+      "title": "Tiina tulee",
+      "date": "2026-12-22",
+      "start": "21:35",
+      "end": "22:05",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-9jvq5k58feu9i6q9nigatoe2t4",
+      "title": "Joululoma 23.12.–6.1. (koulu alkaa to 7.1.)",
+      "date": "2026-12-23",
+      "dateEnd": "2027-01-06",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-nb2g17brndalt0qcg78qc57kkc",
+      "title": "Mukava aamupala kotona",
+      "date": "2026-12-23",
       "kind": "cal"
     },
     {

@@ -1,6 +1,6 @@
 {
   "timezone": "Europe/Helsinki",
-  "updated": "2026-12-21T05:50:24+02:00",
+  "updated": "2026-12-22T06:00:00+02:00",
   "schoolStarts": [
     {
       "who": "Ellen",
@@ -4869,6 +4869,22 @@
       "source": "gcal:voimistelu",
       "driver": "varmistamatta",
       "note": "Kyyti varmistamatta · YKK 17–18, Riikka pikkujouluissa 16.30–21.30"
+    },
+    {
+      "date": "2027-01-07",
+      "time": "14:00",
+      "who": "Mea",
+      "title": "Rästiuinti (sekaryhmä)",
+      "kind": "muu",
+      "source": "gcal:perhe"
+    },
+    {
+      "date": "2027-01-12",
+      "time": "15:00",
+      "who": "Mea",
+      "title": "Rästiuinti (tytöt)",
+      "kind": "muu",
+      "source": "gcal:perhe"
     }
   ],
   "schoolLunch": {
@@ -5016,6 +5032,13 @@
       "kind": "schoolOff",
       "where": "ei lukkaria",
       "note": "Wilma 11.11. ilta: to 19.11. työjärjestys tyhjä"
+    },
+    {
+      "who": "Riikka",
+      "from": "2027-01-20",
+      "to": "2027-01-20",
+      "where": "Oulu",
+      "note": "Älä ehdota Riikkaa kuskiksi tänä päivänä (gcal:perhe)"
     }
   ],
   "anniversaries": [
@@ -5546,6 +5569,13 @@
       "who": "Samuel",
       "title": "Vastaa Wilman tapahtumakutsuun",
       "needAction": true
+    },
+    {
+      "due": "2027-01-07",
+      "who": "Samuel",
+      "title": "Painotetun opetuksen haku Wilmassa DL",
+      "needAction": true,
+      "source": "gcal:perhe"
     }
   ],
   "whatsappAlerts": [],

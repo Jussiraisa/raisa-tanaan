@@ -995,6 +995,33 @@
       "kind": "info",
       "start": "17:00",
       "place": "Olvi Areena"
+    },
+    {
+      "id": "info-wilma-perhe-jaaurheilulauantai-2027-01-09",
+      "who": "perhe",
+      "title": "Jääurheilun liikuntalauantai 10.00–12.30",
+      "date": "2027-01-09",
+      "start": "10:00",
+      "end": "12:30",
+      "place": "Lippumäen jäähalli",
+      "kind": "info",
+      "note": "Wilma-tiedote 21.12. Jääkiekko, jääpallo, ringette, pikaluistelu, taitoluistelu ja vapaa luistelu. Ilmoittautumista ei mainita."
+    },
+    {
+      "id": "info-wilma-mea-rub3-sanakoe-2027-01-15",
+      "who": "mea",
+      "title": "RUB3 sanakoe, kappale 4 (ruotsi)",
+      "date": "2027-01-15",
+      "kind": "info",
+      "note": "Wilma 22.12. S. 122–123: lihavoidut sanat suomesta ruotsiin kaikkine muotoineen, muut ruotsista suomeen. Sanavihko palautetaan koetta edeltävällä tunnilla."
+    },
+    {
+      "id": "info-wilma-milla-talviliikuntapaiva-2027-01-15",
+      "who": "milla",
+      "title": "Talviliikunta- ja kulttuuripäivä, ei tavallisia tunteja",
+      "date": "2027-01-15",
+      "kind": "info",
+      "note": "Wilma 1.12. Tahkon laskettelupäivä 15 €, maksettava ennen 15.1., tai kaksi aktiviteettia Kuopion keskustassa."
     }
   ],
   "schoolLunch": {

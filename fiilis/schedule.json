@@ -5576,6 +5576,27 @@
       "title": "Painotetun opetuksen haku Wilmassa DL",
       "needAction": true,
       "source": "gcal:perhe"
+    },
+    {
+      "due": "2027-01-09",
+      "who": "perhe",
+      "title": "Jääurheilun liikuntalauantai 10.00–12.30, Lippumäki",
+      "needAction": false,
+      "source": "wilma:perhe"
+    },
+    {
+      "due": "2027-01-15",
+      "who": "Mea",
+      "title": "RUB3 sanakoe, kpl 4 (ruotsi)",
+      "needAction": false,
+      "source": "wilma:perhe"
+    },
+    {
+      "due": "2027-01-15",
+      "who": "Milla",
+      "title": "Talviliikuntapäivä: Tahko 15 € maksettava ennen 15.1. tai Kuopion keskusta",
+      "needAction": true,
+      "source": "wilma:perhe"
     }
   ],
   "whatsappAlerts": [],

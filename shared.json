@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1797960490967,
+  "updated": 1798003378266,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -648,32 +648,6 @@
   "note": "Tee: maksa Welhot 20544 100 € · Milla TTNV-bussi 8.30 Kuopio-Halli (kotona n. 22) · ilmoita Samuel joukkuekuvaukseen ti 3.11 (koodi JRAPCSE4FD) · Riikka lähtee ma 15.00 → alkuviikon kyydit Jussilla.",
   "extras": [
     {
-      "id": "cal-q84gml5df85a4icd9g5d587tjg",
-      "title": "Jouluvalmistelut: Samuelin gripin vaihto + Jussi kauppa (juomat, ke aamupala)",
-      "date": "2026-12-22",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-1mf5ttbnd34kdvhce5rj4t29hc",
-      "title": "Mea · Lukukauden päätöspäivä: joulukirkko 8.15, joulujuhla 10.00, koulu päättyy 14.00",
-      "date": "2026-12-22",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-qks8pjucbqg0t2hemvp1deg0r8",
-      "title": "Milla · viimeinen koulupäivä",
-      "date": "2026-12-22",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-qfsfd4musd6pvhq0lbaeil6r28",
-      "title": "Tiina tulee",
-      "date": "2026-12-22",
-      "start": "21:35",
-      "end": "22:05",
-      "kind": "cal"
-    },
-    {
       "id": "cal-9jvq5k58feu9i6q9nigatoe2t4",
       "title": "Joululoma 23.12.–6.1. (koulu alkaa to 7.1.)",
       "date": "2026-12-23",
@@ -803,22 +777,6 @@
       "note": "Wilma 1.12. Ei kellonaikaa."
     },
     {
-      "id": "info-wilma-milla-viimeinen-koulupaiva-2026-12-22",
-      "who": "milla",
-      "title": "Viimeinen koulupäivä — vastaa kyselyyn",
-      "date": "2026-12-22",
-      "kind": "info",
-      "note": "Wilma 7.12. ilta. Wilma 8.12. iltapäivä: vastaa kyselyyn lounaista ja osallistumisesta tunnustuksettomaan ohjelmaan. Vaihtoehdot: joulukirkko klo 9.00, ortodoksinen rukoushetki klo 9.00 tai korttelimuseo klo 9.15."
-    },
-    {
-      "id": "info-wilma-mea-lukukauden-paatospaiva-2026-12-22",
-      "who": "mea",
-      "title": "Lukukauden päätöspäivä: joulukirkko 8.15, joulujuhla 10.00, koulu päättyy 14.00",
-      "date": "2026-12-22",
-      "kind": "info",
-      "note": "Wilma 9.12. iltapäivä: Jynkänlahden koulun joulutiedote 2026. Aloitus lukkarin mukaisesti; joulukirkko klo 8.15 Kallaveden kirkossa (jos koulu alkaa myöhemmin, tullaan lukujärjestyksen mukaan). Joulujuhla klo 10.00, ruokailu juhlan jälkeen. Välitodistusten jako 13.45 kotiluokassa. Kaikilla koulupäivä päättyy klo 14.00."
-    },
-    {
       "id": "info-wilma-mea-rastiuinti-2027-01-07",
       "who": "mea",
       "title": "Rästiuinti: to 7.1. klo 14–15 (sekaryhmä) tai ti 12.1. klo 15–16 (tytöt) – ilmoita liikunnanopettajalle Wilma-viestillä",
@@ -830,34 +788,6 @@
       "note": "Wilma 16.12. iltapäivä. Vaihtoehdot: to 7.1.2027 klo 14–15 (sekaryhmä) tai ti 12.1.2027 klo 15–16 (tytöt). Osallistuminen ilmoitetaan Wilma-viestillä liikunnanopettajalle. Puuttuvat uintikokeet laskevat liikunnan arvosanaa."
     },
     {
-      "id": "info-kyyti-samuel-2026-12-22",
-      "who": "samuel",
-      "title": "Kyyti: Samuel Welhot Lippumäki 16.30–18.00 — kuski varmistamatta",
-      "date": "2026-12-22",
-      "start": "16:30",
-      "end": "18:00",
-      "place": "Lippumäki",
-      "kind": "info"
-    },
-    {
-      "id": "info-kyyti-mea-2026-12-22",
-      "who": "mea",
-      "title": "Kyyti: Mea valmennus 17.00 — kuski varmistamatta",
-      "date": "2026-12-22",
-      "start": "17:00",
-      "end": "17:45",
-      "kind": "info"
-    },
-    {
-      "id": "info-kyyti-ellen-2026-12-22",
-      "who": "ellen",
-      "title": "Kyyti: Ellen Ambrosia Kuopiohalli 17.00 — meidän vuoro, kuski varmistamatta",
-      "date": "2026-12-22",
-      "start": "17:00",
-      "place": "Kuopiohalli",
-      "kind": "info"
-    },
-    {
       "id": "info-samuel-treeni-2026-12-24",
       "who": "samuel",
       "title": "Jouluaatto: Welhot-treeni 17.00–18.30 Puijonsarvi — toteutuminen varmistamatta",
@@ -867,21 +797,6 @@
       "place": "Puijonsarven koulu",
       "kind": "info",
       "note": "myClub-kalenterissa yhä voimassa, peruutusta ei löytynyt."
-    },
-    {
-      "id": "info-joulu-tehtavat-2026-12-22",
-      "who": "perhe",
-      "title": "Ennen joulua: Samuel gripin vaihto · Jussi kauppa – juomat + ke aamupala",
-      "date": "2026-12-22",
-      "kind": "info"
-    },
-    {
-      "id": "info-joulu-tiina-2026-12-22",
-      "who": "perhe",
-      "title": "Tiina tulee 21.35",
-      "date": "2026-12-22",
-      "kind": "info",
-      "start": "21:35"
     },
     {
       "id": "info-joulu-aamupala-2026-12-23",

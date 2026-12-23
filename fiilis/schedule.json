@@ -1,6 +1,6 @@
 {
   "timezone": "Europe/Helsinki",
-  "updated": "2026-12-22T06:00:00+02:00",
+  "updated": "2026-12-23T06:00:00+02:00",
   "schoolStarts": [
     {
       "who": "Ellen",
@@ -5036,9 +5036,9 @@
     {
       "who": "Riikka",
       "from": "2027-01-20",
-      "to": "2027-01-20",
+      "to": "2027-01-23",
       "where": "Oulu",
-      "note": "Älä ehdota Riikkaa kuskiksi tänä päivänä (gcal:perhe)"
+      "note": "Älä ehdota Riikkaa kuskiksi näinä päivinä (gcal:perhe 20.–22.1., lisäksi 23.1. varmuudeksi)"
     }
   ],
   "anniversaries": [

@@ -781,6 +781,140 @@
     }
     body, .shell, .stage, .hero { transition: none; }
   }
+
+  /* ===== Festive Nordic Luxury Christmas Theme (23.–26.12.2026, auto-reverts 27.12.) ===== */
+  html.christmas-theme,
+  body.christmas-theme {
+    background: #113329 !important;
+    --bg: #113329;
+    --bg-soft: #174034;
+    --ink: #fbf6ec;
+    --ink-muted: rgba(251, 246, 236, 0.78);
+    --ink-faint: rgba(251, 246, 236, 0.48);
+    --accent: #e5c174;
+    --accent-soft: rgba(229, 193, 116, 0.2);
+    --glow: rgba(229, 193, 116, 0.24);
+    --pill: rgba(251, 246, 236, 0.09);
+    --pill-border: rgba(229, 193, 116, 0.28);
+    --vignette: rgba(8, 24, 19, 0.56);
+  }
+  body.christmas-theme[data-mode="evening"],
+  body.christmas-theme[data-mode="night"] {
+    background: #0d271f !important;
+    --bg: #0d271f;
+    --bg-soft: #13352a;
+    --ink: #f9f3e6;
+    --ink-muted: rgba(249, 243, 230, 0.76);
+    --ink-faint: rgba(249, 243, 230, 0.46);
+    --accent: #e8ca86;
+    --accent-soft: rgba(232, 202, 134, 0.22);
+    --glow: rgba(232, 202, 134, 0.2);
+  }
+  body.christmas-theme .stage {
+    background:
+      radial-gradient(ellipse 88% 42% at 50% -4%, rgba(229, 193, 116, 0.16), transparent 65%),
+      radial-gradient(ellipse 65% 36% at 92% 14%, rgba(176, 48, 69, 0.18), transparent 68%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
+  }
+  .xmas-badge {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    margin-bottom: 0.45rem;
+    padding: 0.34rem 0.85rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(166, 44, 64, 0.88), rgba(128, 30, 48, 0.92));
+    border: 1px solid rgba(232, 202, 134, 0.55);
+    color: #fff8eb;
+    font-family: var(--body);
+    font-size: clamp(0.88rem, 2.2vw, 1.05rem);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  }
+  body.christmas-theme .xmas-badge { display: inline-flex; }
+  .xmas-badge-dot {
+    width: 0.48rem; height: 0.48rem; border-radius: 50%;
+    background: #f0d28b;
+    box-shadow: 0 0 10px rgba(240, 210, 139, 0.85);
+    flex: none;
+  }
+  .xmas-menu-card {
+    display: none;
+    margin-top: 0.55rem;
+    padding: 0.7rem 0.95rem;
+    border-radius: 14px;
+    background: rgba(251, 246, 236, 0.075);
+    border: 1px solid rgba(229, 193, 116, 0.32);
+    border-left: 4px solid #c23b52;
+    color: var(--ink);
+  }
+  body.christmas-theme .xmas-menu-card.is-visible { display: block; }
+  .xmas-menu-title {
+    font-size: clamp(0.76rem, 1.8vw, 0.9rem);
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+    color: #e8ca86;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  .xmas-menu-body {
+    font-size: clamp(0.92rem, 2.2vw, 1.08rem);
+    line-height: 1.38;
+    color: #fbf6ec;
+  }
+  .xmas-menu-sub {
+    margin-top: 0.2rem;
+    font-size: clamp(0.8rem, 1.8vw, 0.92rem);
+    color: rgba(251, 246, 236, 0.72);
+  }
+  body.christmas-theme .today,
+  body.christmas-theme .week-wx,
+  body.christmas-theme .home-meals,
+  body.christmas-theme .month-cal,
+  body.christmas-theme .awaits {
+    border-color: rgba(229, 193, 116, 0.22);
+  }
+  body.christmas-theme .greeting h1 {
+    color: #fffaf0;
+    text-shadow: 0 2px 18px rgba(229, 193, 116, 0.18);
+  }
+  body.christmas-theme .clock {
+    color: #f6e4ba;
+  }
+  body.christmas-theme .today-item,
+  body.christmas-theme .hm-day.is-today,
+  body.christmas-theme .wx-day.is-today {
+    border-color: rgba(229, 193, 116, 0.34);
+  }
+  .xmas-snow {
+    display: none;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 50;
+  }
+  body.christmas-theme .xmas-snow { display: block; }
+  .xmas-flake {
+    position: absolute;
+    top: -12px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 252, 242, 0.85) 0%, rgba(255, 252, 242, 0) 72%);
+    opacity: 0;
+    animation: xmasFall var(--d, 18s) linear var(--dl, 0s) infinite;
+    will-change: transform, opacity;
+  }
+  @keyframes xmasFall {
+    0% { transform: translate3d(0, -10px, 0); opacity: 0; }
+    12% { opacity: var(--o, 0.42); }
+    85% { opacity: var(--o, 0.36); }
+    100% { transform: translate3d(var(--dx, 18px), 104vh, 0); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .xmas-snow, body.christmas-theme .xmas-snow { display: none !important; }
+  }
 </style>
 </head>
 <body data-mode="morning">
@@ -791,6 +925,7 @@
       <p>Räisä · Fiilis · v29</p>
     </div>
   </noscript>
+  <div class="xmas-snow" id="xmasSnow" aria-hidden="true"></div>
   <div class="shell"><div class="stage">
     <header class="meta">
       <div class="meta-left">
@@ -804,6 +939,7 @@
     </header>
 
     <section class="greeting">
+      <div class="xmas-badge" id="xmasBadge"><span class="xmas-badge-dot"></span><span id="xmasBadgeText">Hyvää joulua!</span></div>
       <h1 id="greetingTitle">Hyvää huomenta</h1>
       <p class="sub" id="greetingSub">Rauhassa tähän päivään.</p>
     </section>
@@ -822,6 +958,11 @@
         </div>
       </div>
       <p class="today-note" id="todayNote" hidden></p>
+      <div class="xmas-menu-card" id="xmasMenuCard" aria-label="Meidän jouluruoat">
+        <div class="xmas-menu-title">Meidän jouluruoat</div>
+        <div class="xmas-menu-body">Valmiit sushit (30 kpl, haettava erikseen) · Muikkutahna + ruisnapit · Savulohisalaatti · Uunikasvikset · Savulohi + kermaviili · Fazerin sininen -suklaajuustokakku</div>
+        <div class="xmas-menu-sub">S-kaupat-tilaus toimitettu 22.12.</div>
+      </div>
     </section>
 
     <figure class="hero" id="hero" aria-label="Muisto">
@@ -1686,6 +1827,79 @@
     renderToday(CONFIG.schedule);
   }
 
+
+  const XMAS_DAYS = {
+    "2026-12-23": { badge: "Aatonaatto · 23.12.", title: "Aatonaatto · Hyvää joulua!", sub: "Rauhallinen loman alku ja jouluruokien valmistelua.", showMenu: true },
+    "2026-12-24": { badge: "Jouluaatto · 24.12.", title: "Hyvää jouluaattoa!", sub: "Puuro Seijalla, jouluruoka, ulkoilu ja joulupukki.", showMenu: true },
+    "2026-12-25": { badge: "Joulupäivä · 25.12.", title: "Hyvää joulupäivää!", sub: "Rauhallinen aamu, sauna Seijalla ja ilta meillä.", showMenu: false },
+    "2026-12-26": { badge: "Tapaninpäivä · 26.12.", title: "Hyvää tapaninpäivää!", sub: "Siilinjärvelle ja illalla KalPa–HIFK.", showMenu: false }
+  };
+  let _lastXmasKey = null;
+  let _xmasSnowBuilt = false;
+
+  function getChristmasState(n) {
+    const p = getSearchParams();
+    const q = p.get("xmas");
+    const today = isoDate(n);
+    if (q === "0" || q === "false") return { active: false, key: "off" };
+    if (q === "1" || q === "true") {
+      const info = XMAS_DAYS[today] || XMAS_DAYS["2026-12-24"];
+      return { active: true, key: "on:" + (XMAS_DAYS[today] ? today : "preview"), info: info };
+    }
+    if (XMAS_DAYS[today]) {
+      return { active: true, key: "on:" + today, info: XMAS_DAYS[today] };
+    }
+    return { active: false, key: "off" };
+  }
+
+  function ensureXmasSnow() {
+    if (_xmasSnowBuilt) return;
+    const host = document.getElementById("xmasSnow");
+    if (!host) return;
+    _xmasSnowBuilt = true;
+    const specs = [
+      [6, 5, 19, -3, 14, 0.34], [14, 4, 24, -11, -12, 0.28], [22, 6, 17, -6, 18, 0.4],
+      [30, 4, 22, -14, -10, 0.3], [39, 5, 20, -2, 16, 0.36], [47, 7, 16, -9, -15, 0.38],
+      [55, 4, 25, -17, 12, 0.28], [63, 5, 18, -5, -14, 0.35], [71, 6, 21, -12, 16, 0.4],
+      [79, 4, 23, -8, -11, 0.3], [87, 5, 19, -15, 14, 0.36], [94, 6, 17, -4, -16, 0.38],
+      [11, 3, 27, -19, 10, 0.24], [27, 3, 26, -7, -9, 0.25], [44, 4, 24, -13, 13, 0.28],
+      [60, 3, 28, -21, -10, 0.24], [75, 4, 23, -10, 15, 0.3], [90, 3, 25, -16, -12, 0.26]
+    ];
+    host.innerHTML = specs.map(function (s) {
+      return '<span class="xmas-flake" style="left:' + s[0] + '%;width:' + s[1] + 'px;height:' + s[1] + 'px;--d:' + s[2] + 's;--dl:' + s[3] + 's;--dx:' + s[4] + 'px;--o:' + s[5] + '"></span>';
+    }).join("");
+  }
+
+  function syncChristmasTheme(n, mode) {
+    const st = getChristmasState(n);
+    if (st.key === _lastXmasKey) return st;
+    _lastXmasKey = st.key;
+    const htmlEl = document.documentElement;
+    const bodyEl = document.body;
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    const badgeText = document.getElementById("xmasBadgeText");
+    const menuCard = document.getElementById("xmasMenuCard");
+    if (st.active) {
+      htmlEl.classList.add("christmas-theme");
+      bodyEl.classList.add("christmas-theme");
+      ensureXmasSnow();
+      if (themeMeta) themeMeta.setAttribute("content", "#113329");
+      if (badgeText) badgeText.textContent = st.info.badge;
+      if (menuCard) menuCard.classList.toggle("is-visible", !!st.info.showMenu);
+      document.getElementById("greetingTitle").textContent = st.info.title;
+      document.getElementById("greetingSub").textContent = st.info.sub;
+    } else {
+      htmlEl.classList.remove("christmas-theme");
+      bodyEl.classList.remove("christmas-theme");
+      if (themeMeta) themeMeta.setAttribute("content", "#f6f0e4");
+      if (menuCard) menuCard.classList.remove("is-visible");
+      applyGreeting(mode);
+      renderToday(CONFIG.schedule);
+    }
+    scheduleFit();
+    return st;
+  }
+
   function tick() {
     const bootHint = document.getElementById("tvBootHint");
     if (bootHint && bootHint.parentNode) bootHint.parentNode.removeChild(bootHint);
@@ -1702,11 +1916,18 @@
       setWeatherHint();
       renderToday(CONFIG.schedule);
     }
+    syncChristmasTheme(n, mode);
     document.getElementById("season").textContent = CONFIG.seasons[seasonForMonth(n.m)];
     updateCountdowns();
   }
 
   function applyGreeting(mode) {
+    const xst = getChristmasState(nowInTZ());
+    if (xst.active) {
+      document.getElementById("greetingTitle").textContent = xst.info.title;
+      document.getElementById("greetingSub").textContent = xst.info.sub;
+      return;
+    }
     const g = CONFIG.greetings[mode];
     document.getElementById("greetingTitle").textContent = g.title;
     document.getElementById("greetingSub").textContent = g.sub;

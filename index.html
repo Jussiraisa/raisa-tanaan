@@ -552,9 +552,117 @@ label.f {
   .row3 { grid-template-columns: 1fr 1fr }
 }
 
+
+/* ===== Festive Nordic Luxury Christmas Theme (23.–26.12.2026, auto-reverts 27.12.) ===== */
+html.christmas-theme,
+html.christmas-theme:root {
+  --paper: #102f26;
+  --panel: #173d32;
+  --ink: #fbf6ec;
+  --ink2: #dfd5bf;
+  --ink3: #b8ae96;
+  --line: rgba(229, 193, 116, 0.26);
+  --hair: rgba(229, 193, 116, 0.2);
+  --accent: #e5c174;
+  --accent-soft: rgba(229, 193, 116, 0.16);
+  --gold: #e8ca86;
+}
+html.christmas-theme body {
+  background:
+    radial-gradient(ellipse 90% 38% at 50% -4%, rgba(229, 193, 116, 0.15), transparent 62%),
+    radial-gradient(ellipse 65% 30% at 92% 10%, rgba(176, 48, 69, 0.18), transparent 65%),
+    var(--paper);
+}
+html.christmas-theme .hero {
+  background: linear-gradient(155deg, #1b473a 0%, #14362c 100%);
+  border-color: rgba(229, 193, 116, 0.34);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+}
+html.christmas-theme .hero:before {
+  background: linear-gradient(180deg, #e8ca86, #b93349);
+}
+html.christmas-theme .card,
+html.christmas-theme .item,
+html.christmas-theme .famnote,
+html.christmas-theme .tom {
+  background: rgba(23, 61, 50, 0.92);
+  border-color: rgba(229, 193, 116, 0.24);
+}
+html.christmas-theme .date {
+  color: #fffaf0;
+}
+.xmas-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 0 0 16px;
+  padding: 11px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(162, 42, 62, 0.92), rgba(124, 28, 45, 0.95));
+  border: 1px solid rgba(232, 202, 134, 0.52);
+  color: #fff8eb;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+.xmas-banner-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: #f0d28b;
+  box-shadow: 0 0 10px rgba(240, 210, 139, 0.9);
+  flex: none;
+}
+.xmas-banner-title {
+  font-family: var(--serif);
+  font-size: 23px;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+}
+.xmas-banner-sub {
+  font-size: 13.5px;
+  color: rgba(255, 248, 235, 0.86);
+  margin-left: auto;
+}
+.xmas-menu {
+  margin: 14px 0 8px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(251, 246, 236, 0.07);
+  border: 1px solid rgba(229, 193, 116, 0.34);
+  border-left: 4px solid #c23b52;
+}
+.xmas-menu .lbl2 { margin-top: 0; color: #e8ca86; }
+.xmas-menu-items { font-size: 15px; line-height: 1.5; color: #fbf6ec; margin-top: 4px; }
+.xmas-menu-note { font-size: 13px; color: #dfd5bf; margin-top: 6px; }
+.xmas-snow {
+  display: none;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 40;
+}
+html.christmas-theme .xmas-snow { display: block; }
+.xmas-flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 252, 242, 0.82) 0%, rgba(255, 252, 242, 0) 72%);
+  opacity: 0;
+  animation: xmasFallIdx var(--d, 18s) linear var(--dl, 0s) infinite;
+  will-change: transform, opacity;
+}
+@keyframes xmasFallIdx {
+  0% { transform: translate3d(0, -10px, 0); opacity: 0; }
+  12% { opacity: var(--o, 0.38); }
+  85% { opacity: var(--o, 0.32); }
+  100% { transform: translate3d(var(--dx, 16px), 104vh, 0); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snow, html.christmas-theme .xmas-snow { display: none !important; }
+}
   </style>
 </head>
 <body>
+  <div class="xmas-snow" id="xmasSnow" aria-hidden="true"></div>
   <div id="app" class="wrap">
     <header class="rv">
       <div class="eyebrow">Räisän perhe</div>
@@ -1869,6 +1977,63 @@ label.f {
   }
 
 
+
+  const XMAS_DAYS = {
+    "2026-12-23": { title: "Aatonaatto · Hyvää joulua!", sub: "Ke 23.12. · Loma alkoi", showMenu: true },
+    "2026-12-24": { title: "Hyvää jouluaattoa!", sub: "To 24.12. · Jouluaatto", showMenu: true },
+    "2026-12-25": { title: "Hyvää joulupäivää!", sub: "Pe 25.12. · Joulupäivä", showMenu: false },
+    "2026-12-26": { title: "Hyvää tapaninpäivää!", sub: "La 26.12. · Tapaninpäivä", showMenu: false }
+  };
+  let _lastXmasKey = null;
+  let _xmasSnowBuilt = false;
+
+  function getChristmasState(iso) {
+    const q = new URLSearchParams(location.search).get("xmas");
+    if (q === "0" || q === "false") return { active: false, key: "off" };
+    if (q === "1" || q === "true") {
+      const info = XMAS_DAYS[iso] || XMAS_DAYS["2026-12-24"];
+      return { active: true, key: "on:" + (XMAS_DAYS[iso] ? iso : "preview"), info: info };
+    }
+    if (XMAS_DAYS[iso]) return { active: true, key: "on:" + iso, info: XMAS_DAYS[iso] };
+    return { active: false, key: "off" };
+  }
+
+  function ensureIndexXmasSnow() {
+    if (_xmasSnowBuilt) return;
+    const host = document.getElementById("xmasSnow");
+    if (!host) return;
+    _xmasSnowBuilt = true;
+    const specs = [
+      [8, 5, 19, -3, 14, 0.32], [18, 4, 24, -11, -12, 0.26], [29, 6, 17, -6, 16, 0.36],
+      [41, 4, 22, -14, -10, 0.28], [52, 5, 20, -2, 14, 0.34], [64, 6, 18, -9, -15, 0.36],
+      [75, 4, 25, -17, 12, 0.26], [86, 5, 19, -5, -14, 0.34], [93, 6, 21, -12, 14, 0.36],
+      [14, 3, 27, -19, 10, 0.22], [35, 3, 26, -7, -9, 0.24], [58, 4, 24, -13, 12, 0.26],
+      [79, 3, 28, -21, -10, 0.22], [90, 4, 23, -10, 14, 0.28]
+    ];
+    host.innerHTML = specs.map(function (s) {
+      return '<span class="xmas-flake" style="left:' + s[0] + '%;width:' + s[1] + 'px;height:' + s[1] + 'px;--d:' + s[2] + 's;--dl:' + s[3] + 's;--dx:' + s[4] + 'px;--o:' + s[5] + '"></span>';
+    }).join("");
+  }
+
+  function syncChristmasTheme(repaintIfChanged) {
+    const now = helsinkiNow();
+    const st = getChristmasState(now.iso);
+    const changed = _lastXmasKey !== null && _lastXmasKey !== st.key;
+    _lastXmasKey = st.key;
+    const htmlEl = document.documentElement;
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (st.active) {
+      htmlEl.classList.add("christmas-theme");
+      ensureIndexXmasSnow();
+      if (themeMeta) themeMeta.setAttribute("content", "#102f26");
+    } else {
+      htmlEl.classList.remove("christmas-theme");
+      if (themeMeta) themeMeta.setAttribute("content", "#0e6a61");
+    }
+    if (changed && repaintIfChanged) paint();
+    return st;
+  }
+
   function vacationActive(iso) {
     var v = store.vacation;
     if (!v || !v.from || !v.to) return false;
@@ -1923,12 +2088,21 @@ label.f {
       ? ""
       : ("<div class=\"lbl2\">Koulu · tunnit</div><div class=\"school\">" + schoolRows(tomDay.key) + "</div>");
 
-    return "<header class=\"rv\" style=\"animation-delay:.02s\">"
+    const xst = syncChristmasTheme(false);
+    const xmasBannerHtml = xst.active
+      ? "<div class=\"xmas-banner rv\" style=\"animation-delay:.01s\"><span class=\"xmas-banner-dot\"></span><span class=\"xmas-banner-title\">" + esc(xst.info.title) + "</span><span class=\"xmas-banner-sub\">" + esc(xst.info.sub) + "</span></div>"
+      : "";
+    const xmasMenuHtml = (xst.active && xst.info.showMenu)
+      ? "<div class=\"xmas-menu rv\" style=\"animation-delay:.11s\"><div class=\"lbl2\">Meidän jouluruoat</div><div class=\"xmas-menu-items\">Valmiit sushit (30 kpl, haettava erikseen) · Muikkutahna + ruisnapit · Savulohisalaatti · Uunikasvikset · Savulohi + kermaviili · Fazerin sininen -suklaajuustokakku</div><div class=\"xmas-menu-note\">S-kaupat-tilaus toimitettu 22.12.</div></div>"
+      : "";
+
+    return xmasBannerHtml + "<header class=\"rv\" style=\"animation-delay:.02s\">"
       + "<div class=\"eyebrow\">Räisän perhe · Viikko " + week + "</div>"
       + "<h1 class=\"date\">" + DAYS[now.wd].full + "<br>" + fmtDot(now.year, now.month, now.day) + "</h1>"
       + "<div class=\"weather\" id=\"wx\">" + wToday + "</div>"
       + "<div class=\"rule g\"></div></header>"
       + renderHero(now, todayEvents)
+      + xmasMenuHtml
       + familyNote()
       + tripBanner
       + espBanner
@@ -2605,6 +2779,8 @@ label.f {
       if (wx) wx.innerHTML = renderWeather("today");
       if (wx2) wx2.innerHTML = renderWeather("tomorrow");
     }
+    syncChristmasTheme(false);
+    setInterval(function () { syncChristmasTheme(true); }, 60000);
     setInterval(tickToday, 300000);
     setInterval(pullShared, 300000);
   }

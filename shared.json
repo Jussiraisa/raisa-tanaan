@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1798003710941,
+  "updated": 1798018136036,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -637,18 +637,19 @@
     "pe": ""
   },
   "dishes": {
-    "la": "Nacho-pelti",
+    "la": "Siilinjärvelle · KalPa–HIFK (Jussi + Samppa)",
     "su": "Hampparit (liha + Beyond)",
     "ma": "Lohikeitto",
     "ti": "Kana + riisi + kermakastike",
-    "ke": "Kalakeitto",
-    "to": "Tähteet",
-    "pe": "Katkarapukeitto + patongit"
+    "ke": "Aamupala kotona · jouluruokien valmistelua (valmiit sushit 30 kpl haettava erikseen)",
+    "to": "Puuro Seijalla · Joulupöytä: sushit 30 kpl, muikkutahna + ruisnapit, savulohisalaatti, uunikasvikset, savulohi + kermaviili, Fazerin sininen -suklaajuustokakku",
+    "pe": "Sauna Seijalla · illalla syönti meillä"
   },
-  "note": "Tee: maksa Welhot 20544 100 € · Milla TTNV-bussi 8.30 Kuopio-Halli (kotona n. 22) · ilmoita Samuel joukkuekuvaukseen ti 3.11 (koodi JRAPCSE4FD) · Riikka lähtee ma 15.00 → alkuviikon kyydit Jussilla.",
+  "note": "Hyvää joulua! Meidän jouluruoat: valmiit sushit 30 kpl (haettava erikseen), muikkutahna + ruisnapit, savulohisalaatti, uunikasvikset, savulohi + kermaviili, Fazerin sininen -suklaajuustokakku. S-kaupat-tilaus toimitettu 22.12.",
   "extras": [
     {
       "id": "cal-9jvq5k58feu9i6q9nigatoe2t4",
+      "who": "perhe",
       "title": "Joululoma 23.12.–6.1. (koulu alkaa to 7.1.)",
       "date": "2026-12-23",
       "dateEnd": "2027-01-06",
@@ -656,12 +657,22 @@
     },
     {
       "id": "cal-nb2g17brndalt0qcg78qc57kkc",
+      "who": "perhe",
       "title": "Mukava aamupala kotona",
       "date": "2026-12-23",
       "kind": "cal"
     },
     {
+      "id": "info-joulu-valmistelu-2026-12-23",
+      "who": "perhe",
+      "title": "Jouluruokien valmistelua · valmiit sushit (30 kpl) haettava erikseen",
+      "date": "2026-12-23",
+      "kind": "info",
+      "note": "Meidän jouluruoat: valmiit sushit 30 kpl (ostetaan erikseen), muikkutahna + ruisnapit, savulohisalaatti, uunikasvikset, savulohi + kermaviili, Fazerin sininen -suklaajuustokakku. S-kaupat-tilaus toimitettu 22.12."
+    },
+    {
       "id": "cal-tenrhtq7ilo22c3ph9klfnngvk",
+      "who": "perhe",
       "title": "Puurolle Seijan luokse",
       "date": "2026-12-24",
       "start": "09:30",
@@ -670,6 +681,7 @@
     },
     {
       "id": "cal-bh24v3hgbuh8hb8nmrqu4iqo20",
+      "who": "perhe",
       "title": "Valmistelua + lepo",
       "date": "2026-12-24",
       "start": "12:00",
@@ -678,19 +690,55 @@
     },
     {
       "id": "cal-7ss2h6p0svkt3rlf5b4or9okrs",
+      "who": "perhe",
       "title": "Jouluruokailu + ulkoilu",
       "date": "2026-12-24",
       "start": "15:00",
       "end": "17:00",
-      "kind": "cal"
+      "kind": "cal",
+      "note": "Meidän ruoat: valmiit sushit 30 kpl, muikkutahna + ruisnapit, savulohisalaatti, uunikasvikset, savulohi + kermaviili, Fazerin sininen -suklaajuustokakku"
     },
     {
       "id": "cal-8l2gtb1e925350vdqol5d2mnds",
+      "who": "perhe",
       "title": "Joulupukki ja jouluaattoilta meillä",
       "date": "2026-12-24",
       "start": "17:00",
       "end": "21:00",
       "kind": "cal"
+    },
+    {
+      "id": "info-joulu-sauna-2026-12-25",
+      "who": "perhe",
+      "title": "Seijalle saunomaan",
+      "date": "2026-12-25",
+      "start": "12:00",
+      "kind": "info"
+    },
+    {
+      "id": "info-joulu-syonti-2026-12-25",
+      "who": "perhe",
+      "title": "Illalla syönti meillä",
+      "date": "2026-12-25",
+      "start": "17:00",
+      "kind": "info"
+    },
+    {
+      "id": "info-joulu-siilinjarvi-2026-12-26",
+      "who": "perhe",
+      "title": "Siilinjärvelle",
+      "date": "2026-12-26",
+      "start": "12:00",
+      "kind": "info"
+    },
+    {
+      "id": "info-joulu-kalpa-2026-12-26",
+      "who": "perhe",
+      "title": "KalPa–HIFK (Jussi + Samppa)",
+      "date": "2026-12-26",
+      "start": "17:00",
+      "place": "Olvi Areena",
+      "kind": "info"
     },
     {
       "id": "info-wilma-ellen-nerf-kerho-2027-01-11",
@@ -820,92 +868,6 @@
       "note": "Wilma 16.12. iltapäivä. Vaihtoehdot: to 7.1.2027 klo 14–15 (sekaryhmä) tai ti 12.1.2027 klo 15–16 (tytöt). Osallistuminen ilmoitetaan Wilma-viestillä liikunnanopettajalle. Puuttuvat uintikokeet laskevat liikunnan arvosanaa."
     },
     {
-      "id": "info-samuel-treeni-2026-12-24",
-      "who": "samuel",
-      "title": "Jouluaatto: Welhot-treeni 17.00–18.30 Puijonsarvi — toteutuminen varmistamatta",
-      "date": "2026-12-24",
-      "start": "17:00",
-      "end": "18:30",
-      "place": "Puijonsarven koulu",
-      "kind": "info",
-      "note": "myClub-kalenterissa yhä voimassa, peruutusta ei löytynyt."
-    },
-    {
-      "id": "info-joulu-aamupala-2026-12-23",
-      "who": "perhe",
-      "title": "Mukava aamupala kotona",
-      "date": "2026-12-23",
-      "kind": "info"
-    },
-    {
-      "id": "info-joulu-puuro-2026-12-24",
-      "who": "perhe",
-      "title": "Puuro Seijalla",
-      "date": "2026-12-24",
-      "kind": "info",
-      "start": "09:30",
-      "end": "12:00"
-    },
-    {
-      "id": "info-joulu-lepo-2026-12-24",
-      "who": "perhe",
-      "title": "Valmistelua + lepo",
-      "date": "2026-12-24",
-      "kind": "info",
-      "start": "12:00",
-      "end": "15:00"
-    },
-    {
-      "id": "info-joulu-ruoka-2026-12-24",
-      "who": "perhe",
-      "title": "Jouluruoka + ulkoilu",
-      "date": "2026-12-24",
-      "kind": "info",
-      "start": "15:00",
-      "end": "17:00"
-    },
-    {
-      "id": "info-joulu-pukki-2026-12-24",
-      "who": "perhe",
-      "title": "Joulupukki + ilta meillä",
-      "date": "2026-12-24",
-      "kind": "info",
-      "start": "17:00"
-    },
-    {
-      "id": "info-joulu-sauna-2026-12-25",
-      "who": "perhe",
-      "title": "Aamu kotona · Seijalle saunomaan 12.00",
-      "date": "2026-12-25",
-      "kind": "info",
-      "start": "12:00"
-    },
-    {
-      "id": "info-joulu-syonti-2026-12-25",
-      "who": "perhe",
-      "title": "Syönti meillä illalla",
-      "date": "2026-12-25",
-      "kind": "info",
-      "start": "17:00"
-    },
-    {
-      "id": "info-joulu-siilinjarvi-2026-12-26",
-      "who": "perhe",
-      "title": "Siilinjärvelle",
-      "date": "2026-12-26",
-      "kind": "info",
-      "start": "12:00"
-    },
-    {
-      "id": "info-joulu-kalpa-2026-12-26",
-      "who": "perhe",
-      "title": "KalPa–HIFK: Jussi + Samppa",
-      "date": "2026-12-26",
-      "kind": "info",
-      "start": "17:00",
-      "place": "Olvi Areena"
-    },
-    {
       "id": "info-wilma-perhe-jaaurheilulauantai-2027-01-09",
       "who": "perhe",
       "title": "Jääurheilun liikuntalauantai 10.00–12.30",
@@ -952,16 +914,16 @@
     }
   ],
   "schoolLunch": {
-    "date": "2026-12-18",
-    "dish": "Jauhelihakastiketta + perunaa + punaisia kidneypapuja + porkkanaraastetta",
-    "veg": "tomaattista soijakastiketta + perunaa + punaisia kidneypapuja + porkkanaraastetta"
+    "date": "",
+    "dish": "",
+    "veg": ""
   },
   "vacation": {
-    "from": "2026-10-12",
-    "to": "2026-10-18",
+    "from": "2026-12-23",
+    "to": "2027-01-06",
     "hideSchool": true,
     "hideHobbies": false,
-    "label": "Syysloma vko 42"
+    "label": "Joululoma 23.12.–6.1."
   },
   "trip": {
     "today": "",
@@ -981,7 +943,9 @@
       "2026-09-27": "NTV-kisat peruttu (Jussi: ei kisoja)",
       "2026-10-09": "Ellen ei mene Ambrosiaan (Jussi 8.10.)",
       "2026-10-16": "Ellen ei treeneissä tällä viikolla (fiilis 14.10)",
-      "2026-12-02": "kyyti merkitty erikseen, varmistamatta"
+      "2026-12-02": "kyyti merkitty erikseen, varmistamatta",
+      "2026-12-23": "Joulutauko",
+      "2026-12-30": "Joulutauko"
     },
     "info-kkp-2026-09-25": {
       "id": "info-kkp-2026-09-25",
@@ -1008,7 +972,8 @@
     "info-wilma-perhe-vy-vuosikokous-2026-10-05": "Jussi 4.10: ei mennä",
     "samuel-sahly-ma": {
       "2026-10-12": "Welhot peruttu (syysloma)",
-      "2026-11-30": "ei osallistu (Lontoo), varmistamatta"
+      "2026-11-30": "ei osallistu (Lontoo), varmistamatta",
+      "2026-12-28": "Joulutauko"
     },
     "info-vivida-kisakallio-2026-10-17": {
       "id": "info-vivida-kisakallio-2026-10-17",
@@ -1018,7 +983,8 @@
     },
     "samuel-sahly-ti": {
       "2026-10-13": "WA Säbä 11.10: Samuel tiistain ainakin poissa treeneistä",
-      "2026-12-01": "ei osallistu (Lontoo), varmistamatta"
+      "2026-12-01": "ei osallistu (Lontoo), varmistamatta",
+      "2026-12-29": "Joulutauko"
     },
     "sheet-milla-2026-10-16": {
       "id": "sheet-milla-2026-10-16",
@@ -1041,7 +1007,9 @@
     "samuel-sahly": {
       "2026-11-12": "tänään erillisenä: Welhot 17–18.30, Riikka vie, Jussi hakee",
       "2026-12-03": "kyyti merkitty erikseen, varmistamatta",
-      "2026-12-17": "Welhot peruttu (WA Welhot P9 14.12. Topias: maanantain ja torstain treenit peruttu tällä viikolla)"
+      "2026-12-17": "Welhot peruttu (WA Welhot P9 14.12. Topias: maanantain ja torstain treenit peruttu tällä viikolla)",
+      "2026-12-24": "Joulutauko (peruttu Nimenhuudossa, seuraava treeni to 7.1.)",
+      "2026-12-31": "Joulutauko"
     },
     "cal-euec7dg7cvljjmesepl1d2or1c": "ei näytetä (ei osallistuta)",
     "cal-5onv0mil1gks8juc193ltm2o0c": "duplikaatti: info-wilma-ellen-ma7-koe-2026-11-23",
@@ -1089,7 +1057,9 @@
     },
     "ellen-ambrosia-pe": {
       "2026-11-27": "Lontoo-lähtö (koko perhe FR2345 HEL 23:40)",
-      "2026-12-04": "leiri Vierumäki (lähtö 09.00 Kuopio-hallin piha autolla); pe-treeni ei pidetä"
+      "2026-12-04": "leiri Vierumäki (lähtö 09.00 Kuopio-hallin piha autolla); pe-treeni ei pidetä",
+      "2026-12-25": "Joulupäivä (joulutauko)",
+      "2027-01-01": "Uudenvuodenpäivä (joulutauko)"
     },
     "sheet-mea-2026-11-28": {
       "2026-11-28": "Mea Lontoossa 27.11.–2.12."

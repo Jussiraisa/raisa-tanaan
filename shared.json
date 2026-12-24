@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1798089961605,
+  "updated": 1798107567157,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -652,14 +652,6 @@
       "title": "Joululoma 23.12.–6.1. (koulu alkaa to 7.1.)",
       "date": "2026-12-23",
       "dateEnd": "2027-01-06",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-tenrhtq7ilo22c3ph9klfnngvk",
-      "title": "Puurolle Seijan luokse",
-      "date": "2026-12-24",
-      "start": "09:30",
-      "end": "12:00",
       "kind": "cal"
     },
     {

@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1798025286720,
+  "updated": 1798089368403,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -655,12 +655,6 @@
       "kind": "cal"
     },
     {
-      "id": "cal-nb2g17brndalt0qcg78qc57kkc",
-      "title": "Mukava aamupala kotona",
-      "date": "2026-12-23",
-      "kind": "cal"
-    },
-    {
       "id": "cal-tenrhtq7ilo22c3ph9klfnngvk",
       "title": "Puurolle Seijan luokse",
       "date": "2026-12-24",
@@ -691,14 +685,6 @@
       "start": "17:00",
       "end": "21:00",
       "kind": "cal"
-    },
-    {
-      "id": "info-joulu-valmistelu-2026-12-23",
-      "who": "perhe",
-      "title": "Jouluruokien valmistelua · valmiit sushit (30 kpl) haettava erikseen",
-      "date": "2026-12-23",
-      "kind": "info",
-      "note": "Meidän jouluruoat: valmiit sushit 30 kpl (ostetaan erikseen), muikkutahna + ruisnapit, savulohisalaatti, uunikasvikset, savulohi + kermaviili, Fazerin sininen -suklaajuustokakku. S-kaupat-tilaus toimitettu 22.12."
     },
     {
       "id": "info-joulu-sauna-2026-12-25",

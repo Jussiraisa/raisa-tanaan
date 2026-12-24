@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1798089368403,
+  "updated": 1798089961605,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -684,6 +684,22 @@
       "date": "2026-12-24",
       "start": "17:00",
       "end": "21:00",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-qslvk4jol35398sq52c739enfc",
+      "title": "Seijalle saunomaan",
+      "date": "2026-12-25",
+      "start": "12:00",
+      "end": "15:00",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-e2qpatadi2nbj1d28jgdn9vjs4",
+      "title": "Syönti meillä",
+      "date": "2026-12-25",
+      "start": "17:00",
+      "end": "20:00",
       "kind": "cal"
     },
     {

@@ -1,6 +1,6 @@
 {
   "timezone": "Europe/Helsinki",
-  "updated": "2026-12-23T11:30:00+02:00",
+  "updated": "2026-12-24T06:00:00+02:00",
   "schoolStarts": [
     {
       "who": "Ellen",
@@ -482,6 +482,15 @@
       "source": "gcal:perhe"
     },
     {
+      "who": "Milla",
+      "title": "Milie ohjelma",
+      "kind": "muu",
+      "source": "ical:milla",
+      "date": "2026-12-27",
+      "time": "11:30",
+      "end": "12:30"
+    },
+    {
       "date": "2026-12-31",
       "who": "perhe",
       "title": "Uudenvuodenaatto",
@@ -688,6 +697,15 @@
       "date": "2027-03-11",
       "time": "08:00",
       "end": "09:00"
+    },
+    {
+      "who": "Milla",
+      "title": "Milie valmennus",
+      "kind": "muu",
+      "source": "ical:milla",
+      "date": "2027-03-16",
+      "time": "11:00",
+      "end": "12:00"
     },
     {
       "date": "2027-03-26",
@@ -1827,6 +1845,41 @@
       "to": "2027-01-23",
       "where": "Oulu",
       "note": "Älä ehdota Riikkaa kuskiksi näinä päivinä (gcal:perhe 20.–22.1., lisäksi 23.1. varmuudeksi)"
+    },
+    {
+      "who": "Riikka",
+      "from": "2027-02-24",
+      "to": "2027-02-27",
+      "where": "Oulu",
+      "note": "Älä ehdota Riikkaa kuskiksi näinä päivinä (gcal:perhe 24.–26.2., lisäksi 27.2. varmuudeksi)"
+    },
+    {
+      "who": "Riikka",
+      "from": "2027-03-31",
+      "to": "2027-04-03",
+      "where": "Oulu",
+      "note": "Älä ehdota Riikkaa kuskiksi näinä päivinä (gcal:perhe 31.3.–2.4., lisäksi 3.4. varmuudeksi)"
+    },
+    {
+      "who": "Riikka",
+      "from": "2027-04-21",
+      "to": "2027-04-24",
+      "where": "Oulu",
+      "note": "Älä ehdota Riikkaa kuskiksi näinä päivinä (gcal:perhe 21.–23.4., lisäksi 24.4. varmuudeksi)"
+    },
+    {
+      "who": "Riikka",
+      "from": "2027-05-18",
+      "to": "2027-05-22",
+      "where": "Oulu",
+      "note": "Älä ehdota Riikkaa kuskiksi näinä päivinä (gcal:perhe 18.–21.5., lisäksi 22.5. varmuudeksi)"
+    },
+    {
+      "who": "Riikka",
+      "from": "2027-06-09",
+      "to": "2027-06-12",
+      "where": "Oulu",
+      "note": "Älä ehdota Riikkaa kuskiksi näinä päivinä (gcal:perhe 9.–11.6., lisäksi 12.6. varmuudeksi)"
     }
   ],
   "anniversaries": [

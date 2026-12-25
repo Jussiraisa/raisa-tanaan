@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1798174564393,
+  "updated": 1798176494175,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -669,6 +669,23 @@
       "start": "17:00",
       "end": "20:00",
       "kind": "cal"
+    },
+    {
+      "id": "cal-b9frok70mlqnint69uhaqh45qc",
+      "title": "Siilinjärvelle",
+      "date": "2026-12-26",
+      "start": "12:00",
+      "end": "16:00",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-vmbmhm6sakfnpm0qc505ti076k",
+      "title": "KalPan peli (Jussi ja Samppa)",
+      "date": "2026-12-26",
+      "start": "17:00",
+      "end": "19:30",
+      "kind": "cal",
+      "place": "Olvi Areena, Kuopio"
     },
     {
       "id": "info-joulu-sauna-2026-12-25",

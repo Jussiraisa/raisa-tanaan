@@ -728,6 +728,32 @@
     .cal-names{display:flex;flex-wrap:wrap;gap:10px}
     .cal-msg{font-size:21px;font-weight:800;min-height:28px}
     .cal-msg.ok{color:#86efac}.cal-msg.err{color:#fca5a5}
+
+    /* 26.12.2026 MOK-132: Kuka käyttää? – iso, korkeakontrastinen nimivalitsin */
+    .who-overlay { position: fixed; inset: 0; z-index: 2000; background: #000; display: none; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 18px 14px; }
+    .who-overlay.open { display: flex; }
+    body.locked .who-overlay { display: none; }
+    .who-card { width: 100%; max-width: 560px; background: #000; color: #fff; text-align: center; }
+    .who-card h2 { font-size: 2.6rem; font-weight: 900; margin: 10px 0 6px; color: #fff; }
+    .who-card p { font-size: 1.3rem; font-weight: 700; color: #fff; margin: 0 0 18px; line-height: 1.35; }
+    .who-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .who-btn { min-height: 92px; font-size: 2.2rem; font-weight: 900; color: #000; background: #ffe14d; border: 4px solid #fff; border-radius: 20px; cursor: pointer; }
+    .who-btn:active, .who-btn:focus { background: #fff; outline: 4px solid #ffe14d; }
+    .who-other { display: none; margin-top: 16px; text-align: left; }
+    .who-other.open { display: block; }
+    .who-other label { display: block; font-size: 1.4rem; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .who-other input { width: 100%; box-sizing: border-box; min-height: 76px; font-size: 1.8rem; font-weight: 800; color: #000; background: #fff; border: 4px solid #ffe14d; border-radius: 16px; padding: 8px 14px; }
+    .who-save { width: 100%; margin-top: 12px; min-height: 84px; font-size: 2rem; font-weight: 900; color: #000; background: #4ade80; border: 4px solid #fff; border-radius: 20px; cursor: pointer; }
+    .who-skip { margin-top: 26px; min-height: 64px; width: 100%; font-size: 1.3rem; font-weight: 800; color: #fff; background: #000; border: 3px solid #fff; border-radius: 16px; cursor: pointer; }
+    .who-msg { min-height: 1.4em; font-size: 1.3rem; font-weight: 800; color: #fca5a5; margin-top: 10px; }
+    .who-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: #000; border: 3px solid #fff; border-radius: 18px; padding: 14px 16px; color: #fff; }
+    .who-row .who-now { font-size: 1.6rem; font-weight: 900; }
+    .who-row button { min-height: 68px; padding: 8px 26px; font-size: 1.5rem; font-weight: 900; color: #000; background: #ffe14d; border: 3px solid #fff; border-radius: 16px; cursor: pointer; }
+    .who-log { margin-top: 12px; }
+    .who-log summary { font-size: 1.3rem; font-weight: 800; color: #fff; cursor: pointer; padding: 10px 0; }
+    .who-log ul { list-style: none; padding: 0; margin: 6px 0 0; }
+    .who-log li { font-size: 1.2rem; font-weight: 700; color: #fff; background: #111; border-left: 6px solid #ffe14d; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; line-height: 1.35; }
+    .who-log li.bad { border-left-color: #f87171; }
   </style>
 </head>
 <body class="locked">
@@ -937,6 +963,17 @@
         </li>
       </ul>
     </section>
+    <section class="sec" aria-label="Kuka käyttää">
+      <div class="sec-head"><h2 class="sec-title">Kuka käyttää</h2></div>
+      <div class="who-row">
+        <span class="who-now" id="whoNow">Ei valittu</span>
+        <button type="button" id="whoChangeBtn">Vaihda</button>
+      </div>
+      <details class="who-log" id="whoLog">
+        <summary>Kuka painoi? Viimeisimmät ohjaukset</summary>
+        <ul id="whoLogList"><li>Avaa nähdäksesi lokin.</li></ul>
+      </details>
+    </section>
     </details>
   </div>
 
@@ -967,6 +1004,28 @@
 
   <div class="pf-modal" id="pfModal" role="dialog" aria-modal="true" aria-label="Valoprofiili">
     <div class="pf-card" id="pfCard"></div>
+  </div>
+
+
+  <div class="who-overlay" id="whoOverlay" role="dialog" aria-modal="true" aria-labelledby="whoTitle">
+    <div class="who-card">
+      <h2 id="whoTitle">Kuka käyttää?</h2>
+      <p>Valitse oma nimesi. Näin lokista näkee, kuka painoi nappia.</p>
+      <div class="who-grid">
+        <button type="button" class="who-btn" data-who="Jussi">Jussi</button>
+        <button type="button" class="who-btn" data-who="Riikka">Riikka</button>
+        <button type="button" class="who-btn" data-who="Anne">Anne</button>
+        <button type="button" class="who-btn" data-who="Martti">Martti</button>
+        <button type="button" class="who-btn" data-who="Muu" id="whoOtherBtn">Muu</button>
+      </div>
+      <div class="who-other" id="whoOther">
+        <label for="whoOtherInput">Kirjoita nimesi</label>
+        <input type="text" id="whoOtherInput" maxlength="32" autocomplete="off" autocapitalize="words">
+        <button type="button" class="who-save" id="whoSaveBtn">Tallenna</button>
+      </div>
+      <div class="who-msg" id="whoMsg" role="status"></div>
+      <button type="button" class="who-skip" id="whoSkipBtn">Ohita tällä kertaa</button>
+    </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1082,7 +1141,7 @@
         method: body ? "POST" : "GET",
         mode: "cors",
         cache: "no-store",
-        headers: { "Authorization": "Bearer " + s.token }
+        headers: whoHeaders({ "Authorization": "Bearer " + s.token })
       };
       if (body) {
         opts.headers["Content-Type"] = "application/json";
@@ -1101,6 +1160,106 @@
           return j;
         });
       });
+    }
+
+
+    // ---- 26.12.2026 MOK-132: kuka käyttää (localStorage mokki_actor) + laite ----
+    var LS_ACTOR = "mokki_actor";
+    var whoSkipped = false;
+    function actorRead() {
+      try { return (localStorage.getItem(LS_ACTOR) || "").trim(); } catch (e) { return ""; }
+    }
+    function actorSave(name) {
+      name = String(name || "").replace(/\s+/g, " ").trim().slice(0, 32);
+      try { if (name) localStorage.setItem(LS_ACTOR, name); } catch (e) {}
+      whoSkipped = false;
+      whoRenderNow();
+      return name;
+    }
+    function mokkiDevice() {
+      var ua = navigator.userAgent || "";
+      var touch = navigator.maxTouchPoints || 0;
+      if (/iPad/i.test(ua) || (/Macintosh/i.test(ua) && touch > 1)) return "iPad";
+      if (/iPhone|iPod/i.test(ua)) return "iPhone";
+      if (/Android/i.test(ua)) return "Android";
+      if (/Macintosh|Mac OS X/i.test(ua)) return "Mac";
+      return "Selain";
+    }
+    function whoHeaders(h) {
+      h = h || {};
+      var a = actorRead();
+      if (a) h["X-Mokki-Actor"] = encodeURIComponent(a);
+      h["X-Mokki-Device"] = mokkiDevice();
+      return h;
+    }
+    function whoRenderNow() {
+      var el = $("whoNow");
+      if (el) { var a = actorRead(); el.textContent = a ? ("Käyttäjä: " + a) : "Ei valittu"; }
+    }
+    function whoOpen() {
+      var ov = $("whoOverlay");
+      if (!ov) return;
+      $("whoOther").classList.remove("open");
+      $("whoOtherInput").value = "";
+      $("whoMsg").textContent = "";
+      ov.classList.add("open");
+    }
+    function whoClose() { var ov = $("whoOverlay"); if (ov) ov.classList.remove("open"); }
+    function whoMaybeAsk() {
+      if (document.body.classList.contains("locked")) return;
+      if (!actorRead() && !whoSkipped) whoOpen();
+    }
+    (function () {
+      var ov = $("whoOverlay");
+      if (!ov) return;
+      ov.querySelectorAll(".who-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var n = b.getAttribute("data-who");
+          if (n === "Muu") {
+            $("whoOther").classList.add("open");
+            setTimeout(function () { $("whoOtherInput").focus(); }, 60);
+            return;
+          }
+          actorSave(n);
+          whoClose();
+        });
+      });
+      function saveOther() {
+        var n = $("whoOtherInput").value.replace(/\s+/g, " ").trim();
+        if (!n) { $("whoMsg").textContent = "Kirjoita nimi ensin."; return; }
+        actorSave(n);
+        whoClose();
+      }
+      $("whoSaveBtn").addEventListener("click", saveOther);
+      $("whoOtherInput").addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); saveOther(); } });
+      $("whoSkipBtn").addEventListener("click", function () { whoSkipped = true; whoClose(); });
+      $("whoChangeBtn").addEventListener("click", whoOpen);
+      var log = $("whoLog");
+      if (log) log.addEventListener("toggle", function () { if (log.open) whoLogLoad(); });
+      whoRenderNow();
+      var _showWho = showApp;
+      showApp = function () { _showWho.apply(this, arguments); whoRenderNow(); setTimeout(whoMaybeAsk, 50); };
+      whoMaybeAsk();
+    })();
+
+    function whoLogLoad() {
+      var ul = $("whoLogList");
+      if (!ul) return;
+      ul.innerHTML = "<li>Haetaan…</li>";
+      api("/activity?n=15").then(function (j) {
+        var evs = (j && j.events) || [];
+        ul.innerHTML = "";
+        if (!evs.length) { ul.innerHTML = "<li>Ei vielä kirjattuja ohjauksia.</li>"; return; }
+        evs.forEach(function (e) {
+          var li = document.createElement("li");
+          if (e.ok === false) li.className = "bad";
+          var d = new Date(e.t);
+          var when = isNaN(d) ? "" : d.toLocaleString("fi-FI", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" });
+          var who = e.actor || (e.device ? ("nimi ei valittu, " + e.device) : "nimi ei valittu");
+          li.textContent = when + " · " + who + " · " + (e.name || "") + (e.ok === false ? " (ei onnistunut)" : "");
+          ul.appendChild(li);
+        });
+      }).catch(function () { ul.innerHTML = "<li>Lokia ei saatu haettua.</li>"; });
     }
 
     // ---- Weather (Open-Meteo, Valkeisentie 150, Siilinjärvi) ----
@@ -1485,7 +1644,7 @@
         method: "POST",
         mode: "cors",
         cache: "no-store",
-        headers: { "Content-Type": "application/json" },
+        headers: whoHeaders({ "Content-Type": "application/json" }),
         body: JSON.stringify({ password: pw, remember: remember })
       })
         .then(function (r) {
@@ -1517,7 +1676,7 @@
           method: "POST",
           mode: "cors",
           cache: "no-store",
-          headers: { "Authorization": "Bearer " + s.token }
+          headers: whoHeaders({ "Authorization": "Bearer " + s.token })
         }).catch(function () {});
       }
       sessClear();

@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1798211806964,
+  "updated": 1798260960531,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -655,14 +655,6 @@
       "kind": "cal"
     },
     {
-      "id": "cal-e2qpatadi2nbj1d28jgdn9vjs4",
-      "title": "Syönti meillä",
-      "date": "2026-12-25",
-      "start": "17:00",
-      "end": "20:00",
-      "kind": "cal"
-    },
-    {
       "id": "cal-b9frok70mlqnint69uhaqh45qc",
       "title": "Siilinjärvelle",
       "date": "2026-12-26",
@@ -678,22 +670,6 @@
       "end": "19:30",
       "kind": "cal",
       "place": "Olvi Areena, Kuopio"
-    },
-    {
-      "id": "info-joulu-sauna-2026-12-25",
-      "who": "perhe",
-      "title": "Seijalle saunomaan",
-      "date": "2026-12-25",
-      "start": "12:00",
-      "kind": "info"
-    },
-    {
-      "id": "info-joulu-syonti-2026-12-25",
-      "who": "perhe",
-      "title": "Illalla syönti meillä",
-      "date": "2026-12-25",
-      "start": "17:00",
-      "kind": "info"
     },
     {
       "id": "info-joulu-siilinjarvi-2026-12-26",

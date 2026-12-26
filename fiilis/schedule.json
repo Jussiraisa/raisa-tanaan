@@ -396,22 +396,6 @@
       "note": "koulut 23.12.–6.1. · koulu alkaa to 7.1."
     },
     {
-      "date": "2026-12-25",
-      "time": "12:00",
-      "who": "perhe",
-      "title": "Seijalle saunomaan",
-      "kind": "juhla",
-      "source": "gcal:perhe"
-    },
-    {
-      "date": "2026-12-25",
-      "time": "17:00",
-      "who": "perhe",
-      "title": "Illalla syönti meillä",
-      "kind": "juhla",
-      "source": "gcal:perhe"
-    },
-    {
       "date": "2026-12-26",
       "time": "12:00",
       "who": "perhe",

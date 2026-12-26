@@ -682,38 +682,50 @@
     .alarm-btn #alarmState { font-size: 2rem !important; }
     .alarm-btn.armed { background: #7f1d1d !important; border: 3px solid #f87171 !important; color: #fff; }
     .alarm-btn.disarmed { background: #14532d !important; border: 3px solid #4ade80 !important; color: #fff; }
-    .preheat-btn { width: 100%; margin-top: 14px; background: #7c2d12 !important; border: 3px solid #fb923c !important; color: #fff !important; }
-    .preheat-btn.is-active { background: #9a3412 !important; border-color: #fdba74 !important; }
+    .preheat-btn {
+      width: 100%; margin-top: 12px; min-height: 56px !important;
+      padding: 10px 4px !important;
+      background: transparent !important; border: 0 !important; border-radius: 0;
+      color: #d6dee4 !important; box-shadow: none !important;
+      flex-direction: row !important; align-items: center; justify-content: space-between;
+      font-weight: 600 !important;
+    }
+    .preheat-btn span { font-size: 1.15rem !important; font-weight: 600 !important; letter-spacing: 0.01em; }
+    .preheat-btn small { display: none !important; }
+    .preheat-btn::after { content: "›"; font-size: 1.4rem; color: #9aa8b0; font-weight: 400; }
+    .preheat-btn.is-active { color: #f3cf95 !important; }
     .preheat-banner {
-      margin-top: 14px; padding: 18px; border-radius: 18px;
-      background: #431407; border: 3px solid #fb923c; color: #fff;
-      display: flex; flex-direction: column; gap: 14px;
+      margin-top: 2px; padding: 4px 4px 8px;
+      background: transparent; border: 0; color: #d6dee4;
+      display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px;
     }
     .preheat-banner[hidden] { display: none; }
-    .preheat-banner-text { display: flex; flex-direction: column; gap: 6px; }
-    .preheat-banner-text strong { font-size: 1.45rem; line-height: 1.25; color: #ffedd5; }
-    .preheat-banner-text span { font-size: 1.15rem; line-height: 1.35; color: #fde68a; font-weight: 700; }
+    .preheat-banner-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .preheat-banner-text strong { font-size: 1.05rem; line-height: 1.3; color: #f3cf95; font-weight: 600; }
+    .preheat-banner-text span { font-size: 0.98rem; line-height: 1.3; color: #c5d0d6; font-weight: 500; }
     .preheat-cancel-btn {
-      width: 100%; min-height: 70px !important; font-size: 1.35rem !important;
-      background: #7f1d1d !important; border: 3px solid #f87171 !important; color: #fff !important;
+      width: auto !important; min-height: 44px !important; padding: 6px 0 !important;
+      font-size: 1.02rem !important; font-weight: 600 !important;
+      background: transparent !important; border: 0 !important; color: #d6dee4 !important;
+      text-decoration: underline; text-underline-offset: 3px;
     }
-    .ph-card { width: 100%; max-width: 460px; max-height: 92dvh; overflow-y: auto; background: #0B161B; color: #F8F5EC; border: 2px solid #fb923c; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 24px 64px rgba(0,0,0,.65); }
-    .ph-card h3 { margin: 0; font-size: 1.85rem; font-weight: 800; color: #fff; }
+    .ph-card { width: 100%; max-width: 460px; max-height: 92dvh; overflow-y: auto; background: #0B161B; color: #F8F5EC; border: 1px solid rgba(255,255,255,.14); border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 24px 64px rgba(0,0,0,.65); }
+    .ph-card h3 { margin: 0; font-size: 1.55rem; font-weight: 600; color: #f8f5ec; }
     .ph-badge {
-      padding: 14px 16px; border-radius: 16px;
-      background: #14532d; border: 2px solid #4ade80; color: #fff;
-      font-size: 1.2rem; font-weight: 800; line-height: 1.35;
+      padding: 0; border-radius: 0;
+      background: transparent; border: 0; color: #d6dee4;
+      font-size: 1.05rem; font-weight: 500; line-height: 1.4;
     }
-    .ph-badge small { display: block; margin-top: 4px; font-size: 1rem; font-weight: 600; color: #dcfce7; }
+    .ph-badge small { display: block; margin-top: 4px; font-size: 0.98rem; font-weight: 500; color: #b7c3c9; }
     .ph-quick { display: flex; flex-direction: column; gap: 12px; }
     .ph-opt-btn {
-      width: 100%; min-height: 72px; padding: 14px 18px; border-radius: 16px;
-      background: #1e293b; border: 2px solid #fb923c; color: #fff;
-      font-size: 1.35rem; font-weight: 800; text-align: left; cursor: pointer;
+      width: 100%; min-height: 64px; padding: 12px 16px; border-radius: 16px;
+      background: #19272c; border: 1px solid #38464b; color: #f8f5ec;
+      font-size: 1.2rem; font-weight: 600; text-align: left; cursor: pointer;
       display: flex; flex-direction: column; gap: 2px;
     }
-    .ph-opt-btn.primary { background: #9a3412; border-color: #fdba74; }
-    .ph-opt-btn small { font-size: 1rem; font-weight: 600; color: #fed7aa; }
+    .ph-opt-btn.primary { background: #19272c; border-color: #f3cf95; }
+    .ph-opt-btn small { font-size: 0.98rem; font-weight: 500; color: #b7c3c9; }
     .ph-custom {
       padding: 16px; border-radius: 16px; background: #111c22; border: 1px solid rgba(255,255,255,.18);
       display: flex; flex-direction: column; gap: 12px;
@@ -854,15 +866,15 @@
         </button>
       </div>
       <button class="big-btn preheat-btn" id="btnPreheat" type="button">
-        <span>🔥 Esilämmitys</span>
-        <small>Lämmitys päälle · 🛡️ hälytykset pysyvät päällä</small>
+        <span>Esilämmitys</span>
+        <small>Lämmitys päälle · hälytykset pysyvät päällä</small>
       </button>
       <div class="preheat-banner" id="preheatBanner" hidden>
         <div class="preheat-banner-text">
-          <strong id="preheatBannerTitle">🔥 Esilämmitys</strong>
-          <span id="preheatBannerSub">🛡️ Hälytykset pysyvät päällä</span>
+          <strong id="preheatBannerTitle">Esilämmitys</strong>
+          <span id="preheatBannerSub">Hälytykset pysyvät päällä</span>
         </div>
-        <button class="big-btn preheat-cancel-btn" id="btnPreheatCancel" type="button">✕ Peruuta esilämmitys</button>
+        <button class="big-btn preheat-cancel-btn" id="btnPreheatCancel" type="button">Peruuta</button>
       </div>
     </section>
 
@@ -1066,22 +1078,22 @@
 
   <div class="pf-modal" id="preheatModal" role="dialog" aria-modal="true" aria-labelledby="phTitle">
     <div class="ph-card">
-      <h3 id="phTitle">🔥 Esilämmitys</h3>
+      <h3 id="phTitle">Esilämmitys</h3>
       <div class="ph-badge">
-        🛡️ Hälytykset pysyvät päällä
+        Hälytykset pysyvät päällä
         <small>Lämmitys ja lämmin vesi menevät Kotona-asetukselle. Valot eivät syty ja kameravalvonta pysyy päällä.</small>
       </div>
       <div class="ph-quick">
         <button type="button" class="ph-opt-btn primary" id="phNowBtn">
-          🔥 Lämmitä heti
+          Lämmitä heti
           <small>Lämmitys päälle nyt · hälytykset päällä</small>
         </button>
         <button type="button" class="ph-opt-btn" id="phTomorrow12Btn">
-          ☀️ Huomenna klo 12
+          Huomenna klo 12
           <small>Alkaa automaattisesti 6 h ennen saapumista</small>
         </button>
         <button type="button" class="ph-opt-btn" id="phEvening18Btn">
-          <span id="phEvening18Lbl">🌆 Tänään klo 18</span>
+          <span id="phEvening18Lbl">Tänään klo 18</span>
           <small>Alkaa automaattisesti 6 h ennen saapumista</small>
         </button>
       </div>
@@ -1092,7 +1104,7 @@
           <input type="time" id="phTime" class="ph-input" value="12:00" aria-label="Saapumiskellonaika" />
         </div>
         <button type="button" class="ph-opt-btn" id="phCustomBtn">
-          ⏰ Ajasta esilämmitys
+          Ajasta esilämmitys
           <small>Alkaa 6 h ennen valittua aikaa (tai heti)</small>
         </button>
       </div>
@@ -1668,11 +1680,11 @@
         btn.classList.add("is-active");
         banner.hidden = false;
         if (ph.status === "active") {
-          $("preheatBannerTitle").textContent = "🔥 Esilämmitys PÄÄLLÄ" + (ph.arrivalAt ? " (saapuminen " + fmtPreheatTime(ph.arrivalAt) + ")" : "");
-          $("preheatBannerSub").textContent = "🛡️ Hälytykset ja kameravalvonta päällä · Valot ennallaan";
+          $("preheatBannerTitle").textContent = "Esilämmitys päällä" + (ph.arrivalAt ? " (saapuminen " + fmtPreheatTime(ph.arrivalAt) + ")" : "");
+          $("preheatBannerSub").textContent = "Hälytykset pysyvät päällä";
         } else {
-          $("preheatBannerTitle").textContent = "🔥 Esilämmitys ajastettu: " + fmtPreheatTime(ph.arrivalAt);
-          $("preheatBannerSub").textContent = "Alkaa automaattisesti " + fmtPreheatTime(ph.startAt) + " · 🛡️ Hälytykset päällä";
+          $("preheatBannerTitle").textContent = "Ajastettu: " + fmtPreheatTime(ph.arrivalAt);
+          $("preheatBannerSub").textContent = "Alkaa automaattisesti " + fmtPreheatTime(ph.startAt) + " · hälytykset päällä";
         }
       } else {
         btn.classList.remove("is-active");
@@ -1689,7 +1701,7 @@
       var tom = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 12, 0, 0, 0);
       var eve = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 18, 0, 0, 0);
       var eveIsTom = eve.getTime() <= now.getTime() + 15 * 60000;
-      $("phEvening18Lbl").textContent = eveIsTom ? "🌙 Huomenna klo 18" : "🌆 Tänään klo 18";
+      $("phEvening18Lbl").textContent = eveIsTom ? "Huomenna klo 18" : "Tänään klo 18";
       $("phDate").value = localDateStr(tom);
       $("phTime").value = "12:00";
       $("preheatModal").classList.add("open");

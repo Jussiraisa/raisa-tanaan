@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1798266723860,
+  "updated": 1798305604048,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -652,14 +652,6 @@
       "title": "Joululoma 23.12.–6.1. (koulu alkaa to 7.1.)",
       "date": "2026-12-23",
       "dateEnd": "2027-01-06",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-b9frok70mlqnint69uhaqh45qc",
-      "title": "Siilinjärvelle",
-      "date": "2026-12-26",
-      "start": "12:00",
-      "end": "16:00",
       "kind": "cal"
     },
     {

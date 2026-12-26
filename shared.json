@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1798262827839,
+  "updated": 1798266723860,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -645,7 +645,7 @@
     "to": "Puuro Seijalla · Joulupöytä: sushit 30 kpl, muikkutahna + ruisnapit, savulohisalaatti, uunikasvikset, savulohi + kermaviili, Fazerin sininen -suklaajuustokakku",
     "pe": "Sauna Seijalla · illalla syönti meillä"
   },
-  "note": "Hyvää joulua! Meidän jouluruoat: valmiit sushit 30 kpl (haettava erikseen), muikkutahna + ruisnapit, savulohisalaatti, uunikasvikset, savulohi + kermaviili, Fazerin sininen -suklaajuustokakku. S-kaupat-tilaus toimitettu 22.12.",
+  "note": "Tee: tarkista Welhot 100 € ja Mehiläinen 97,36 € · Samuelin painotetun opetuksen haku DL to 7.1. · Ambrosian vanhempainilta ma 11.1. klo 17.15",
   "extras": [
     {
       "id": "cal-9jvq5k58feu9i6q9nigatoe2t4",
@@ -867,6 +867,17 @@
       "kind": "info",
       "place": "Espoo",
       "dateEnd": "2027-06-13"
+    },
+    {
+      "id": "info-ambrosia-vanhempainilta-2027-01-11",
+      "who": "ellen",
+      "title": "Ambrosian kevätkauden vanhempainilta 17.15–18.15",
+      "date": "2027-01-11",
+      "start": "17:15",
+      "end": "18:15",
+      "place": "Kuopiohalli, Kokoshuone 1, Opistotie 4",
+      "kind": "info",
+      "note": "WhatsApp Ambrosia Info 23.12. Tiia Miettinen. Leirit, kisat ja varainhankinta."
     }
   ],
   "schoolLunch": {

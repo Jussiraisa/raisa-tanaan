@@ -1,6 +1,6 @@
 {
   "timezone": "Europe/Helsinki",
-  "updated": "2026-12-27T05:50:00+02:00",
+  "updated": "2026-12-27T06:31:25+02:00",
   "schoolStarts": [
     {
       "who": "Ellen",
@@ -394,23 +394,6 @@
       "endDate": "2027-01-06",
       "source": "kuopio.fi",
       "note": "koulut 23.12.–6.1. · koulu alkaa to 7.1."
-    },
-    {
-      "date": "2026-12-26",
-      "time": "12:00",
-      "who": "perhe",
-      "title": "Siilinjärvelle",
-      "kind": "juhla",
-      "source": "gcal:perhe"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "17:00",
-      "who": "Jussi + Samppa",
-      "title": "KalPa–HIFK",
-      "place": "Olvi Areena",
-      "kind": "muu",
-      "source": "gcal:perhe"
     },
     {
       "who": "Milla",
@@ -2698,12 +2681,7 @@
     "2026-12-10": "Tortilloja + meksikolaista kastiketta",
     "2026-12-11": "Tonnikalalasagnettea (kasvis: pinaattista linssi-pastavuokaa)"
   },
-  "homeMeals": {
-    "2026-12-23": "Aamupala kotona · jouluruokien valmistelua (valmiit sushit 30 kpl haettava erikseen)",
-    "2026-12-24": "Puuro Seijalla · Joulupöytä: sushit 30 kpl, muikkutahna + ruisnapit, savulohisalaatti, uunikasvikset, savulohi + kermaviili, Fazerin sininen -suklaajuustokakku",
-    "2026-12-25": "Sauna Seijalla · illalla syönti meillä",
-    "2026-12-26": "Siilinjärvelle · KalPa–HIFK"
-  },
+  "homeMeals": {},
   "absences": [
     {
       "who": "Riikka",
@@ -2927,12 +2905,6 @@
     "samuel_welhot": "https://welhot2018.nimenhuuto.com/"
   },
   "expectations": [
-    {
-      "start": "2026-12-23",
-      "end": "2026-12-26",
-      "label": "Joulu · 23.–26.12.",
-      "menu": "Meidän jouluruoat: valmiit sushit 30 kpl (ostetaan erikseen), muikkutahna + ruisnapit, savulohisalaatti, uunikasvikset, savulohi + kermaviili, Fazerin sininen -suklaajuustokakku · S-kaupat toimitettu 22.12."
-    },
     {
       "start": "2026-12-23",
       "end": "2027-01-06",

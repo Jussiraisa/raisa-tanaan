@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1798305604048,
+  "updated": 1798345885162,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -637,13 +637,13 @@
     "pe": ""
   },
   "dishes": {
-    "la": "Siilinjärvelle · KalPa–HIFK (Jussi + Samppa)",
+    "la": "Nacho-pelti",
     "su": "Hampparit (liha + Beyond)",
     "ma": "Lohikeitto",
     "ti": "Kana + riisi + kermakastike",
-    "ke": "Aamupala kotona · jouluruokien valmistelua (valmiit sushit 30 kpl haettava erikseen)",
-    "to": "Puuro Seijalla · Joulupöytä: sushit 30 kpl, muikkutahna + ruisnapit, savulohisalaatti, uunikasvikset, savulohi + kermaviili, Fazerin sininen -suklaajuustokakku",
-    "pe": "Sauna Seijalla · illalla syönti meillä"
+    "ke": "Kalakeitto",
+    "to": "Tähteet",
+    "pe": "Katkarapukeitto + patongit"
   },
   "note": "Tee: tarkista Welhot 100 € ja Mehiläinen 97,36 € · Samuelin painotetun opetuksen haku DL to 7.1. · Ambrosian vanhempainilta ma 11.1. klo 17.15",
   "extras": [
@@ -655,38 +655,12 @@
       "kind": "cal"
     },
     {
-      "id": "cal-vmbmhm6sakfnpm0qc505ti076k",
-      "title": "KalPan peli (Jussi ja Samppa)",
-      "date": "2026-12-26",
-      "start": "17:00",
-      "end": "19:30",
-      "kind": "cal",
-      "place": "Olvi Areena, Kuopio"
-    },
-    {
       "id": "cal-ge7khu7jcr1k4kannsp6p3oufc_20261227T073000Z",
       "title": "Milla · valmennus",
       "date": "2026-12-27",
       "start": "09:30",
       "end": "11:30",
       "kind": "cal"
-    },
-    {
-      "id": "info-joulu-siilinjarvi-2026-12-26",
-      "who": "perhe",
-      "title": "Siilinjärvelle",
-      "date": "2026-12-26",
-      "start": "12:00",
-      "kind": "info"
-    },
-    {
-      "id": "info-joulu-kalpa-2026-12-26",
-      "who": "perhe",
-      "title": "KalPa–HIFK (Jussi + Samppa)",
-      "date": "2026-12-26",
-      "start": "17:00",
-      "place": "Olvi Areena",
-      "kind": "info"
     },
     {
       "id": "info-wilma-ellen-nerf-kerho-2027-01-11",

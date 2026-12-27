@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1798345885162,
+  "updated": 1798370521760,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -652,14 +652,6 @@
       "title": "Joululoma 23.12.–6.1. (koulu alkaa to 7.1.)",
       "date": "2026-12-23",
       "dateEnd": "2027-01-06",
-      "kind": "cal"
-    },
-    {
-      "id": "cal-ge7khu7jcr1k4kannsp6p3oufc_20261227T073000Z",
-      "title": "Milla · valmennus",
-      "date": "2026-12-27",
-      "start": "09:30",
-      "end": "11:30",
       "kind": "cal"
     },
     {

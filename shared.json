@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1798370521760,
+  "updated": 1798435112262,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -825,17 +825,6 @@
       "kind": "info",
       "place": "Espoo",
       "dateEnd": "2027-06-13"
-    },
-    {
-      "id": "info-ambrosia-vanhempainilta-2027-01-11",
-      "who": "ellen",
-      "title": "Ambrosian kevätkauden vanhempainilta 17.15–18.15",
-      "date": "2027-01-11",
-      "start": "17:15",
-      "end": "18:15",
-      "place": "Kuopiohalli, Kokoshuone 1, Opistotie 4",
-      "kind": "info",
-      "note": "WhatsApp Ambrosia Info 23.12. Tiia Miettinen. Leirit, kisat ja varainhankinta."
     }
   ],
   "schoolLunch": {

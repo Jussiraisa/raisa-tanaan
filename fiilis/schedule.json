@@ -615,7 +615,7 @@
     {
       "who": "Milla",
       "title": "Milie valmennus",
-      "kind": "muu",
+      "kind": "treeni",
       "source": "ical:milla",
       "date": "2027-03-16",
       "time": "11:00",
@@ -2568,6 +2568,15 @@
       "kind": "treeni",
       "source": "sheet:vivida",
       "note": "Vivida-sheet kevät 2027: 18-20.30 @BC,K"
+    },
+    {
+      "who": "Milla",
+      "title": "Ainolle kakkuja",
+      "kind": "muu",
+      "source": "ical:milla",
+      "date": "2027-07-17",
+      "time": "13:00",
+      "end": "14:00"
     }
   ],
   "schoolLunch": {

@@ -2949,6 +2949,27 @@
       "title": "GE01 arvioitava tehtävä (osio 3)",
       "needAction": false,
       "source": "wilma:perhe"
+    },
+    {
+      "due": "2027-01-28",
+      "who": "Milla",
+      "title": "ENA01 päättökoe 9.00",
+      "needAction": false,
+      "source": "wilma:perhe"
+    },
+    {
+      "due": "2027-02-01",
+      "who": "Milla",
+      "title": "GE01 karttanimistötesti + työt",
+      "needAction": false,
+      "source": "wilma:perhe"
+    },
+    {
+      "due": "2027-02-03",
+      "who": "Milla",
+      "title": "FY päättöpäivä 8.30–10.40",
+      "needAction": false,
+      "source": "wilma:perhe"
     }
   ],
   "whatsappAlerts": [],

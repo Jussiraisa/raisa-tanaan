@@ -1,6 +1,6 @@
 {
   "timezone": "Europe/Helsinki",
-  "updated": "2026-12-28T05:51:03+02:00",
+  "updated": "2026-12-29T05:56:16+02:00",
   "schoolStarts": [
     {
       "who": "Ellen",
@@ -3033,8 +3033,7 @@
       "source": "gcal:jussi",
       "except": [
         "2026-12-01",
-        "2026-11-10",
-        "2026-12-29"
+        "2026-11-10"
       ]
     },
     {

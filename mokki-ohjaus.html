@@ -682,6 +682,17 @@
     .alarm-btn #alarmState { font-size: 2rem !important; }
     .alarm-btn.armed { background: #7f1d1d !important; border: 3px solid #f87171 !important; color: #fff; }
     .alarm-btn.disarmed { background: #14532d !important; border: 3px solid #4ade80 !important; color: #fff; }
+    .lock-card { background: #1e293b; border: 3px solid #64748b; border-radius: 20px; padding: 20px 22px; color: #fff; }
+    .lock-card.is-locked { background: #14532d; border-color: #4ade80; }
+    .lock-card.is-open { background: #78350f; border-color: #fbbf24; }
+    .lock-card.is-unavail { background: #1e293b; border-color: #94a3b8; }
+    .lock-head { display: flex; align-items: center; gap: 18px; }
+    .lock-ico { width: 58px; height: 58px; border-radius: 16px; background: rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .lock-status { font-size: 1.9rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
+    .lock-meta { font-size: 1.25rem; font-weight: 600; color: rgba(255,255,255,.92); margin-top: 6px; }
+    .lock-act-btn { width: 100%; min-height: 76px !important; margin-top: 16px; font-size: 1.4rem !important; font-weight: 800; background: #0f172a !important; border: 2px solid rgba(255,255,255,.55) !important; color: #fff !important; border-radius: 16px; transition: none; }
+    .lock-act-btn:disabled { opacity: .65; }
+    .lock-note { margin-top: 12px; font-size: 1rem; color: rgba(255,255,255,.82); line-height: 1.4; }
     .preheat-btn {
       width: 100%; margin-top: 12px; min-height: 56px !important;
       padding: 10px 4px !important;
@@ -887,6 +898,26 @@
         <span id="alarmState">🔔 Haetaan…</span>
         <small id="alarmHint">Pihakameran sireeni ja ilmoitukset</small>
       </button>
+    </section>
+
+    <section class="sec" aria-label="Etuovi" id="lockSec">
+      <div class="sec-head">
+        <h2 class="sec-title">Etuovi</h2>
+        <span class="sec-sub" id="lockBatSub">—</span>
+      </div>
+      <div class="lock-card is-unavail" id="lockCard">
+        <div class="lock-head">
+          <div class="lock-ico" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v16"/><path d="M2 21h17"/><circle cx="13.5" cy="12" r="1.4" fill="#ffffff"/></svg>
+          </div>
+          <div>
+            <div class="lock-status" id="lockState">Haetaan…</div>
+            <div class="lock-meta" id="lockMeta">Tarkistetaan lukon tilaa</div>
+          </div>
+        </div>
+        <button class="big-btn lock-act-btn" id="lockActBtn" type="button" hidden>Lukitse ovi</button>
+        <div class="lock-note" id="lockNote" hidden></div>
+      </div>
     </section>
 
     <section class="sec" aria-label="Tilanne nyt">
@@ -1173,6 +1204,8 @@
       presBusy: false,
       alarm: null,
       alarmBusy: false,
+      lock: null,
+      lockBusy: false,
       preheatBusy: false,
       camPriv: null,
       camPrivBusy: false,
@@ -1528,6 +1561,7 @@
       $("btnHome").disabled = STATE.presBusy;
       $("btnAway").disabled = STATE.presBusy;
       renderPreheat();
+      renderLock();
       renderAlarm();
       $("presenceSub").textContent = mode === "home"
         ? "Nyt: Kotona" + (pr.at ? " · " + fmtTime(pr.at) : "")
@@ -1636,7 +1670,8 @@
         fetchWeather(false),
         fetchOfficial(),
         api("/alarm"),
-        api("/cameras/privacy")
+        api("/cameras/privacy"),
+        api("/lock/status")
       ]).then(function (res) {
         var okCount = 0;
         if (res[0].status === "fulfilled") { STATE.shelly = res[0].value; okCount++; }
@@ -1644,6 +1679,8 @@
         if (res[2].status === "fulfilled") { STATE.presence = res[2].value; okCount++; }
         if (res[5].status === "fulfilled" && res[5].value) STATE.alarm = res[5].value;
         if (res[6].status === "fulfilled" && res[6].value) STATE.camPriv = res[6].value;
+        if (res[7].status === "fulfilled" && res[7].value) STATE.lock = res[7].value;
+        else if (res[7].status === "rejected") STATE.lock = { available: false, state: "unavailable" };
         if (okCount > 0) {
           STATE.lastOkAt = Date.now();
           setBadge("", "Yhdistetty");
@@ -1667,7 +1704,68 @@
       return wd + " " + d.getDate() + "." + (d.getMonth() + 1) + ". klo " + hh + "." + mm;
     }
 
-    function renderPreheat() {
+    function renderLock() {
+      var card = $("lockCard"), stEl = $("lockState"), metaEl = $("lockMeta"), batSub = $("lockBatSub"), btn = $("lockActBtn"), note = $("lockNote");
+      if (!card || !stEl) return;
+      var lk = STATE.lock;
+      if (!lk) {
+        card.className = "lock-card is-unavail";
+        stEl.textContent = "Haetaan…";
+        metaEl.textContent = "Tarkistetaan lukon tilaa";
+        batSub.textContent = "—";
+        btn.hidden = true;
+        note.hidden = true;
+        return;
+      }
+      if (!lk.available) {
+        card.className = "lock-card is-unavail";
+        stEl.textContent = "Ei yhteyttä lukkoon";
+        metaEl.textContent = "Home Assistant ei vastaa juuri nyt";
+        batSub.textContent = "Ei yhteyttä";
+        btn.hidden = true;
+        note.hidden = true;
+        return;
+      }
+      var isLocked = lk.locked === true;
+      var isOpen = lk.door === "open";
+      card.className = "lock-card " + (isLocked && !isOpen ? "is-locked" : "is-open");
+      stEl.textContent = isLocked ? "Lukossa" : (lk.locked === false ? "Auki" : (lk.state === "jammed" ? "Jumissa" : "Tarkistetaan"));
+      var doorTxt = lk.door === "closed" ? "Ovi kiinni" : (isOpen ? "Ovi auki" : "Oven tila tuntematon");
+      var batTxt = lk.battery != null ? ("Akku " + lk.battery + " %") : "Akku —";
+      metaEl.textContent = doorTxt + " · " + batTxt;
+      batSub.textContent = batTxt;
+      var perms = lk.permissions || {};
+      if (perms.canLock) {
+        btn.hidden = false;
+        btn.disabled = !!STATE.lockBusy || isLocked;
+        btn.textContent = STATE.lockBusy ? "Lukitaan…" : (isLocked ? "Ovi on lukossa" : "Lukitse ovi");
+      } else {
+        btn.hidden = true;
+      }
+      if (perms.unlockDisabledReason) {
+        note.hidden = false;
+        note.textContent = perms.unlockDisabledReason;
+      } else {
+        note.hidden = true;
+      }
+    }
+
+    function doLockFrontDoor() {
+      if (STATE.lockBusy) return;
+      STATE.lockBusy = true;
+      renderLock();
+      api("/lock/lock", {}).then(function () {
+        toast("Etuovi lukittu");
+        return api("/lock/status?fresh=1").then(function (j) { STATE.lock = j; }).catch(function () {});
+      }).catch(function (e) {
+        toast((e && e.message) ? e.message : "Lukitus epäonnistui");
+      }).finally(function () {
+        STATE.lockBusy = false;
+        renderLock();
+      });
+    }
+
+        function renderPreheat() {
       var ph = STATE.presence && STATE.presence.preheat;
       var btn = $("btnPreheat");
       var banner = $("preheatBanner");
@@ -1739,6 +1837,7 @@
     }
 
     $("btnPreheat").addEventListener("click", openPreheatModal);
+      if ($("lockActBtn")) $("lockActBtn").addEventListener("click", doLockFrontDoor);
     $("phCloseBtn").addEventListener("click", closePreheatModal);
     $("preheatModal").addEventListener("click", function (ev) {
       if (ev.target === $("preheatModal")) closePreheatModal();

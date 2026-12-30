@@ -916,6 +916,7 @@
           </div>
         </div>
         <button class="big-btn lock-act-btn" id="lockActBtn" type="button" hidden>Lukitse ovi</button>
+        <a class="big-btn lock-act-btn" id="lockUnlockLink" href="https://mokki-proxy.jussi-raisa.workers.dev/tilanne#etuovi" style="display:flex;align-items:center;justify-content:center;text-decoration:none" hidden>Avaa lukko (Face ID) →</a>
         <div class="lock-note" id="lockNote" hidden></div>
       </div>
     </section>
@@ -1714,6 +1715,7 @@
         metaEl.textContent = "Tarkistetaan lukon tilaa";
         batSub.textContent = "—";
         btn.hidden = true;
+        if ($("lockUnlockLink")) $("lockUnlockLink").hidden = true;
         note.hidden = true;
         return;
       }
@@ -1723,6 +1725,7 @@
         metaEl.textContent = "Home Assistant ei vastaa juuri nyt";
         batSub.textContent = "Ei yhteyttä";
         btn.hidden = true;
+        if ($("lockUnlockLink")) $("lockUnlockLink").hidden = true;
         note.hidden = true;
         return;
       }
@@ -1742,12 +1745,16 @@
       } else {
         btn.hidden = true;
       }
-      if (perms.unlockDisabledReason) {
-        note.hidden = false;
-        note.textContent = perms.unlockDisabledReason;
-      } else {
-        note.hidden = true;
+      var unlLink = $("lockUnlockLink");
+      if (unlLink) {
+        if (perms.unlockEnabled) {
+          unlLink.hidden = false;
+          unlLink.textContent = perms.hasEnrolledKey ? "Avaa lukko (Face ID) →" : "Ota Face ID käyttöön →";
+        } else {
+          unlLink.hidden = true;
+        }
       }
+      note.hidden = true;
     }
 
     function doLockFrontDoor() {

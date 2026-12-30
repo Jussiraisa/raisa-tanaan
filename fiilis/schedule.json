@@ -1,6 +1,6 @@
 {
   "timezone": "Europe/Helsinki",
-  "updated": "2026-12-30T09:23:24+02:00",
+  "updated": "2026-12-30T09:34:07+02:00",
   "schoolStarts": [
     {
       "who": "Ellen",
@@ -2611,7 +2611,14 @@
     "2026-12-08": "Kasvissosekeittoa",
     "2026-12-09": "Broileri-pastakastiketta + kierrepastaa (kasvis: kasvispastakastiketta)",
     "2026-12-10": "Tortilloja + meksikolaista kastiketta",
-    "2026-12-11": "Tonnikalalasagnettea (kasvis: pinaattista linssi-pastavuokaa)"
+    "2026-12-11": "Tonnikalalasagnettea (kasvis: pinaattista linssi-pastavuokaa)",
+    "2027-01-07": "Perunavelliä + kauralanpiirakkaa",
+    "2027-01-08": "Kasvis-makaronilaatikkoa",
+    "2027-01-11": "Lihapyöryköitä + kermaista ruskeakastiketta (kasvis: kasvisjauhispyöryköitä)",
+    "2027-01-12": "Kasvissosekeittoa",
+    "2027-01-13": "Broileri-pastakastiketta + kierrepastaa (kasvis: kasvis-pastakastiketta)",
+    "2027-01-14": "Tortilloja + meksikolaista kastiketta",
+    "2027-01-15": "Tonnikalalasagnettea (kasvis: pinaattista linssi-pastavuokaa)"
   },
   "homeMeals": {},
   "absences": [

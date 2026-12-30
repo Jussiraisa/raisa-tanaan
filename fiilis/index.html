@@ -999,8 +999,8 @@
           <div class="awaits-label">Odotettavaa</div>
           <div class="count-big" id="countBig">
             <div>
-              <div class="name" id="bigName">Lontoo-matka</div>
-              <div class="when" id="bigWhen">13.–17. lokakuuta</div>
+              <div class="name" id="bigName"></div>
+              <div class="when" id="bigWhen"></div>
             </div>
             <div class="days"><span id="bigDays">–</span><small>päivää</small></div>
           </div>
@@ -1954,6 +1954,33 @@
       .sort((a, b) => a.days - b.days || hoursUntil(a.at) - hoursUntil(b.at));
     const big = upcoming.find(c => c.big && c.id === "london") || upcoming.find(c => c.big) || upcoming[0];
     const small = upcoming.filter(c => c !== big).slice(0, 5);
+    if (!big) {
+      /* Kaikki kiinteät laskurit ohi: näytä schedule.expectations-listan seuraava (käynnissä tai tuleva), muuten tyhjennä. */
+      const tn = nowInTZ();
+      const tIso = tn.y + "-" + pad(tn.m) + "-" + pad(tn.d);
+      const ex = ((CONFIG.schedule && CONFIG.schedule.expectations) || [])
+        .filter(e => e && e.start && (e.end || e.start) >= tIso)
+        .sort((a, b) => String(a.start).localeCompare(String(b.start)))[0];
+      const bigBox = document.getElementById("countBig");
+      if (ex) {
+        const parts = String(ex.label || "").split(" · ");
+        document.getElementById("bigName").textContent = parts[0];
+        document.getElementById("bigWhen").textContent = parts.slice(1).join(" · ") || formatFinnishDate(ex.start);
+        const dd = ex.start > tIso ? daysUntil(ex.start) : 0;
+        document.getElementById("bigDays").textContent = ex.start > tIso ? String(dd) : "nyt";
+        const sm0 = document.querySelector("#countBig .days small");
+        if (sm0) sm0.textContent = ex.start > tIso ? "päivää" : "";
+        if (bigBox) bigBox.style.display = "";
+      } else {
+        if (bigBox) bigBox.style.display = "none";
+      }
+      document.getElementById("countRow").innerHTML = "";
+      return;
+    }
+    {
+      const bigBox = document.getElementById("countBig");
+      if (bigBox) bigBox.style.display = "";
+    }
     if (big) {
       const rem = formatRemain(big);
       document.getElementById("bigName").textContent = big.label;

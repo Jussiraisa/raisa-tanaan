@@ -1,6 +1,6 @@
 {
   "timezone": "Europe/Helsinki",
-  "updated": "2026-12-29T05:56:16+02:00",
+  "updated": "2026-12-30T05:58:05+02:00",
   "schoolStarts": [
     {
       "who": "Ellen",
@@ -1308,6 +1308,14 @@
       "note": "Lianna-sheet kevät 2027: la 12.30–15."
     },
     {
+      "date": "2027-04-24",
+      "who": "Milla",
+      "title": "Vivida · SISU CUP",
+      "kind": "kisa",
+      "source": "sheet:vivida",
+      "note": "Vivida-sheet kevät 2027: la 24.4. SISU CUP. Aikaa ja paikkaa ei merkitty."
+    },
+    {
       "date": "2027-05-08",
       "time": "12:30",
       "end": "15:00",
@@ -1626,14 +1634,13 @@
     },
     {
       "date": "2027-01-06",
-      "time": "18:00",
+      "time": "16:00",
       "end": "20:30",
       "who": "Milla",
-      "title": "Vivida treeni",
-      "place": "Bella Center",
+      "title": "Vivida · ohjelmaleiri",
       "kind": "treeni",
       "source": "sheet:vivida",
-      "note": "Vivida-sheet kevät 2027: 18-20.30 @BC,K"
+      "note": "Vivida-sheet kevät 2027: ke 6.1. OHJELMALEIRI 16–20.30. Paikkaa ei merkitty."
     },
     {
       "date": "2027-01-09",
@@ -1734,6 +1741,16 @@
     },
     {
       "date": "2027-01-23",
+      "time": "14:00",
+      "end": "18:00",
+      "who": "Mea",
+      "title": "Lianna · ohjelmaleiri",
+      "kind": "treeni",
+      "source": "sheet:lianna",
+      "note": "Lianna-sheet kevät 2027: la 23.1. Ohjelmaleiri 14–18. Paikkaa ei merkitty."
+    },
+    {
+      "date": "2027-01-23",
       "time": "12:30",
       "end": "15:00",
       "who": "Milla",
@@ -1811,13 +1828,12 @@
     {
       "date": "2027-02-06",
       "time": "12:30",
-      "end": "15:00",
+      "end": "16:30",
       "who": "Milla",
-      "title": "Vivida treeni",
-      "place": "Bella Center",
+      "title": "Vivida · hiontaleiri",
       "kind": "treeni",
       "source": "sheet:vivida",
-      "note": "Vivida-sheet kevät 2027: 12.30-15 @BC,K"
+      "note": "Vivida-sheet kevät 2027: la 6.2. HIONTALEIRI 12.30–16.30. Paikkaa ei merkitty."
     },
     {
       "date": "2027-02-07",
@@ -1956,11 +1972,11 @@
       "time": "11:30",
       "end": "14:00",
       "who": "Milla",
-      "title": "Vivida treeni",
+      "title": "Vivida · ohjelmatreeni",
       "place": "Bella Center",
       "kind": "treeni",
       "source": "sheet:vivida",
-      "note": "Vivida-sheet kevät 2027: 11.30-14 @BC,K"
+      "note": "Vivida-sheet kevät 2027: su 28.2. 11.30–14 @BC,K OHJELMA TREENI."
     },
     {
       "date": "2027-03-01",
@@ -2031,13 +2047,12 @@
     {
       "date": "2027-03-20",
       "time": "12:30",
-      "end": "15:00",
+      "end": "16:30",
       "who": "Milla",
-      "title": "Vivida treeni",
-      "place": "Bella Center",
+      "title": "Vivida · hiontaleiri",
       "kind": "treeni",
       "source": "sheet:vivida",
-      "note": "Vivida-sheet kevät 2027: 12.30-15 @BC,K"
+      "note": "Vivida-sheet kevät 2027: la 20.3. HIONTALEIRI 12.30–16.30. Paikkaa ei merkitty."
     },
     {
       "date": "2027-03-21",
@@ -2125,7 +2140,7 @@
       "place": "Bella Center",
       "kind": "treeni",
       "source": "sheet:vivida",
-      "note": "Vivida-sheet kevät 2027: 12.30-15 @BC,K"
+      "note": "Vivida-sheet kevät 2027: la 3.4. 12.30–15 @BC,K vai kenraalitreeni?"
     },
     {
       "date": "2027-04-04",
@@ -2159,14 +2174,11 @@
     },
     {
       "date": "2027-04-11",
-      "time": "11:30",
-      "end": "14:00",
       "who": "Milla",
-      "title": "Vivida treeni",
-      "place": "Bella Center",
-      "kind": "treeni",
+      "title": "Vivida · ILO CUP",
+      "kind": "kisa",
       "source": "sheet:vivida",
-      "note": "Vivida-sheet kevät 2027: 11.30-14 @BC,K"
+      "note": "Vivida-sheet kevät 2027: su 11.4. ILO CUP. Aikaa ja paikkaa ei merkitty."
     },
     {
       "date": "2027-04-12",
@@ -2246,17 +2258,6 @@
       "note": "Vivida-sheet kevät 2027: 18-20.30 @BC,K"
     },
     {
-      "date": "2027-04-25",
-      "time": "11:30",
-      "end": "14:00",
-      "who": "Milla",
-      "title": "Vivida treeni",
-      "place": "Bella Center",
-      "kind": "treeni",
-      "source": "sheet:vivida",
-      "note": "Vivida-sheet kevät 2027: 11.30-14 @BC,K"
-    },
-    {
       "date": "2027-04-26",
       "time": "17:30",
       "end": "18:30",
@@ -2281,21 +2282,10 @@
     {
       "date": "2027-05-01",
       "who": "Milla",
-      "title": "Vivida treeni",
-      "kind": "treeni",
+      "title": "Vivida · KOTKA SPORT CUP",
+      "kind": "kisa",
       "source": "sheet:vivida",
-      "note": "Vivida-sheet kevät 2027: la 1.5. Treenit? (kysymysmerkki sheetissä). Aikaa ei merkitty."
-    },
-    {
-      "date": "2027-05-02",
-      "time": "11:30",
-      "end": "14:00",
-      "who": "Milla",
-      "title": "Vivida treeni",
-      "place": "Bella Center",
-      "kind": "treeni",
-      "source": "sheet:vivida",
-      "note": "Vivida-sheet kevät 2027: 11.30-14 @BC,K"
+      "note": "Vivida-sheet kevät 2027: la 1.5. KOTKA SPORT CUP. Aikaa ja paikkaa ei merkitty."
     },
     {
       "date": "2027-05-03",
@@ -2435,7 +2425,7 @@
       "place": "Bella Center",
       "kind": "treeni",
       "source": "sheet:vivida",
-      "note": "Vivida-sheet kevät 2027: 18-20.30 @BC,K"
+      "note": "Vivida-sheet kevät 2027: 18-20.30 @BC,K (koeviikko alkaa)"
     },
     {
       "date": "2027-05-29",
@@ -2560,14 +2550,11 @@
     },
     {
       "date": "2027-06-23",
-      "time": "18:00",
-      "end": "20:30",
       "who": "Milla",
-      "title": "Vivida treeni",
-      "place": "Bella Center",
-      "kind": "treeni",
+      "title": "Vivida päättärit",
+      "kind": "juhla",
       "source": "sheet:vivida",
-      "note": "Vivida-sheet kevät 2027: 18-20.30 @BC,K"
+      "note": "Vivida-sheet kevät 2027: ke 23.6. PÄÄTTÄRIT. Aikaa ja paikkaa ei merkitty."
     },
     {
       "who": "Milla",

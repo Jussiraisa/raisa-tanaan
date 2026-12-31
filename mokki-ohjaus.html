@@ -487,6 +487,43 @@
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
     .toast.err { border-color: var(--danger-line); color: #ffd4d4; }
     .toast.ok { border-color: var(--ok-line); color: #dcffea; }
+    .toast {
+      width: min(560px, calc(100vw - 28px));
+      box-sizing: border-box;
+      background: #101418;
+      border: 3px solid #fff;
+      color: #fff;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.35;
+      padding: 18px 20px;
+      overflow-wrap: anywhere;
+      transition: none;
+    }
+    .toast.err, .toast.ok { border-color: #fff; color: #fff; }
+    .mode-feedback {
+      position: fixed; inset: 0; z-index: 10000;
+      display: flex; align-items: center; justify-content: center;
+      padding: 18px; background: rgba(0,0,0,.65); box-sizing: border-box;
+    }
+    .mode-feedback[hidden] { display: none; }
+    .mode-feedback-card {
+      width: 100%; max-width: 520px; max-height: calc(100dvh - 36px);
+      overflow: auto; box-sizing: border-box; padding: 28px 22px;
+      border-radius: 20px; background: #fff; color: #000;
+      border: 4px solid #000; text-align: center;
+    }
+    .mode-feedback.ok .mode-feedback-card { background: #e8f5e9; border-color: #124b20; }
+    .mode-feedback.err .mode-feedback-card { background: #fff; border-color: #6b3b00; }
+    .mode-feedback h2 { margin: 0 0 22px; color: #000; font-size: 28px; line-height: 1.3; font-weight: 800; overflow-wrap: anywhere; }
+    .mode-feedback p { margin: 0 0 22px; color: #000; font-size: 22px; line-height: 1.4; }
+    .mode-feedback p:empty { display: none; }
+    .mode-feedback button {
+      width: 100%; min-height: 68px; padding: 14px 20px; border: 2px solid #000;
+      border-radius: 14px; background: #000; color: #fff; font: 800 24px/1.2 sans-serif; cursor: pointer;
+    }
+    .mode-feedback button:focus-visible { outline: 4px solid #005fcc; outline-offset: 3px; }
+    .login-msg { font-size: 20px; }
   
     .fp-open-btn {
       border: 1px solid rgba(251, 191, 36, 0.48);
@@ -1231,6 +1268,11 @@
 
     function toast(msg, kind, ms) {
       var el = $("toast");
+      msg = String(msg == null ? "" : msg);
+      if (/home_privacy_locked/.test(msg)) msg = readableError(new Error("home_privacy_locked"));
+      else if (/Failed to fetch|Load failed|NetworkError when attempting to fetch/i.test(msg)) msg = "Ei yhteyttä mökille – yritä uudelleen";
+      else if (kind === "err" && (/HTTP \d+/.test(msg) || /^[a-z]+(?:[_-][a-z]+)+$/.test(msg) || /^(unauthorized|forbidden origin|not found)$/i.test(msg)))
+        msg = readableError(new Error(msg.replace(/^.*?([a-z]+_[a-z_]+)$/, "$1")));
       el.textContent = msg;
       el.className = "toast show" + (kind ? " " + kind : "");
       clearTimeout(toast._t);
@@ -1273,11 +1315,36 @@
       document.body.classList.remove("locked");
     }
 
+    function readableError(e, mode) {
+      var code = String(e && (e.code || e.message) || e || "");
+      var status = e && e.status || 0;
+      if (code.indexOf("home_privacy_locked") !== -1) {
+        return mode === "home" ? "Kotona-tilaan voi vaihtaa vain mökillä"
+          : "Mökki on Kotona-tilassa. Tämä toiminto toimii vain mökin verkossa.";
+      }
+      if (status === 401 || code === "unauthorized" || code === "ei kirjautunut" || code === "kirjautuminen vaaditaan")
+        return "Kirjaudu uudelleen ja yritä sitten vaihtaa tilaa.";
+      if (status === 403 || code === "guest_denied") return "Sinulla ei ole oikeutta tehdä tätä muutosta.";
+      if (code.indexOf("takka:") === 0 || code.indexOf("takka:") !== -1)
+        return "Takka on päällä. Mökkiä ei vaihdettu Poissa-tilaan.";
+      if (status === 429 || code === "locked") return "Pyyntöjä tuli liian monta. Odota hetki ja yritä uudelleen.";
+      if (e && e.network || status === 502 || status === 504 ||
+          /Failed to fetch|Load failed|NetworkError|network|fetch|abort|timeout|verkkovirhe|aikakatkaisu|upstream-unreachable|tunnel-unavailable/i.test(code))
+        return "Ei yhteyttä mökille – yritä uudelleen";
+      if (code.indexOf("state-save:") === 0 || code.indexOf("ei saatu tallennettua") !== -1)
+        return "Tilan vaihtoa ei voitu tallentaa – yritä uudelleen";
+      if (mode) return (mode === "away" ? "Poissa" : "Kotona") + "-tilaa ei voitu vaihtaa – yritä uudelleen";
+      return "Toiminto ei onnistunut – yritä uudelleen";
+    }
+
     function api(path, body) {
       var s = sessRead();
+      var modeChange = path === "/presence" && !!body;
       if (!s) {
         showLogin("Kirjaudu uudelleen.", true);
-        return Promise.reject(new Error("ei kirjautunut"));
+        var loginErr = new Error("ei kirjautunut");
+        loginErr.status = 401;
+        return Promise.reject(loginErr);
       }
       var opts = {
         method: body ? "POST" : "GET",
@@ -1289,19 +1356,90 @@
         opts.headers["Content-Type"] = "application/json";
         opts.body = JSON.stringify(body);
       }
+      var timer = null;
+      var ctrl = null;
+      if (modeChange && window.AbortController) {
+        ctrl = new AbortController();
+        opts.signal = ctrl.signal;
+        timer = setTimeout(function () { ctrl.abort(); }, 85000);
+      }
       return fetch(WORKER_URL + path, opts).then(function (r) {
-        return r.json().catch(function () { return {}; }).then(function (j) {
+        return r.json().then(function (data) {
+          return { data: data, parsed: true };
+        }, function () {
+          return { data: {}, parsed: false };
+        }).then(function (result) {
+          if (timer) clearTimeout(timer);
+          var j = result.data;
           if (r.status === 401) {
             sessClear();
             showLogin("Istunto vanhentui. Kirjaudu uudelleen.", true);
-            throw new Error("kirjautuminen vaaditaan");
+            var authErr = new Error("kirjautuminen vaaditaan");
+            authErr.status = 401;
+            throw authErr;
           }
           if (!r.ok) {
-            throw new Error((j && j.error) || ("HTTP " + r.status));
+            var err = new Error((j && j.error) || ("HTTP " + r.status));
+            err.status = r.status;
+            err.code = j && (j.error || j.code) || "";
+            throw err;
+          }
+          if (modeChange && ctrl && ctrl.signal.aborted) {
+            var aborted = new Error("network"); aborted.network = true; throw aborted;
+          }
+          if (modeChange && (!result.parsed || !j || typeof j !== "object")) {
+            var bad = new Error("network"); bad.network = true; throw bad;
           }
           return j;
         });
+      }, function () {
+        if (timer) clearTimeout(timer);
+        var err = new Error("Ei yhteyttä mökille – yritä uudelleen");
+        err.network = true;
+        throw err;
       });
+    }
+
+    var modeFeedbackPreviousFocus = null;
+    function closeModeFeedback() {
+      var el = document.getElementById("modeFeedback");
+      if (el) el.hidden = true;
+      if (modeFeedbackPreviousFocus && modeFeedbackPreviousFocus.isConnected) {
+        try { modeFeedbackPreviousFocus.focus(); } catch (e) {}
+      }
+    }
+    function showModeFeedback(kind, title, detail) {
+      var el = document.getElementById("modeFeedback");
+      if (!el) {
+        el = document.createElement("div");
+        el.id = "modeFeedback";
+        el.setAttribute("role", "alertdialog");
+        el.setAttribute("aria-modal", "true");
+        el.setAttribute("aria-labelledby", "modeFeedbackTitle");
+        el.setAttribute("aria-describedby", "modeFeedbackDetail");
+        var card = document.createElement("div");
+        card.className = "mode-feedback-card";
+        var h = document.createElement("h2"); h.id = "modeFeedbackTitle";
+        var p = document.createElement("p"); p.id = "modeFeedbackDetail";
+        var btn = document.createElement("button");
+        btn.type = "button"; btn.textContent = "Selvä";
+        btn.addEventListener("click", closeModeFeedback);
+        card.appendChild(h); card.appendChild(p); card.appendChild(btn);
+        el.appendChild(card);
+        el.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape") closeModeFeedback();
+          if (ev.key === "Tab") { ev.preventDefault(); btn.focus(); }
+        });
+        document.body.appendChild(el);
+      }
+      if (el.hidden || !el.className) modeFeedbackPreviousFocus = document.activeElement;
+      el.className = "mode-feedback " + kind;
+      el.hidden = false;
+      document.getElementById("modeFeedbackTitle").textContent = title;
+      document.getElementById("modeFeedbackDetail").textContent = detail || "";
+      var t = $("toast");
+      if (t) t.className = "toast";
+      el.querySelector("button").focus();
     }
 
 
@@ -1399,6 +1537,11 @@
           var when = isNaN(d) ? "" : d.toLocaleString("fi-FI", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" });
           var who = e.actor || (e.device ? ("nimi ei valittu, " + e.device) : "nimi ei valittu");
           li.textContent = when + " · " + who + " · " + (e.name || "") + (e.ok === false ? " (ei onnistunut)" : "");
+          if (e.rejected && e.detail) li.textContent += " · " + e.detail;
+          else if (e.ok === false && e.kind === "tila") {
+            li.textContent += e.reason === "partial_failure" ? " · Kaikki laitteet eivät vastanneet" :
+              e.error ? " · " + readableError(new Error(e.error)) : " · Syy ei tallentunut";
+          }
           ul.appendChild(li);
         });
       }).catch(function () { ul.innerHTML = "<li>Lokia ei saatu haettua.</li>"; });
@@ -1885,6 +2028,7 @@
 
     function switchPresence(mode) {
       if (STATE.presBusy) return;
+      var label = mode === "away" ? "Poissa" : "Kotona";
       var msg = mode === "away"
         ? "Vaihdetaanko tilaan Poissa?\n\n• Valot sammuvat\n• Lämmitys ja ilmanvaihto siirtyvät säästölle"
         : "Vaihdetaanko tilaan Kotona?\n\n• Lämmitys ja ilmanvaihto palautuvat normaaliksi";
@@ -1892,16 +2036,26 @@
 
       STATE.presBusy = true;
       renderAll();
-      toast(mode === "away" ? "Vaihdetaan Poissa-tilaan…" : "Vaihdetaan Kotona-tilaan…", "", 4000);
+      toast("Vaihdetaan " + label + "-tilaan…", "", 85000);
 
       api("/presence", mode === "home" ? { mode: mode, who: "Anne", source: "guest_web" } : { mode: mode, source: "guest_web" })
-        .then(function () {
-          STATE.presence = { mode: mode, at: new Date().toISOString(), ok: true };
-          toast(mode === "away" ? "Tila vaihdettu: Poissa" : "Tila vaihdettu: Kotona", "ok");
-          return refresh(true);
+        .then(function (result) {
+          if (result && result.ok === true) {
+            STATE.presence = { mode: mode, at: new Date().toISOString(), ok: true };
+            showModeFeedback("ok", "✓ Valmis! Mökki on nyt " + label + "-tilassa.", "");
+          } else if (result && result.ok === false && (result.code === "partial_failure" || (result.saved && result.saved.mode))) {
+            STATE.presence = { mode: mode, at: new Date().toISOString(), ok: false };
+            showModeFeedback("err", label + "-tila tallennettiin, mutta kaikki laitteet eivät vastanneet.",
+              "Tarkista mökin tilanne. Voit tarvittaessa yrittää uudelleen.");
+          } else {
+            showModeFeedback("err", "Tilan vaihtoa ei voitu vahvistaa", "Tarkista mökin tila ja yritä uudelleen.");
+          }
+          try { Promise.resolve(refresh(true)).catch(function () {}); } catch (e) {}
         })
         .catch(function (e) {
-          toast(e.message || "Tilan vaihto epäonnistui", "err", 4200);
+          var text = readableError(e, mode);
+          var detail = e && e.network ? "Tilan vaihtoa ei voitu vahvistaa. Tarkista mökin tila, kun yhteys palaa." : "";
+          showModeFeedback("err", text, detail);
         })
         .finally(function () {
           STATE.presBusy = false;

@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1798565276280,
+  "updated": 1798781337154,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -652,6 +652,14 @@
       "title": "Joululoma 23.12.–6.1. (koulu alkaa to 7.1.)",
       "date": "2026-12-23",
       "dateEnd": "2027-01-06",
+      "kind": "cal"
+    },
+    {
+      "id": "cal-ojpbruhr46dr79iihdpc9sotuk",
+      "title": "🐟 Osta ja pakkaa lohta tuliaiseksi Bukarestiin",
+      "date": "2027-01-02",
+      "start": "12:00",
+      "end": "12:30",
       "kind": "cal"
     },
     {

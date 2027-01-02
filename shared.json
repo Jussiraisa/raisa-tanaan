@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": 1798867151403,
+  "updated": 1798871563804,
   "drivers": {
     "ellen-ambrosia": {
       "driver": "Meidän (varmistamatta)",
@@ -645,7 +645,7 @@
     "to": "Tähteet",
     "pe": "Katkarapukeitto + patongit"
   },
-  "note": "Tee: tarkista Welhot 100 € ja Mehiläinen 97,36 € · Samuelin painotetun opetuksen haku DL to 7.1. · Ambrosian vanhempainilta ma 11.1. klo 17.15",
+  "note": "Tee: lohi tänään klo 12 · lento su 3.1. klo 5.25 · tarkista Welhot 100 € ja Mehiläinen 97,36 € · Samuelin painotetun opetuksen haku DL to 7.1.",
   "extras": [
     {
       "id": "cal-9jvq5k58feu9i6q9nigatoe2t4",
@@ -872,6 +872,45 @@
       "kind": "info",
       "place": "Espoo",
       "dateEnd": "2027-06-13"
+    },
+    {
+      "id": "info-ambrosia-vanhempainilta-2027-01-11",
+      "who": "ellen",
+      "title": "Ambrosian kevätkauden vanhempainilta klo 17.15–18.15",
+      "date": "2027-01-11",
+      "start": "17:15",
+      "end": "18:15",
+      "place": "Kuopiohalli, Kokoshuone 1, Opistotie 4",
+      "kind": "info",
+      "note": "WhatsApp Ambrosia 23.12. Kevätleiri ja kisat, varainhankinta."
+    },
+    {
+      "id": "info-welhot-polku-ilmo-2027-01-10",
+      "who": "samuel",
+      "title": "DL: ilmoittaudu Welhotin Vanhempien polku -iltaan",
+      "date": "2027-01-10",
+      "kind": "info",
+      "note": "Sähköposti 17.12. Ilta to 14.1. klo 17.30–19.30, Neulamäen koulun auditorio. Maksuton."
+    },
+    {
+      "id": "info-welhot-polku-2027-01-14",
+      "who": "samuel",
+      "title": "Welhot · Vanhempien polku -ilta klo 17.30–19.30",
+      "date": "2027-01-14",
+      "start": "17:30",
+      "end": "19:30",
+      "place": "Neulamäen koulun auditorio, Pinokuja 6",
+      "kind": "info",
+      "note": "Sähköposti 17.12. Ilmoittautuminen viimeistään su 10.1."
+    },
+    {
+      "id": "info-lianna-vanhempainpalaveri-2027-01-16",
+      "who": "mea",
+      "title": "Liannan vanhempainpalaveri klo 12",
+      "date": "2027-01-16",
+      "start": "12:00",
+      "kind": "info",
+      "note": "WhatsApp Lianna 19.12. ja Lianna-sheet: palaveri klo 12, treeni 12.30–15. Kevään laskutustapa päätetään."
     }
   ],
   "schoolLunch": {
